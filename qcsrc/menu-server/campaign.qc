@@ -80,13 +80,14 @@ float(string name) campaign_file_load {
 		campaign_entry("surv", "area51", 0, 1, 0, "", "Survival Level 12: Secret base", "");
 		campaign_entry("surv", "failed_experiment", 0, 1, 0, "", "Survival Level 13", "Final challenge");
 	} else if (campaign_name == "spdemo") {
-		campaign_entry("single", "rexsp01_city", 0, 1, 0, "", "Demo Level 1", "");
-		campaign_entry("single", "rexsp02_lavacastle", 0, 1, 0, "", "Demo Level 2", "");
-		campaign_entry("single", "rexsp03_snowbase", 0, 1, 0, "", "Demo Level 3", "");
-		campaign_entry("single", "rexsp04_deepspace", 0, 1, 0, "", "Demo Level 4", "");
-		campaign_entry("single", "rexsp05_brokenplace", 0, 1, 0, "", "Demo Level 5", "");
-		campaign_entry("single", "rexsp06_ruines", 0, 1, 0, "", "Demo Level 6", "");
-		campaign_entry("single", "rexsp07_waterworld", 0, 1, 0, "", "Demo Level 7", "");
+		campaign_entry("single", "rexsp01_city", 0, 1, 0, "", "Level 1: Escape from the invaded city", "");
+		campaign_entry("single", "rexsp02_lavacastle", 0, 1, 0, "", "Level 2: Find the aircraft in the lava castle", "");
+		campaign_entry("single", "rexsp03_snowbase", 0, 1, 0, "", "Level 3: Leave planet trough the space portal", "");
+		campaign_entry("single", "rexsp04_deepspace", 0, 1, 0, "", "Level 4: Continue your journey trough the transfer station in deep space", "");
+		campaign_entry("single", "rexsp05_brokenplace", 0, 1, 0, "", "Level 5: Teleportation failed... Find the exit", "");
+		campaign_entry("single", "rexsp06_ruines", 0, 1, 0, "", "Level 6: Destroy the enemy boss who hidding in ruines", "");
+		campaign_entry("single", "rexsp07_waterworld", 0, 1, 0, "", "Level 7: Find exit from this abandoned and flooded complex", "");
+		campaign_entry("single", "rexsp08_wastefactory", 0, 1, 0, "", "Level 8: Defeat the boss of waste factory", "");
 	}
 	return campaign_entries;
 }
