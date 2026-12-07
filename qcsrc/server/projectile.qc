@@ -289,12 +289,12 @@ void(void) projectile_touch_origin_adjust {
 	vector sm1 = self.origin + self.mins;
 	vector sm2 = self.origin + self.maxs;
 	// Check if projectile outside hitted entity
-	if (om2_x <= sm2_x) return;
-	if (om2_y <= sm2_y) return;
-	if (om2_z <= sm2_z) return;
-	if (om1_x >= sm1_x) return;
-	if (om1_y >= sm1_y) return;
-	if (om1_z >= sm1_z) return;
+	if (om2_x <= sm1_x) return;
+	if (om2_y <= sm1_y) return;
+	if (om2_z <= sm1_z) return;
+	if (om1_x >= sm2_x) return;
+	if (om1_y >= sm2_y) return;
+	if (om1_z >= sm2_z) return;
 	float d = vlen(self.size) + vlen(other.size);
 	vector trace_endpos_save = trace_endpos;
 	entity trace_ent_save = trace_ent;
