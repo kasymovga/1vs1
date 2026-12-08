@@ -66,28 +66,28 @@ float(string name) campaign_file_load {
 		campaign_entry("dm", "bloodprison", 5, 18, 15, "", "DM: Blood Prison", "THE FINAL\n\nUse all you have learned so far and win the campaign if you can!");
 	} else if (campaign_name == "rexsurvival") {
 		campaign_title = "Rexuiz Survival Campaign";
-		campaign_entry("surv", "dangerous_swamp", 0, 1, 0, "", "Survival Level 1", "");
-		campaign_entry("surv", "spider_lair", 0, 1, 0, "", "Survival Level 2", "");
-		campaign_entry("surv", "ufo_invasion", 0, 1, 0, "", "Survival Level 3", "");
-		campaign_entry("surv", "survive_pyramid", 0, 1, 0, "", "Survival Level 4", "");
-		campaign_entry("surv", "dark_church", 0, 1, 0, "", "Survival Level 5", "");
-		campaign_entry("surv", "survive_arena", 0, 1, 0, "", "Survival Level 6", "");
-		campaign_entry("surv", "rex2dsurvdemo", 0, 1, 0, "", "Survival Level 8: 2d special", "");
-		campaign_entry("surv", "surv_snowplace", 0, 1, 0, "", "Survival Level 8", "");
-		campaign_entry("surv", "surv_canyon", 0, 1, 0, "", "Survival Level 9", "");
-		campaign_entry("surv", "rextopviewsurvdemo", 0, 1, 0, "", "Survival Level 10: top-view special", "");
-		campaign_entry("surv", "survive_desert", 0, 1, 0, "", "Survival Level 11", "");
-		campaign_entry("surv", "area51", 0, 1, 0, "", "Survival Level 12: Secret base", "");
-		campaign_entry("surv", "failed_experiment", 0, 1, 0, "", "Survival Level 13", "Final challenge");
+		campaign_entry("surv", "dangerous_swamp", 0, 1, 0, "", "Swamp", "");
+		campaign_entry("surv", "spider_lair", 0, 1, 0, "", "Spider lair", "");
+		campaign_entry("surv", "ufo_invasion", 0, 1, 0, "", "UFO", "");
+		campaign_entry("surv", "survive_pyramid", 0, 1, 0, "", "Pyramid", "");
+		campaign_entry("surv", "dark_church", 0, 1, 0, "", "Church", "");
+		campaign_entry("surv", "survive_arena", 0, 1, 0, "", "Arena", "");
+		campaign_entry("surv", "rex2dsurvdemo", 0, 1, 0, "", "2d special", "");
+		campaign_entry("surv", "surv_snowplace", 0, 1, 0, "", "Snow place", "");
+		campaign_entry("surv", "surv_canyon", 0, 1, 0, "", "Canyon", "");
+		campaign_entry("surv", "rextopviewsurvdemo", 0, 1, 0, "", "Top-view special", "");
+		campaign_entry("surv", "survive_desert", 0, 1, 0, "", "Desert", "");
+		campaign_entry("surv", "area51", 0, 1, 0, "", "Secret base", "");
+		campaign_entry("surv", "failed_experiment", 0, 1, 0, "", "Failed experiment", "Final challenge");
 	} else if (campaign_name == "spdemo") {
-		campaign_entry("single", "rexsp01_city", 0, 1, 0, "", "Level 1: Escape from the invaded city", "");
-		campaign_entry("single", "rexsp02_lavacastle", 0, 1, 0, "", "Level 2: Find the aircraft in the lava castle", "");
-		campaign_entry("single", "rexsp03_snowbase", 0, 1, 0, "", "Level 3: Leave planet trough the space portal", "");
-		campaign_entry("single", "rexsp04_deepspace", 0, 1, 0, "", "Level 4: Continue your journey trough the transfer station in deep space", "");
-		campaign_entry("single", "rexsp05_brokenplace", 0, 1, 0, "", "Level 5: Teleportation failed... Find the exit", "");
-		campaign_entry("single", "rexsp06_ruines", 0, 1, 0, "", "Level 6: Destroy the enemy boss who hidding in ruines", "");
-		campaign_entry("single", "rexsp07_waterworld", 0, 1, 0, "", "Level 7: Find exit from this abandoned and flooded complex", "");
-		campaign_entry("single", "rexsp08_wastefactory", 0, 1, 0, "", "Level 8: Defeat the boss of waste factory", "");
+		campaign_entry("single", "rexsp01_city", 0, 1, 0, "", "City", "Escape from the invaded city");
+		campaign_entry("single", "rexsp02_lavacastle", 0, 1, 0, "", "Lava castle", "Find the aircraft in the lava castle");
+		campaign_entry("single", "rexsp03_snowbase", 0, 1, 0, "", "Snow base", "Leave planet trough the space portal");
+		campaign_entry("single", "rexsp04_deepspace", 0, 1, 0, "", "Deep space station", "Continue your journey trough the transfer station in deep space");
+		campaign_entry("single", "rexsp05_brokenplace", 0, 1, 0, "", "Broken place", "Teleportation failed... Find the exit");
+		campaign_entry("single", "rexsp06_ruines", 0, 1, 0, "", "Ruines", "Destroy the enemy boss who hidding in ruines");
+		campaign_entry("single", "rexsp07_waterworld", 0, 1, 0, "", "Water world", "Find exit from this abandoned and flooded complex");
+		campaign_entry("single", "rexsp08_wastefactory", 0, 1, 0, "", "Waste factory", "Defeat the boss of waste factory");
 	}
 	return campaign_entries;
 }
