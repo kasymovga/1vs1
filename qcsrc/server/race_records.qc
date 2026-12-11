@@ -928,6 +928,7 @@ float(string cmd, float argc) race_records_cmd {
 		print("  show_id <position1>\n");
 		print("  list_ids\n");
 		print("  merge_ids <sourceid> <desinationid>\n");
+		print("  merge_map_records <mapname>\n");
 		print("  validate [fixflag]\n");
 	} else if (cmd == "validate") {
 		if (argc > 2) {
@@ -1072,6 +1073,44 @@ float(string cmd, float argc) race_records_cmd {
 			return TRUE;
 		}
 		race_records_merge_ids(id1, id2);
+		return TRUE;
+	} else if (cmd == "merge_map_records") {
+		if (argc != 2) {
+			print("usage: sv_cmd merge_map_records <mapname>\n");
+			return TRUE;
+		}
+		float i;
+		string m = argv(1);
+		string id = db_get(db_server, strcat(m, race_records_path, "id"));
+		string n = db_get(db_server, strcat(m, race_records_path, "netname"));
+		float t = stof(db_get(db_server, strcat(m, race_records_path, "time")));
+		float sp = stof(db_get(db_server, strcat(m, race_records_path, "speed")));
+		float d = stof(db_get(db_server, strcat(m, race_records_path, "date")));
+		if (t == 0 || (id == "" && n == "")) {
+			print(m, " have no records, nothing to merge\n");
+			return TRUE;
+		}
+		if (id != "") n = db_get(db_server, strcat("raceid2n/", id));
+		if (race_records_put(n, id, t, sp, d) && id != "")
+			race_records_id_ref_counter_increase(id, n);
+
+		print("Record merged: ", time_mmssss(t), " by ", (id == "" ? n : id), "\n");
+		string p;
+		for (i = 1; i < 10; i++) {
+			p = strcat(m, race_records_path, ftos(i), "/");
+			id = db_get(db_server, strcat(p, "id"));
+			n = db_get(db_server, strcat(p, "netname"));
+			t = stof(db_get(db_server, strcat(p, "time")));
+			sp = stof(db_get(db_server, strcat(p, "speed")));
+			d = stof(db_get(db_server, strcat(p, "date")));
+			if (t == 0 || (id == "" && n == "")) break;
+			if (id != "") n = db_get(db_server, strcat("raceid2n/", id));
+			if (race_records_put(n, id, t, sp, d) && id != "")
+				race_records_id_ref_counter_increase(id, n);
+
+			print("Record merged: ", time_mmssss(t), " by ", (id == "" ? n : id), "\n");
+		}
+		race_records_sender.SendFlags = 1;
 		return TRUE;
 	}
 	return FALSE;
