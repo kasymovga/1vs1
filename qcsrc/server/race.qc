@@ -134,7 +134,7 @@ void(entity e, float spec) race_checkpoint_next_send { // qualifying only
 			net_write_byte(MSG_ONE, RACE_NET_CHECKPOINT_NEXT_QUALIFYING);
 
 		net_write_byte(MSG_ONE, race_checkpoint_id(cp)); // checkpoint the player will be at next
-		net_write_int24(MSG_ONE, TIME_ENCODE(recordtime));
+		net_write_int24(MSG_ONE, recordtime);
 		net_write_string(MSG_ONE, recordholder);
 	});
 }
@@ -181,7 +181,7 @@ void(entity e, float cp, float t, float spd, float tvalid) race_time_send {
 				if (!s || t < s)
 					score_player_set(e, SP_RACE_FASTEST, t);
 
-				print_all(PRINT_INFO, "^1{1}^1 finished lap in {2}", e.netname, time_mmssss(t), "");
+				print_all(PRINT_INFO, "^1{1}^1 finished lap in {2}", e.netname, TIME_ENCODED_TOSTRING(t), "");
 			} else {
 				s = score_player_add(e, SP_RACE_TIME, 0);
 				snew = TIME_ENCODE(time - map_starttime);
@@ -274,8 +274,8 @@ void(entity e, float cp, float t, float spd, float tvalid) race_time_send {
 			net_write_byte(MSG_ONE, NET_TE_CSQC_RACE);
 			net_write_byte(MSG_ONE, RACE_NET_CHECKPOINT_HIT_QUALIFYING);
 			net_write_byte(MSG_ONE, race_checkpoint_id(cp)); // checkpoint the player now is at
-			net_write_int24(MSG_ONE, TIME_ENCODE(t)); // time to that intermediate
-			net_write_int24(MSG_ONE, TIME_ENCODE(recordtime)); // previously best time
+			net_write_int24(MSG_ONE, t); // time to that intermediate
+			net_write_int24(MSG_ONE, recordtime); // previously best time
 			net_write_string(MSG_ONE, recordholder); // record holder
 			net_write_short(MSG_ONE, spd);
 			net_write_short(MSG_ONE, recordspeed);

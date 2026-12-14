@@ -435,6 +435,17 @@ string(string s) race_records_html_escape {
 	return s;
 }
 
+float (string s) race_records_string_to_time {
+	float t;
+	if (s == "") return 0;
+	if (str_sub(s, -2, 2) == "t8") // 8 ms tics
+		t = stof(s);
+	else {
+		t = ceil((stof(s) * 10) / 8);
+	}
+	return t;
+}
+
 void(float f, string s, string path) race_records_to_html_segment {
 	float f2 = fopen(path, FILE_READ);
 	if (f2 < 0) {
@@ -543,7 +554,7 @@ void(void) race_records_to_html {
 				fputs(f, "<td>\n<td>\n");
 			} else {
 				t = stof(db_get(db_server, strcat(s, p, "time")));
-				fputs(f, strcat("<td>", time_mmssss(t), "\n"));
+				fputs(f, strcat("<td>", TIME_ENCODED_TOSTRING(t), "\n"));
 				fputs(f, strcat("<td>", race_records_html_escape(n), "\n"));
 			}
 		}
@@ -567,7 +578,7 @@ void(void) race_records_load {
 	} else
 		n = db_get(db_server, strcat(s, "netname"));
 
-	t = stof(db_get(db_server, strcat(s, "time")));
+	t = race_records_string_to_time(db_get(db_server, strcat(s, "time")));
 	sp = stof(db_get(db_server, strcat(s, "speed")));
 	d = stof(db_get(db_server, strcat(s, "date")));
 	if (t && (n != "" || id != "")) {
@@ -591,7 +602,7 @@ void(void) race_records_load {
 		} else
 			n = db_get(db_server, strcat(s, ftos(i), "/netname"));
 
-		t = stof(db_get(db_server, strcat(s, ftos(i), "/time")));
+		t = race_records_string_to_time(db_get(db_server, strcat(s, ftos(i), "/time")));
 		sp = stof(db_get(db_server, strcat(s, ftos(i), "/speed")));
 		d = stof(db_get(db_server, strcat(s, ftos(i), "/date")));
 		if (t && (n != "" || id != "")) {
@@ -632,7 +643,7 @@ void(void) race_records_save {
 		sp = race_records_speed[i];
 		id = race_records_id[i];
 		d = race_records_date[i];
-		db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/time"), ((t > 0) ? ftos(t) : ""));
+		db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/time"), ((t > 0) ? strcat(ftos(t), "t8") : ""));
 		if (id != "") {
 			db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/id"), id);
 			db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/netname"), "");
@@ -1094,7 +1105,7 @@ float(string cmd, float argc) race_records_cmd {
 		if (race_records_put(n, id, t, sp, d) && id != "")
 			race_records_id_ref_counter_increase(id, n);
 
-		print("Record merged: ", time_mmssss(t), " by ", (id == "" ? n : id), "\n");
+		print("Record merged: ", TIME_ENCODED_TOSTRING(t), " by ", (id == "" ? n : id), "\n");
 		string p;
 		for (i = 1; i < 10; i++) {
 			p = strcat(m, race_records_path, ftos(i), "/");
@@ -1108,7 +1119,7 @@ float(string cmd, float argc) race_records_cmd {
 			if (race_records_put(n, id, t, sp, d) && id != "")
 				race_records_id_ref_counter_increase(id, n);
 
-			print("Record merged: ", time_mmssss(t), " by ", (id == "" ? n : id), "\n");
+			print("Record merged: ", TIME_ENCODED_TOSTRING(t), " by ", (id == "" ? n : id), "\n");
 		}
 		race_records_sender.SendFlags = 1;
 		return TRUE;

@@ -16,7 +16,7 @@ float ts_primary, ts_secondary;
 
 vector sbar_color;
 float SBAR_SCOREBOARD_OFFSET = 50;
-#define SBAR_TIME_DECIMALS 2
+#define SBAR_TIME_DECIMALS 3
 
 #define SBAR_SCORE_IS_INCREASING(x) ( (x)&SCORE_FLAG_LOWER_IS_BETTER )
 #define SBAR_SCORE_IS_DECREASING(x) ( !((x)&SCORE_FLAG_LOWER_IS_BETTER) )
@@ -1503,7 +1503,7 @@ void(vector score_pos, vector score_size, float score_scale) sbar_score_draw_rac
 				minusplus = 2; // minusplus 1: always prefix with plus sign
 			}
 			font_size = '14 14 0' * score_scale;
-			sbar_draw_num(pos + '132 0 0' * score_scale, distmsec, -SBAR_TIME_DECIMALS, 0, font_size_x, distribution_color, 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+			sbar_draw_num(pos + '132 2 0' * score_scale, distmsec, -SBAR_TIME_DECIMALS, 0, font_size_x * 0.75, distribution_color, 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 			drawpic(pos + '121.5 0 0' * score_scale, "gfx/hud/num_dot", font_size, distribution_color, sbar_alpha_fg, VM_DRAWFLAG_ADDITIVE);
 			sbar_draw_num(pos + '71 0 0' * score_scale, distsec, 4, minusplus, font_size_x, distribution_color, 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 		} else {
@@ -1512,7 +1512,7 @@ void(vector score_pos, vector score_size, float score_scale) sbar_score_draw_rac
 			score_scale *= 1.15;
 		}
 		font_size = '20 20 0' * score_scale;
-		sbar_draw_num(pos + '120 14 0' * score_scale, racemsec, -SBAR_TIME_DECIMALS, 0, font_size_x, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+		sbar_draw_num(pos + '120 17 0' * score_scale, racemsec, -SBAR_TIME_DECIMALS, 0, font_size_x * 0.75, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 		drawpic(pos + '105 14 0' * score_scale, "gfx/hud/num_dot", font_size, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_ADDITIVE);
 		sbar_draw_num(pos + '70 14 0' * score_scale, racesec, -2, 0, font_size_x, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 		drawpic(pos + '55 14 0' * score_scale, "gfx/hud/num_colon", font_size, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_ADDITIVE);

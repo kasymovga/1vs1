@@ -134,7 +134,7 @@ string(float myspeed, float hisspeed) race_speed_string {
 }
 
 void(float cp, float mytime) race_checkpoints_times_update {
-	if (race_checkpoints_last == cp) return;
+	if (race_checkpoints_last == cp || race_time == 0) return;
 	race_checkpoints_last = cp;
 	if (race_checkpoints_count > 9) {
 		race_checkpoints_shift++;
@@ -178,13 +178,13 @@ string(float cp, float mytime, float histime, float lapdelta, string hisname) ra
 		col = "^7";
 	} else if (histime == 0) { // goal hit
 		if (mytime > 0) {
-			timestr = strcat("+", str_float_decimals(TIME_DECODE(+mytime), SBAR_TIME_DECIMALS));
+			timestr = strcat("+", str_float_decimals(+mytime, SBAR_TIME_DECIMALS));
 			col = "^1";
 		} else if (mytime == 0) {
 			timestr = "+0.0";
 			col = "^3";
 		} else {
-			timestr = strcat("-", str_float_decimals(TIME_DECODE(-mytime), SBAR_TIME_DECIMALS));
+			timestr = strcat("-", str_float_decimals(-mytime, SBAR_TIME_DECIMALS));
 			col = "^2";
 		}
 		if (lapdelta > 0) {
@@ -196,7 +196,7 @@ string(float cp, float mytime, float histime, float lapdelta, string hisname) ra
 		}
 	} else if (histime > 0) { // anticipation
 		if (mytime >= histime)
-			timestr = strcat("+", str_float_decimals(TIME_DECODE(mytime - histime), SBAR_TIME_DECIMALS));
+			timestr = strcat("+", str_float_decimals(mytime - histime, SBAR_TIME_DECIMALS));
 		else
 			timestr = TIME_ENCODED_TOSTRING(TIME_ENCODE(histime));
 
@@ -433,13 +433,13 @@ void(void) race_sbar_draw {
 				s = race_checkpoint_string(race_checkpoint, 0, -1, 0, race_previousbestname);
 			}
 			if (race_time)
-				forcetime = time_mmssss(race_time);
-		} else {
-			if (race_laptime && race_nextbesttime && race_nextcheckpoint != 254) {
-				a = bound(0, 2 - ((race_laptime + race_nextbesttime) - (time + race_penaltyaccumulator)), 1);
-				if (a > 0) // next one?
-					s = race_checkpoint_string(race_nextcheckpoint, (time + race_penaltyaccumulator) - race_laptime, race_nextbesttime, 0, race_nextbestname);
-			}
+				forcetime = TIME_ENCODED_TOSTRING(TIME_ENCODE(race_time));
+		//} else {
+		//	if (race_laptime && race_nextbesttime && race_nextcheckpoint != 254) {
+		//		a = bound(0, 2 - ((race_laptime + race_nextbesttime) - (time + race_penaltyaccumulator)), 1);
+		//		if (a > 0) // next one?
+		//			s = race_checkpoint_string(race_nextcheckpoint, (time + race_penaltyaccumulator) - race_laptime, race_nextbesttime, 0, race_nextbestname);
+		//	}
 		}
 		if (s != "" && a > 0) {
 			if (s2 != "") {
@@ -524,14 +524,14 @@ void(vector pos, vector gameinfo_size, float gameinfo_scale) race_hud {
 		}
 		timecode = "";
 		if (delta > 0)
-			timecode = strcat("^7 (", colorcode, "+", str_float_decimals(TIME_DECODE(delta), SBAR_TIME_DECIMALS), "^7)");
+			timecode = strcat("^7 (", colorcode, "+", str_float_decimals(delta, SBAR_TIME_DECIMALS), "^7)");
 		else if (delta < 0)
-			timecode = strcat("^7 (", colorcode, "-", str_float_decimals(TIME_DECODE(-delta), SBAR_TIME_DECIMALS), "^7)");
+			timecode = strcat("^7 (", colorcode, "-", str_float_decimals(-delta, SBAR_TIME_DECIMALS), "^7)");
 
 		drawstring(pos_text,
 				strcat(ftos(race_checkpoints_shift + i + 1), "."), fontsz, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 		drawcolorcodedstring(pos_text + shift,
-				strcat(colorcode, TIME_ENCODED_TOSTRING(race_checkpoints_times[i]), timecode), fontsz, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				strcat(colorcode, TIME_ENCODED_TOSTRING(TIME_ENCODE(race_checkpoints_times[i])), timecode), fontsz, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 		pos_text_y += fontsz_y;
 	}
 	for (; i < race_checkpoints_count_old; i++) {
@@ -545,14 +545,14 @@ void(vector pos, vector gameinfo_size, float gameinfo_scale) race_hud {
 		}
 		timecode = "";
 		if (delta > 0)
-			timecode = strcat("^0 (", colorcode, "+", str_float_decimals(TIME_DECODE(delta), SBAR_TIME_DECIMALS), "^0)");
+			timecode = strcat("^0 (", colorcode, "+", str_float_decimals(delta, SBAR_TIME_DECIMALS), "^0)");
 		else if (delta < 0)
-			timecode = strcat("^0 (", colorcode, "-", str_float_decimals(TIME_DECODE(-delta), SBAR_TIME_DECIMALS), "^0)");
+			timecode = strcat("^0 (", colorcode, "-", str_float_decimals(-delta, SBAR_TIME_DECIMALS), "^0)");
 
 		drawstring(pos_text,
 				strcat(ftos(i + 1), "."), fontsz, '0.4 0.4 0.4', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 		drawcolorcodedstring(pos_text + shift,
-				strcat(colorcode, TIME_ENCODED_TOSTRING(race_checkpoints_times_old[i]), timecode), fontsz, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				strcat(colorcode, TIME_ENCODED_TOSTRING(TIME_ENCODE(race_checkpoints_times_old[i])), timecode), fontsz, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 
 		pos_text_y += fontsz_y;
 	}

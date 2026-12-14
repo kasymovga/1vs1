@@ -1,9 +1,9 @@
-string(float hundredths) time_mmssss {
+string(float tics) time_mmsssss {
 	float minutes;
 	string s;
-	hundredths = floor(hundredths + 0.5);
-	minutes = floor(hundredths / 6000);
-	hundredths -= minutes * 6000;
-	s = ftos(10000 + hundredths);
-	return strcat(ftos(minutes), ":", str_sub(s, 1, 2), ".", str_sub(s, 3, 2));
+	tics = floor(tics + 0.5);
+	minutes = floor((tics / TIME_FACTOR) / 60);
+	tics -= minutes * 60 * TIME_FACTOR;
+	s = ftos(tics * 1000 / TIME_FACTOR + 100000);
+	return strcat(ftos(minutes), ":", str_sub(s, 1, 2), ".", str_sub(s, 3, 3));
 }
