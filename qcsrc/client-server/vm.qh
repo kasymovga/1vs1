@@ -135,6 +135,7 @@ entity(entity start, .string fld, string match) find = #18;
 string(string s) precache_sound = #19;
 string(string s) precache_model = #20;
 entity(vector org, float rad) findradius = #22;
+entity(vector org, float rad, .entity field) vm_findradius_field = #22;
 //void(string s) dprint = #25;
 string(float f) vm_ftos = #26;
 string(vector v) vm_vtos = #27;

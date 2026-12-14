@@ -444,12 +444,13 @@ calculate self.velocity and self.nextthink to reach dest from
 self.origin traveling at speed
 ===============
 */
+.entity func_move_chain;
 void(void) func_calc_move_done {
 	if (self.velocity != '0 0 0') {
 		// After moving, set origin to exact final destination
 		vector d = self.finaldest - self.origin;
-		entity e = findradius(ENTITY_CENTER(self), vlen(self.maxs - self.mins) * 0.5);
-		for (; e; e = e.chain) {
+		entity e = vm_findradius_field(ENTITY_CENTER(self), vlen(self.maxs - self.mins) * 0.5, func_move_chain);
+		for (; e; e = e.func_move_chain) {
 			if (e.groundentity == self) {
 				setorigin(e, e.origin + d);
 				trace_box(e.origin, e.mins, e.maxs, e.origin - '0 0 8', TRACE_MOVE_NOMONSTERS, e);
@@ -480,8 +481,8 @@ void(vector tdest, vector adest, float tspeed, void() func) func_calc_move {
 	self.think1 = func;
 	self.finaldest = tdest;
 	self.v_angle = adest;
-	entity e = findradius(ENTITY_CENTER(self), vlen(self.maxs - self.mins) * 0.5);
-	for (; e; e = e.chain) {
+	entity e = vm_findradius_field(ENTITY_CENTER(self), vlen(self.maxs - self.mins) * 0.5, func_move_chain);
+	for (; e; e = e.func_move_chain) {
 		if (e.groundentity == self) teleport_bit_set(e);
 	}
 	teleport_bit_set(self);
