@@ -580,7 +580,7 @@ string(float posy) race_records_table_string {
 			table = strcat(table, "\n");
 		}
 		rows = i;
-		table_width = name_column_width + sbar_fontsize_x * 18;
+		table_width = name_column_width + sbar_fontsize_x * 20;
 		pos_x = left = (CVAR(vid_conwidth) - table_width) / 2;
 		pos_y = posy + sbar_fontsize_y;
 		drawfill(pos, '1 0 0' * table_width + sbar_fontsize_y * (rows + 1) * '0 1 0', '0 0 0', 0.5, VM_DRAWFLAG_NORMAL);
@@ -591,9 +591,9 @@ string(float posy) race_records_table_string {
 		drawstring(pos, "Name", sbar_fontsize, '1 1 0.5', 1, VM_DRAWFLAG_NORMAL);
 		pos_x += name_column_width + sbar_fontsize_x;
 		drawstring(pos, "MSpd", sbar_fontsize, '1 1 0.5', 1, VM_DRAWFLAG_NORMAL);
-		pos_x += sbar_fontsize_x * 5;
+		pos_x += sbar_fontsize_x * 6;
 		drawstring(pos, "Time", sbar_fontsize, '1 1 0.5', 1, VM_DRAWFLAG_NORMAL);
-		pos_x += sbar_fontsize_x * 5;
+		pos_x += sbar_fontsize_x * 6;
 		drawstring(pos, "Gap", sbar_fontsize, '1 1 0.5', 1, VM_DRAWFLAG_NORMAL);
 		pos_y += sbar_fontsize_y;
 		pos_x = left;
@@ -607,7 +607,7 @@ string(float posy) race_records_table_string {
 			drawcolorcodedstring(pos, n, sbar_fontsize, 1, VM_DRAWFLAG_NORMAL);
 			pos_x += name_column_width + sbar_fontsize_x * 5;
 			draw_string_right(pos, ftos(sp), sbar_fontsize, '0.5 1 0.5', 1, VM_DRAWFLAG_NORMAL);
-			pos_x = left + table_width - sbar_fontsize_x * 5;
+			pos_x = left + table_width - sbar_fontsize_x * 6;
 			draw_string_right(pos, TIME_ENCODED_TOSTRING(tt), sbar_fontsize, '1 1 0.5', 1, VM_DRAWFLAG_NORMAL);
 			if (i) {
 				pos_x = left + table_width;
