@@ -435,6 +435,10 @@ string(string s) race_records_html_escape {
 	return s;
 }
 
+string (float t) race_records_time_to_string {
+	return strcat(ftos(t), "t8");
+}
+
 float (string s) race_records_string_to_time {
 	float t;
 	if (s == "") return 0;
@@ -626,7 +630,7 @@ void(void) race_records_save {
 	id = race_records_id[0];
 	sp = race_records_speed[0];
 	d = race_records_date[0];
-	db_put(db_server, strcat(mapname, race_records_path, "time"),  ((t > 0) ? strcat(ftos(t), "t8") : ""));
+	db_put(db_server, strcat(mapname, race_records_path, "time"),  ((t > 0) ? race_records_time_to_string(t) : ""));
 	if (id != "") {
 		db_put(db_server, strcat(mapname, race_records_path, "id"), id);
 		db_put(db_server, strcat(mapname, race_records_path, "netname"), "");
@@ -643,7 +647,7 @@ void(void) race_records_save {
 		sp = race_records_speed[i];
 		id = race_records_id[i];
 		d = race_records_date[i];
-		db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/time"), ((t > 0) ? strcat(ftos(t), "t8") : ""));
+		db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/time"), ((t > 0) ? race_records_time_to_string(t) : ""));
 		if (id != "") {
 			db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/id"), id);
 			db_put(db_server, strcat(mapname, race_records_path, ftos(i), "/netname"), "");

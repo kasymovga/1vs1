@@ -18,3 +18,5 @@ void(string n, string id) race_records_link_name_to_id;
 float(string cmd, float argc) race_records_cmd;
 void(string id, string name) race_records_id_ref_counter_increase;
 float(string id) race_records_id_ref_counter_decrease;
+string (float t) race_records_time_to_string;
+float (string s) race_records_string_to_time;
