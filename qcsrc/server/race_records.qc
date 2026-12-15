@@ -553,7 +553,7 @@ void(void) race_records_to_html {
 			if (breaked) {
 				fputs(f, "<td>\n<td>\n");
 			} else {
-				t = stof(db_get(db_server, strcat(s, p, "time")));
+				t = race_records_string_to_time(db_get(db_server, strcat(s, p, "time")));
 				fputs(f, strcat("<td>", TIME_ENCODED_TOSTRING(t), "\n"));
 				fputs(f, strcat("<td>", race_records_html_escape(n), "\n"));
 			}
