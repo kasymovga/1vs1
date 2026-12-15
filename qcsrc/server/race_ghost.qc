@@ -154,7 +154,7 @@ void(entity pl, float t) race_ghost_best_session_update {
 			strftime(TRUE, "%Y-%m-%d_%H:%M"),
 			" ", uri_escape((pl.clid == "") ? "<ERROR>" : pl.clid),
 			" ", uri_escape((pl.netname == "") ? "<ERROR>" : pl.netname),
-			" ", ftos(t));
+			" ", ftos(t), "t8");
 	entity e;
 	CLIENT_FOR_EACH_REAL(e) // print_all will send message to udp chat too, so print_to is better here
 		print_to(e, PRINT_CHAT, "^8* ^7Session^8 CTS Ghost updated with ^7{1}^8's result of ^7{2}", pl.netname, TIME_ENCODED_TOSTRING(t), "");
@@ -234,7 +234,7 @@ void(void) race_ghost_init {
 			race_ghost_best = race_ghost_spawn();
 			string s;
 			race_ghost_best.message = str_zone_ifneeded(fgets(f));
-			race_ghost_best.speed = stof(str_car(str_cdr(str_cdr(str_cdr(race_ghost_best.message))))); // 4th argument
+			race_ghost_best.speed = race_records_string_to_time(str_car(str_cdr(str_cdr(str_cdr(race_ghost_best.message))))); // 4th argument
 			while ((s = fgets(f))) {
 				str_array_set(race_ghost_best.lip, race_ghost_best.state, s);
 				race_ghost_best.state++;
