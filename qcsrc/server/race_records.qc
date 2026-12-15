@@ -626,7 +626,7 @@ void(void) race_records_save {
 	id = race_records_id[0];
 	sp = race_records_speed[0];
 	d = race_records_date[0];
-	db_put(db_server, strcat(mapname, race_records_path, "time"),  ((t > 0) ? ftos(t) : ""));
+	db_put(db_server, strcat(mapname, race_records_path, "time"),  ((t > 0) ? strcat(ftos(t), "t8") : ""));
 	if (id != "") {
 		db_put(db_server, strcat(mapname, race_records_path, "id"), id);
 		db_put(db_server, strcat(mapname, race_records_path, "netname"), "");
