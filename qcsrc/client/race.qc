@@ -36,6 +36,7 @@ float race_checkpoints_count;
 float race_checkpoints_count_old;
 float race_checkpoints_shift;
 float race_checkpoints_last;
+void(float cp, float mytime) race_checkpoints_times_update;
 
 void(void) race_read {
 	float b;
@@ -53,6 +54,15 @@ void(void) race_read {
 		if (race_checkpoint == 0 || race_checkpoint == 254) {
 			race_penaltyaccumulator = 0;
 			race_laptime = max(time, 0.001); // valid
+			race_checkpoints_times_update(race_checkpoint, (race_previousbesttime ? (race_time - race_previousbesttime) : 0));
+			race_checkpoints_count_old = race_checkpoints_count;
+			race_checkpoints_count = 0;
+			race_checkpoints_shift = 0;
+			race_checkpoints_last = race_checkpoint;
+		} else {
+			race_checkpoints_times_update(race_checkpoint, (race_previousbesttime ? (race_time - race_previousbesttime) : 0));
+			if (race_checkpoint == 255)
+				race_checkpoints_count_old = race_checkpoints_count;
 		}
 		break;
 	case RACE_NET_CHECKPOINT_CLEAR:
@@ -133,7 +143,7 @@ string(float myspeed, float hisspeed) race_speed_string {
 	return "";
 }
 
-void(float cp, float mytime) race_checkpoints_times_update {
+void(float cp, float delta) race_checkpoints_times_update {
 	if (race_checkpoints_last == cp || race_time == 0) return;
 	race_checkpoints_last = cp;
 	if (race_checkpoints_count > 9) {
@@ -157,13 +167,13 @@ void(float cp, float mytime) race_checkpoints_times_update {
 		race_checkpoints_times[8] = race_checkpoints_times[9];
 		race_checkpoints_deltas[8] = race_checkpoints_deltas[9];
 		race_checkpoints_times[9] = race_time;
-		race_checkpoints_deltas[9] = mytime;
+		race_checkpoints_deltas[9] = delta;
 		return;
 	}
 	race_checkpoints_times[race_checkpoints_count] = race_time;
-	race_checkpoints_deltas[race_checkpoints_count] = mytime;
+	race_checkpoints_deltas[race_checkpoints_count] = delta;
 	race_checkpoints_times_old[race_checkpoints_count] = race_time;
-	race_checkpoints_deltas_old[race_checkpoints_count] = mytime;
+	race_checkpoints_deltas_old[race_checkpoints_count] = delta;
 	race_checkpoints_count++;
 	race_checkpoints_count_old = max(race_checkpoints_count, race_checkpoints_count_old);
 }
@@ -205,20 +215,12 @@ string(float cp, float mytime, float histime, float lapdelta, string hisname) ra
 		col = "^7";
 
 	if (cp == 254) {
-		race_checkpoints_count = 0;
-		race_checkpoints_shift = 0;
-		race_checkpoints_last = cp;
 		cpname = "Start line";
 	} else if (cp == 255) {
-		race_checkpoints_times_update(cp, mytime);
-		race_checkpoints_count_old = race_checkpoints_count;
 		cpname = "Finish line";
 	} else if (cp) {
-		race_checkpoints_times_update(cp, mytime);
 		cpname = strcat("Intermediate ", ftos(cp));
 	} else {
-		race_checkpoints_times_update(cp, mytime);
-		race_checkpoints_count_old = race_checkpoints_count;
 		cpname = "Finish line";
 	}
 	if (histime < 0 || cp == 254)
