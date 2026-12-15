@@ -2,6 +2,7 @@ float FLAG_ONGROUND_OR_SLICK = (FLAG_ONGROUND | FLAG_SLICK);
 float FLAG_ONGROUND_OR_SLICK_OR_CLIMB = (FLAG_ONGROUND | FLAG_SLICK | FLAG_CLIMB);
 float physics_lastflags;
 float physics_groundvelocity_dotproduct;
+vector physics_skimming_velocity;
 vector physics_ground_normal;
 
 void(void) physics_impact {
@@ -30,6 +31,10 @@ void(void) physics_impact {
 		other = oldself;
 		self.touch(); //Lets hope there is not trace function in this touch function
 		self = oldself;
+		if (physics_velocity != self.velocity) {
+			physics_velocity = self.velocity;
+			physics_skimming_velocity = self.velocity; // hm, maybe better way exists?
+		}
 		other = oldother;
 		trace_plane_normal = old_trace_plane_normal;
 	}
@@ -178,7 +183,7 @@ void(void) physics_move {
 	float halfgrav;
 	halfgrav = physics_gravity_factor * sv_gravity * frametime * 0.5;
 	physics_velocity_z -= halfgrav;
-	vector primalvelocity = physics_velocity;
+	physics_skimming_velocity = physics_velocity;
 	for (bump = 0, t = frametime; bump < 8 && physics_velocity != '0 0 0'; bump++) {
 		neworigin = self.origin + t * physics_velocity;
 		trace_box(self.origin, self.mins, self.maxs, neworigin, TRACE_MOVE_NORMAL, self);
@@ -204,7 +209,7 @@ void(void) physics_move {
 			if (g_skimming_time)
 			if (!(physics_lastflags & FLAG_ONGROUND) && (trace1_plane_normal_z > 0.7) && physics_velocity_z < -0.125 * sv_jumpvelocity) {
 				if not(physics_skimming)
-					primalvelocity = physics_velocity - (trace1_plane_normal * physics_velocity) * trace1_plane_normal;
+					physics_skimming_velocity = physics_velocity - (trace1_plane_normal * physics_velocity) * trace1_plane_normal;
 
 				physics_skimming = g_skimming_time + t * (1 - trace_fraction);
 			}
@@ -299,7 +304,7 @@ void(void) physics_move {
 		physics_velocity = physics_velocity - f * trace1_plane_normal;
 	}
 	if (physics_skimming > 0) {
-		physics_velocity = primalvelocity;
+		physics_velocity = physics_skimming_velocity;
 		physics_skimming -= frametime;
 		if (physics_skimming < 0)
 			physics_skimming = 0;
