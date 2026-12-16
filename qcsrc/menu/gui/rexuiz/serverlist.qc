@@ -40,6 +40,7 @@ entity(void) gui_rexuiz_serverlist_spawn {
 	me.controlledTextbox = NULL;
 	me.ipAddressBox = NULL;
 	me.favoriteButton = NULL;
+	me.blacklistButton = NULL;
 	me.nextRefreshTime = 0;
 	me.refreshServerList = gui_rexuiz_serverlist_refresh; // refresh mode: 0 = just reparametrize, 1 = send new requests, 2 = clear
 	me.needsRefresh = 1;
@@ -100,6 +101,123 @@ void(string srv) gui_rexuiz_serverlist_favorite_toggle {
 	resorthostcache();
 }
 
+// File-backed blacklist (immune to server stuffcmd) + Menu-QC bottom-sorting index map
+float slist_blacklist_buf;
+float slist_blacklist_count;
+float slist_blacklist_loaded;
+float slist_order_buf;
+float slist_order_count;
+float slist_non_bl_count;
+
+void(void) gui_rexuiz_serverlist_blacklist_load {
+	float f;
+	string line;
+	if (slist_blacklist_loaded)
+		return;
+	slist_blacklist_loaded = TRUE;
+	slist_blacklist_buf = str_array_create();
+	slist_blacklist_count = 0;
+	f = fopen("serverlistblacklist.txt", FILE_READ);
+	if (f < 0)
+		return;
+	while ((line = fgets(f))) {
+		if (line != "") {
+			str_array_set(slist_blacklist_buf, slist_blacklist_count, line);
+			slist_blacklist_count += 1;
+		}
+	}
+	fclose(f);
+}
+
+void(void) gui_rexuiz_serverlist_blacklist_save {
+	float f, i;
+	f = fopen("serverlistblacklist.txt", FILE_WRITE);
+	if (f < 0)
+		return;
+	for (i = 0; i < slist_blacklist_count; ++i)
+		fputs(f, strcat(str_array_get(slist_blacklist_buf, i), "\n"));
+	fclose(f);
+}
+
+float(string srv) gui_rexuiz_serverlist_is_blacklisted {
+	float i;
+	string resolved;
+	if (srv == "")
+		return FALSE;
+	gui_rexuiz_serverlist_blacklist_load();
+	if (slist_blacklist_count <= 0)
+		return FALSE;
+	resolved = netaddress_resolve(srv, 26000);
+	if (resolved == "")
+		resolved = srv;
+	for (i = 0; i < slist_blacklist_count; ++i)
+		if (str_array_get(slist_blacklist_buf, i) == resolved)
+			return TRUE;
+	return FALSE;
+}
+
+void(float n) gui_rexuiz_serverlist_rebuild_order {
+	float i, out;
+	gui_rexuiz_serverlist_blacklist_load();
+	if (slist_order_buf <= 0)
+		slist_order_buf = str_array_create();
+	out = 0;
+	if (slist_blacklist_count <= 0) {
+		for (i = 0; i < n; ++i) {
+			str_array_set(slist_order_buf, out, ftos(i));
+			out += 1;
+		}
+		slist_non_bl_count = out;
+		slist_order_count = out;
+		return;
+	}
+	// Pass 1: non-blacklisted servers in their engine-sorted order
+	for (i = 0; i < n; ++i) {
+		if (!gui_rexuiz_serverlist_is_blacklisted(gethostcachestring(SERVERLIST_FIELD_CNAME, i))) {
+			str_array_set(slist_order_buf, out, ftos(i));
+			out += 1;
+		}
+	}
+	slist_non_bl_count = out;
+	// Pass 2: blacklisted servers sorted to the bottom
+	for (i = 0; i < n; ++i) {
+		if (gui_rexuiz_serverlist_is_blacklisted(gethostcachestring(SERVERLIST_FIELD_CNAME, i))) {
+			str_array_set(slist_order_buf, out, ftos(i));
+			out += 1;
+		}
+	}
+	slist_order_count = out;
+}
+
+float(float display_i) gui_rexuiz_serverlist_real_index {
+	if (slist_order_buf > 0 && display_i >= 0 && display_i < slist_order_count)
+		return stof(str_array_get(slist_order_buf, display_i));
+	return display_i;
+}
+
+void(string srv) gui_rexuiz_serverlist_blacklist_toggle {
+	string resolved;
+	float i, j;
+	gui_rexuiz_serverlist_blacklist_load();
+	resolved = netaddress_resolve(srv, 26000);
+	if (resolved == "")
+		return;
+	for (i = 0; i < slist_blacklist_count; ++i) {
+		if (str_array_get(slist_blacklist_buf, i) == resolved) {
+			for (j = i; j + 1 < slist_blacklist_count; ++j)
+				str_array_set(slist_blacklist_buf, j, str_array_get(slist_blacklist_buf, j + 1));
+			slist_blacklist_count -= 1;
+			gui_rexuiz_serverlist_blacklist_save();
+			gui_rexuiz_serverlist_rebuild_order(gethostcachevalue(VM_SLIST_HOSTCACHEVIEWCOUNT));
+			return;
+		}
+	}
+	str_array_set(slist_blacklist_buf, slist_blacklist_count, resolved);
+	slist_blacklist_count += 1;
+	gui_rexuiz_serverlist_blacklist_save();
+	gui_rexuiz_serverlist_rebuild_order(gethostcachevalue(VM_SLIST_HOSTCACHEVIEWCOUNT));
+}
+
 entity(void) gui_rexuiz_serverlist_make {
 	entity me;
 	me = gui_rexuiz_serverlist_spawn();
@@ -128,7 +246,7 @@ void(entity me, float i) gui_rexuiz_serverlist_select {
 		return; // sorry, it would be wrong
 
 	str_unzone_ifneeded(me.selectedServer);
-	me.selectedServer = str_zone_ifneeded(gethostcachestring(SERVERLIST_FIELD_CNAME, me.selectedItem));
+	me.selectedServer = str_zone_ifneeded(gethostcachestring(SERVERLIST_FIELD_CNAME, gui_rexuiz_serverlist_real_index(me.selectedItem)));
 	me.ipAddressBox.setText(me.ipAddressBox, me.selectedServer);
 	me.ipAddressBox.cursorPos = strlen(me.selectedServer);
 	me.ipAddressBoxFocused = -1;
@@ -183,6 +301,7 @@ void(entity me, float mode) gui_rexuiz_serverlist_refresh {
 
 		sethostcachesort(me.currentSortField, o);
 		resorthostcache();
+		gui_rexuiz_serverlist_rebuild_order(gethostcachevalue(VM_SLIST_HOSTCACHEVIEWCOUNT));
 		if (mode >= 1) {
 			refreshhostcache();
 			if (cvar("sv_udppunchhole")) {
@@ -221,12 +340,14 @@ void(entity me) gui_rexuiz_serverlist_draw {
 		me.nItems = n;
 		gui_rexuiz_serverlist_refresh(me, 0);
 	}
+	if (slist_order_count != me.nItems)
+		gui_rexuiz_serverlist_rebuild_order(me.nItems);
 	me.connectButton.disabled = ((me.nItems == 0) && (me.ipAddressBox.text == ""));
 	me.infoButton.disabled = ((me.nItems == 0) || !owned);
 	found = 0;
 	if (me.selectedServer) {
 		for (i = 0; i < me.nItems; ++i)
-			if (gethostcachestring(SERVERLIST_FIELD_CNAME, i) == me.selectedServer) {
+			if (gethostcachestring(SERVERLIST_FIELD_CNAME, gui_rexuiz_serverlist_real_index(i)) == me.selectedServer) {
 			if (i != me.selectedItem) {
 				me.selectedItem = i;
 			}
@@ -240,7 +361,7 @@ void(entity me) gui_rexuiz_serverlist_draw {
 				me.selectedItem = me.nItems - 1;
 
 			str_unzone_ifneeded(me.selectedServer);
-			me.selectedServer = str_zone_ifneeded(gethostcachestring(SERVERLIST_FIELD_CNAME, me.selectedItem));
+			me.selectedServer = str_zone_ifneeded(gethostcachestring(SERVERLIST_FIELD_CNAME, gui_rexuiz_serverlist_real_index(me.selectedItem)));
 		}
 	if (owned) {
 		if (me.selectedServer != me.ipAddressBox.text) {
@@ -255,6 +376,13 @@ void(entity me) gui_rexuiz_serverlist_draw {
 				me.favoriteButton.setText(me.favoriteButton, _("Remove"));
 			else
 				me.favoriteButton.setText(me.favoriteButton, _("Bookmark"));
+
+			if (me.blacklistButton) {
+				if (gui_rexuiz_serverlist_is_blacklisted(me.ipAddressBox.text))
+					me.blacklistButton.setText(me.blacklistButton, _("Un-blacklist"));
+				else
+					me.blacklistButton.setText(me.blacklistButton, _("Blacklist"));
+			}
 		}
 		me.ipAddressBoxFocused = me.ipAddressBox.focused;
 	}
@@ -423,8 +551,17 @@ void(entity btn, entity me) gui_rexuiz_serverlist_favorite_click {
 	}
 }
 
+void(entity btn, entity me) gui_rexuiz_serverlist_blacklist_click {
+	string ipstr;
+	ipstr = netaddress_resolve(me.ipAddressBox.text, 26000);
+	if (ipstr != "") {
+		gui_rexuiz_serverlist_blacklist_toggle(me.ipAddressBox.text);
+		me.ipAddressBoxFocused = -1;
+	}
+}
+
 void(entity btn, entity me) gui_rexuiz_serverlist_info_click {
-	me.onClickEntity.loadServerInfo(me.onClickEntity, me.selectedItem);
+	me.onClickEntity.loadServerInfo(me.onClickEntity, gui_rexuiz_serverlist_real_index(me.selectedItem));
 	gui_modalcontroller_open_click(me, main.serverInfoDialog);
 }
 
@@ -437,41 +574,48 @@ void(entity me, float i, vector absSize, float isSelected) gui_rexuiz_serverlist
 	// layout: Ping, Server name, Map name, NP, TP, MP
 	string s;
 	float p;
+	float real_i = gui_rexuiz_serverlist_real_index(i);
+	float is_blacklisted = (slist_blacklist_count > 0 && i >= slist_non_bl_count);
 	vector theColor;
 	float theAlpha;
 	if (isSelected)
 		gui_draw_fill('0 0 0', '1 1 0', SKINCOLOR_LISTBOX_SELECTED, SKINALPHA_LISTBOX_SELECTED);
 
-	if (gethostcachenumber(SERVERLIST_FIELD_NUMPLAYERS, i) >= gethostcachenumber(SERVERLIST_FIELD_MAXPLAYERS, i))
+	if (gethostcachenumber(SERVERLIST_FIELD_NUMPLAYERS, real_i) >= gethostcachenumber(SERVERLIST_FIELD_MAXPLAYERS, real_i))
 		theAlpha = SKINALPHA_SERVERLIST_FULL;
-	else if not(gethostcachenumber(SERVERLIST_FIELD_NUMHUMANS, i))
+	else if not(gethostcachenumber(SERVERLIST_FIELD_NUMHUMANS, real_i))
 		theAlpha = SKINALPHA_SERVERLIST_EMPTY;
 	else
 		theAlpha = 1;
 
-	p = gethostcachenumber(SERVERLIST_FIELD_PING, i);
-	if (p < 75)
-		theColor = SKINCOLOR_SERVERLIST_LOWPING + (SKINCOLOR_SERVERLIST_MEDPING - SKINCOLOR_SERVERLIST_LOWPING) * (p / 75);
-	else if (p < 200)
-		theColor = SKINCOLOR_SERVERLIST_MEDPING + (SKINCOLOR_SERVERLIST_HIGHPING - SKINCOLOR_SERVERLIST_MEDPING) * ((p - 75) / (200 - 75));
-	else if (p < 500) {
-		theColor = SKINCOLOR_SERVERLIST_HIGHPING;
-		theAlpha *= 1 + (SKINALPHA_SERVERLIST_HIGHPING - 1) * ((p - 200) / (500 - 200));
+	p = gethostcachenumber(SERVERLIST_FIELD_PING, real_i);
+	if (is_blacklisted) {
+		theColor = '0.5 0.5 0.5';
+		theAlpha = 0.55;
 	} else {
-		theColor = eX;
-		theAlpha *= SKINALPHA_SERVERLIST_HIGHPING;
-	}
-	if (gethostcachenumber(SERVERLIST_FIELD_ISFAVORITE, i)) {
-		theColor = theColor * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINCOLOR_SERVERLIST_FAVORITE * SKINALPHA_SERVERLIST_FAVORITE;
-		theAlpha = theAlpha * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINALPHA_SERVERLIST_FAVORITE;
+		if (p < 75)
+			theColor = SKINCOLOR_SERVERLIST_LOWPING + (SKINCOLOR_SERVERLIST_MEDPING - SKINCOLOR_SERVERLIST_LOWPING) * (p / 75);
+		else if (p < 200)
+			theColor = SKINCOLOR_SERVERLIST_MEDPING + (SKINCOLOR_SERVERLIST_HIGHPING - SKINCOLOR_SERVERLIST_MEDPING) * ((p - 75) / (200 - 75));
+		else if (p < 500) {
+			theColor = SKINCOLOR_SERVERLIST_HIGHPING;
+			theAlpha *= 1 + (SKINALPHA_SERVERLIST_HIGHPING - 1) * ((p - 200) / (500 - 200));
+		} else {
+			theColor = eX;
+			theAlpha *= SKINALPHA_SERVERLIST_HIGHPING;
+		}
+		if (gethostcachenumber(SERVERLIST_FIELD_ISFAVORITE, real_i)) {
+			theColor = theColor * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINCOLOR_SERVERLIST_FAVORITE * SKINALPHA_SERVERLIST_FAVORITE;
+			theAlpha = theAlpha * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINALPHA_SERVERLIST_FAVORITE;
+		}
 	}
 	s = ftos(p);
 	gui_draw_text(me.realUpperMargin * eY + (me.columnPingSize - gui_text_width(s, 0) * me.realFontSize_x) * eX, s, me.realFontSize, theColor, theAlpha, 0);
-	s = gui_draw_text_shorten_to_width(gethostcachestring(SERVERLIST_FIELD_NAME, i), me.columnNameSize / me.realFontSize_x, 0);
+	s = gui_draw_text_shorten_to_width(gethostcachestring(SERVERLIST_FIELD_NAME, real_i), me.columnNameSize / me.realFontSize_x, 0);
 	gui_draw_text(me.realUpperMargin * eY + me.columnNameOrigin * eX, s, me.realFontSize, theColor, theAlpha, 0);
-	s = gui_draw_text_shorten_to_width(gethostcachestring(SERVERLIST_FIELD_MAP, i), me.columnMapSize / me.realFontSize_x, 0);
+	s = gui_draw_text_shorten_to_width(gethostcachestring(SERVERLIST_FIELD_MAP, real_i), me.columnMapSize / me.realFontSize_x, 0);
 	gui_draw_text(me.realUpperMargin * eY + (me.columnMapOrigin + (me.columnMapSize - gui_text_width(s, 0) * me.realFontSize_x) * 0.5) * eX, s, me.realFontSize, theColor, theAlpha, 0);
-	s = gethostcachestring(SERVERLIST_FIELD_QCSTATUS, i);
+	s = gethostcachestring(SERVERLIST_FIELD_QCSTATUS, real_i);
 	p = strstrofs(s, ":", 0);
 	if (p >= 0)
 		s = str_sub(s, 0, p);
@@ -480,8 +624,10 @@ void(entity me, float i, vector absSize, float isSelected) gui_rexuiz_serverlist
 
 	s = gui_draw_text_shorten_to_width(s, me.columnMapSize / me.realFontSize_x, 0);
 	gui_draw_text(me.realUpperMargin * eY + (me.columnTypeOrigin + (me.columnTypeSize - gui_text_width(s, 0) * me.realFontSize_x) * 0.5) * eX, s, me.realFontSize, theColor, theAlpha, 0);
-	s = strcat(ftos(gethostcachenumber(SERVERLIST_FIELD_NUMHUMANS, i)), "/", ftos(gethostcachenumber(SERVERLIST_FIELD_MAXPLAYERS, i)));
+	s = strcat(ftos(gethostcachenumber(SERVERLIST_FIELD_NUMHUMANS, real_i)), "/", ftos(gethostcachenumber(SERVERLIST_FIELD_MAXPLAYERS, real_i)));
 	gui_draw_text(me.realUpperMargin * eY + (me.columnPlayersOrigin + (me.columnPlayersSize - gui_text_width(s, 0) * me.realFontSize_x) * 0.5) * eX, s, me.realFontSize, theColor, theAlpha, 0);
+	if (is_blacklisted)
+		gui_draw_fill('0 0.5 0', '1 0.06 0', '0.6 0.6 0.6', 0.75);
 }
 
 float(entity me, float scan, float ascii, float shift) gui_rexuiz_serverlist_key_down {
@@ -493,7 +639,7 @@ float(entity me, float scan, float ascii, float shift) gui_rexuiz_serverlist_key
 		gui_rexuiz_serverlist_connect_click(NULL, me);
 		return 1;
 	} else if (scan == VM_K_MOUSE2 || scan == VM_K_SPACE) {
-		main.serverInfoDialog.loadServerInfo(main.serverInfoDialog, me.selectedItem);
+		main.serverInfoDialog.loadServerInfo(main.serverInfoDialog, gui_rexuiz_serverlist_real_index(me.selectedItem));
 		gui_modalcontroller_origin_open_click(me, main.serverInfoDialog, org, sz);
 	} else if (scan == VM_K_INS || scan == VM_K_MOUSE3) {
 		i = me.selectedItem;
