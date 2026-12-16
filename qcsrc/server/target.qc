@@ -245,6 +245,14 @@ void(void) target_speed_use {
 		if (self.spawnflags & 32) v += '0 -1 0';
 		if (self.spawnflags & 64) v += '0 0 1';
 		if (self.spawnflags & 128) v += '0 0 -1';
+		if (self.spawnflags & 2) {
+			if (self.spawnflags & 4) activator.velocity_x = max(-activator.velocity_x, activator.velocity_x);
+			if (self.spawnflags & 8) activator.velocity_x = min(-activator.velocity_x, activator.velocity_x);
+			if (self.spawnflags & 16) activator.velocity_y = max(-activator.velocity_y, activator.velocity_y);
+			if (self.spawnflags & 32) activator.velocity_y = min(-activator.velocity_y, activator.velocity_y);
+			if (self.spawnflags & 64) activator.velocity_z = max(-activator.velocity_z, activator.velocity_z);
+			if (self.spawnflags & 128) activator.velocity_z = min(-activator.velocity_z, activator.velocity_z);
+		}
 		activator.velocity = activator.velocity + normalize(v) * s;
 	} else if (self.spawnflags & (128 | 64 | 32 | 16 | 8 | 4)) {
 		if (self.spawnflags & 2) {
