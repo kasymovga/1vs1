@@ -553,6 +553,7 @@ void(void) physics_init {
 
 	CVAR_CACHE(g_adjust_view_offset);
 	g_waterfriction = physics_cvar("sv_waterfriction");
+	CVAR_CACHE(g_waterfriction_use_waterlevel);
 	g_wateraccelerate = physics_cvar("sv_wateraccelerate");
 	CVAR_CACHE(g_maxwaterspeed);
 	if (g_dodging) {
@@ -756,6 +757,7 @@ float(entity to, float sf) physics_send {
 				+ (g_nofriction_cpm_hacks ? 16 : 0)
 				+ (g_steponskydamage ? 32 : 0)
 				+ (g_steponslope ? 64 : 0)
+				+ (g_waterfriction_use_waterlevel ? 128 : 0)
 				;
 		net_write_byte(MSG_ENTITY, switches);
 		if (g_walljump) {

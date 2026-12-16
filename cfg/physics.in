@@ -72,3 +72,4 @@ set sv_overbounce_sound "sound/nexball/bounce.wav"
 set g_walk_align_to_ground 0
 set g_nofriction_cpm_hacks 0
 set g_steponslope 0
+set g_waterfriction_use_waterlevel 0

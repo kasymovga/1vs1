@@ -424,6 +424,7 @@ void(float isnew) physics_read {
 		g_nofriction_cpm_hacks = switches & 16;
 		g_steponskydamage = switches & 32;
 		g_steponslope = switches & 64;
+		g_waterfriction_use_waterlevel = switches & 128;
 		if (g_sideview)
 			physics_plug_adjust_view = physics_side_adjust_view;
 		else if (g_topview)

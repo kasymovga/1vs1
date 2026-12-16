@@ -915,7 +915,7 @@ void(void) physics_player_frame {
 			wishspeed = g_maxwaterspeed * maxspd_mod;
 
 		// water friction
-		physics_velocity = physics_velocity * max(0, 1 - frametime * g_waterfriction);
+		physics_velocity = physics_velocity * max(0, 1 - frametime * g_waterfriction * (g_waterfriction_use_waterlevel ? (physics_waterlevel - 1) : 1));
 		// water acceleration
 		physics_accelerate(wishdir, wishspeed, wishspeed, g_wateraccelerate*maxspd_mod, 1, 0);
 	} else if (physics_ladder || (physics_ladder_normal != '0 0 0' && physics_check_ladder_surface())) {
