@@ -27,6 +27,7 @@ entity(void) gui_rexuiz_serverlist_spawn;
 .entity controlledTextbox;
 .entity ipAddressBox;
 .entity favoriteButton;
+.entity blacklistButton;
 .float nextRefreshTime;
 .void(entity, float) refreshServerList; // refresh mode: 0 = just reparametrize, 1 = send new requests, 2 = clear
 .float needsRefresh;
@@ -49,4 +50,5 @@ void(entity box, entity me) gui_rexuiz_serverlist_show_empty_click;
 void(entity box, entity me) gui_rexuiz_serverlist_show_full_click;
 void(entity box, entity me) gui_rexuiz_serverlist_filter_change;
 void(entity btn, entity me) gui_rexuiz_serverlist_favorite_click;
+void(entity btn, entity me) gui_rexuiz_serverlist_blacklist_click;
 void(entity btn, entity me) gui_rexuiz_serverlist_info_click;

@@ -77,4 +77,5 @@ void(void) serverlist_fields_update {
 	SERVERLIST_FIELD_PLAYERS = gethostcacheindexforkey( "players" );
 	SERVERLIST_FIELD_QCSTATUS = gethostcacheindexforkey( "qcstatus" );
 	SERVERLIST_FIELD_ISFAVORITE = gethostcacheindexforkey( "isfavorite" );
+	SERVERLIST_FIELD_ISBLACKLISTED = gethostcacheindexforkey( "isblacklisted" );
 }

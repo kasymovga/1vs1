@@ -40,6 +40,7 @@ entity(void) gui_rexuiz_serverlist_spawn {
 	me.controlledTextbox = NULL;
 	me.ipAddressBox = NULL;
 	me.favoriteButton = NULL;
+	me.blacklistButton = NULL;
 	me.nextRefreshTime = 0;
 	me.refreshServerList = gui_rexuiz_serverlist_refresh; // refresh mode: 0 = just reparametrize, 1 = send new requests, 2 = clear
 	me.needsRefresh = 1;
@@ -97,6 +98,50 @@ void(string srv) gui_rexuiz_serverlist_favorite_toggle {
 		s1 = " ";
 
 	cvar_set("net_slist_favorites", strcat(s, " ", srv));
+	resorthostcache();
+}
+
+float(string srv) gui_rexuiz_serverlist_is_blacklisted {
+	float i, n;
+	if (srv == "")
+		return FALSE;
+
+	srv = netaddress_resolve(srv, 26000);
+	n = tokenize_console(cvar_string("net_slist_blacklist"));
+	for (i = 0; i < n; ++i)
+		if (srv == netaddress_resolve(argv(i), 26000))
+			return TRUE;
+
+	return FALSE;
+}
+
+void(string srv) gui_rexuiz_serverlist_blacklist_toggle {
+	string s, s0, s1, s2, srv_resolved;
+	float i, n;
+	srv_resolved = netaddress_resolve(srv, 26000);
+	s = cvar_string("net_slist_blacklist");
+	n = tokenize_console(s);
+	for (i = 0; i < n; ++i)
+		if (srv_resolved == netaddress_resolve(argv(i), 26000)) {
+			s0 = s1 = s2 = "";
+			if (i > 0)
+				s0 = str_sub(s, 0, argv_end_index(i - 1));
+
+			if (i < n - 1)
+				s2 = str_sub(s, argv_start_index(i + 1), -1);
+
+			if (s0 != "" && s2 != "")
+				s1 = " ";
+
+			cvar_set("net_slist_blacklist", strcat(s0, s1, s2));
+			resorthostcache();
+			return;
+		}
+	s1 = "";
+	if (s != "")
+		s1 = " ";
+
+	cvar_set("net_slist_blacklist", strcat(s, s1, srv));
 	resorthostcache();
 }
 
@@ -255,6 +300,13 @@ void(entity me) gui_rexuiz_serverlist_draw {
 				me.favoriteButton.setText(me.favoriteButton, _("Remove"));
 			else
 				me.favoriteButton.setText(me.favoriteButton, _("Bookmark"));
+
+			if (me.blacklistButton) {
+				if (gui_rexuiz_serverlist_is_blacklisted(me.ipAddressBox.text))
+					me.blacklistButton.setText(me.blacklistButton, _("Un-blacklist"));
+				else
+					me.blacklistButton.setText(me.blacklistButton, _("Blacklist"));
+			}
 		}
 		me.ipAddressBoxFocused = me.ipAddressBox.focused;
 	}
@@ -423,6 +475,15 @@ void(entity btn, entity me) gui_rexuiz_serverlist_favorite_click {
 	}
 }
 
+void(entity btn, entity me) gui_rexuiz_serverlist_blacklist_click {
+	string ipstr;
+	ipstr = netaddress_resolve(me.ipAddressBox.text, 26000);
+	if (ipstr != "") {
+		gui_rexuiz_serverlist_blacklist_toggle(me.ipAddressBox.text);
+		me.ipAddressBoxFocused = -1;
+	}
+}
+
 void(entity btn, entity me) gui_rexuiz_serverlist_info_click {
 	me.onClickEntity.loadServerInfo(me.onClickEntity, me.selectedItem);
 	gui_modalcontroller_open_click(me, main.serverInfoDialog);
@@ -449,21 +510,27 @@ void(entity me, float i, vector absSize, float isSelected) gui_rexuiz_serverlist
 	else
 		theAlpha = 1;
 
+	float is_blacklisted = (SERVERLIST_FIELD_ISBLACKLISTED >= 0 && gethostcachenumber(SERVERLIST_FIELD_ISBLACKLISTED, i));
 	p = gethostcachenumber(SERVERLIST_FIELD_PING, i);
-	if (p < 75)
-		theColor = SKINCOLOR_SERVERLIST_LOWPING + (SKINCOLOR_SERVERLIST_MEDPING - SKINCOLOR_SERVERLIST_LOWPING) * (p / 75);
-	else if (p < 200)
-		theColor = SKINCOLOR_SERVERLIST_MEDPING + (SKINCOLOR_SERVERLIST_HIGHPING - SKINCOLOR_SERVERLIST_MEDPING) * ((p - 75) / (200 - 75));
-	else if (p < 500) {
-		theColor = SKINCOLOR_SERVERLIST_HIGHPING;
-		theAlpha *= 1 + (SKINALPHA_SERVERLIST_HIGHPING - 1) * ((p - 200) / (500 - 200));
+	if (is_blacklisted) {
+		theColor = '0.5 0.5 0.5';
+		theAlpha = 0.55;
 	} else {
-		theColor = eX;
-		theAlpha *= SKINALPHA_SERVERLIST_HIGHPING;
-	}
-	if (gethostcachenumber(SERVERLIST_FIELD_ISFAVORITE, i)) {
-		theColor = theColor * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINCOLOR_SERVERLIST_FAVORITE * SKINALPHA_SERVERLIST_FAVORITE;
-		theAlpha = theAlpha * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINALPHA_SERVERLIST_FAVORITE;
+		if (p < 75)
+			theColor = SKINCOLOR_SERVERLIST_LOWPING + (SKINCOLOR_SERVERLIST_MEDPING - SKINCOLOR_SERVERLIST_LOWPING) * (p / 75);
+		else if (p < 200)
+			theColor = SKINCOLOR_SERVERLIST_MEDPING + (SKINCOLOR_SERVERLIST_HIGHPING - SKINCOLOR_SERVERLIST_MEDPING) * ((p - 75) / (200 - 75));
+		else if (p < 500) {
+			theColor = SKINCOLOR_SERVERLIST_HIGHPING;
+			theAlpha *= 1 + (SKINALPHA_SERVERLIST_HIGHPING - 1) * ((p - 200) / (500 - 200));
+		} else {
+			theColor = eX;
+			theAlpha *= SKINALPHA_SERVERLIST_HIGHPING;
+		}
+		if (gethostcachenumber(SERVERLIST_FIELD_ISFAVORITE, i)) {
+			theColor = theColor * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINCOLOR_SERVERLIST_FAVORITE * SKINALPHA_SERVERLIST_FAVORITE;
+			theAlpha = theAlpha * (1 - SKINALPHA_SERVERLIST_FAVORITE) + SKINALPHA_SERVERLIST_FAVORITE;
+		}
 	}
 	s = ftos(p);
 	gui_draw_text(me.realUpperMargin * eY + (me.columnPingSize - gui_text_width(s, 0) * me.realFontSize_x) * eX, s, me.realFontSize, theColor, theAlpha, 0);
@@ -482,6 +549,8 @@ void(entity me, float i, vector absSize, float isSelected) gui_rexuiz_serverlist
 	gui_draw_text(me.realUpperMargin * eY + (me.columnTypeOrigin + (me.columnTypeSize - gui_text_width(s, 0) * me.realFontSize_x) * 0.5) * eX, s, me.realFontSize, theColor, theAlpha, 0);
 	s = strcat(ftos(gethostcachenumber(SERVERLIST_FIELD_NUMHUMANS, i)), "/", ftos(gethostcachenumber(SERVERLIST_FIELD_MAXPLAYERS, i)));
 	gui_draw_text(me.realUpperMargin * eY + (me.columnPlayersOrigin + (me.columnPlayersSize - gui_text_width(s, 0) * me.realFontSize_x) * 0.5) * eX, s, me.realFontSize, theColor, theAlpha, 0);
+	if (is_blacklisted)
+		gui_draw_fill('0 0.5 0', '1 0.06 0', '0.6 0.6 0.6', 0.75);
 }
 
 float(entity me, float scan, float ascii, float shift) gui_rexuiz_serverlist_key_down {
