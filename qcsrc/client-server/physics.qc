@@ -22,7 +22,11 @@ void(void) physics_impact {
 		entity oldself = self;
 		entity oldother = other;
 		vector old_trace_plane_normal = trace_plane_normal;
-		self.velocity = physics_velocity;
+		if (physics_skimming > 0)
+			self.velocity = physics_skimming_velocity;
+		else
+			self.velocity = physics_velocity;
+
 		self = trace_ent;
 		trace_dpstartcontents = 0;
 		trace_dphitcontents = 0;
@@ -33,7 +37,7 @@ void(void) physics_impact {
 		self = oldself;
 		if (physics_velocity != self.velocity) {
 			physics_velocity = self.velocity;
-			physics_skimming_velocity = self.velocity; // hm, maybe better way exists?
+			physics_skimming_velocity = self.velocity;
 		}
 		other = oldother;
 		trace_plane_normal = old_trace_plane_normal;
