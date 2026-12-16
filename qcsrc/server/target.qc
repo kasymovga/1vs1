@@ -236,33 +236,36 @@ void(void) target_speed_use {
 	else
 		s = self.speed;
 
-	if (self.spawnflags & 2)
-	if not(self.spawnflags & 256)
-		s = s + vlen(activator.velocity);
-
 	if (self.spawnflags & 256) {
 		vector v;
 		v = '0 0 0';
-		if (self.spawnflags & 4)
-			v += '1 0 0';
-
-		if (self.spawnflags & 8)
-			v += '-1 0 0';
-
-		if (self.spawnflags & 16)
-			v += '0 1 0';
-
-		if (self.spawnflags & 32)
-			v += '0 -1 0';
-
-		if (self.spawnflags & 64)
-			v += '0 0 1';
-
-		if (self.spawnflags & 128)
-			v += '0 0 -1';
-
-		activator.velocity = activator.velocity + v * s;
+		if (self.spawnflags & 4) v += '1 0 0';
+		if (self.spawnflags & 8) v += '-1 0 0';
+		if (self.spawnflags & 16) v += '0 1 0';
+		if (self.spawnflags & 32) v += '0 -1 0';
+		if (self.spawnflags & 64) v += '0 0 1';
+		if (self.spawnflags & 128) v += '0 0 -1';
+		activator.velocity = activator.velocity + normalize(v) * s;
+	} else if (self.spawnflags & (128 | 64 | 32 | 16 | 8 | 4)) {
+		if (self.spawnflags & 2) {
+			if (self.spawnflags & 4) activator.velocity_x += s;
+			else if (self.spawnflags & 8) activator.velocity_x -= s;
+			else if (self.spawnflags & 16) activator.velocity_y += s;
+			else if (self.spawnflags & 32) activator.velocity_y -= s;
+			else if (self.spawnflags & 64) activator.velocity_z += s;
+			else if (self.spawnflags & 128) activator.velocity_z -= s;
+		} else {
+			if (self.spawnflags & 4) activator.velocity_x = s;
+			else if (self.spawnflags & 8) activator.velocity_x = -s;
+			else if (self.spawnflags & 16) activator.velocity_y = s;
+			else if (self.spawnflags & 32) activator.velocity_y = -s;
+			else if (self.spawnflags & 64) activator.velocity_z = s;
+			else if (self.spawnflags & 128) activator.velocity_z = -s;
+		}
 	} else {
+		if (self.spawnflags & 2)
+			s = s + vlen(activator.velocity);
+
 		if (activator.velocity == '0 0 0')
 			return;
 
