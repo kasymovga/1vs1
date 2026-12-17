@@ -30,8 +30,6 @@ float race_leadlimit;
 float race_timelimit;
 float race_defrag;
 
-.entity sprite;
-
 float race_checkpoint_records[RACE_MAX_CHECKPOINTS];
 float race_checkpoint_speeds[RACE_MAX_CHECKPOINTS];
 string race_checkpoint_recordholders[RACE_MAX_CHECKPOINTS];
@@ -588,8 +586,8 @@ void(float killed) race_player_clear {
 }
 
 entity() race_client_put_spawn_point {
-	if(self.killcount == -666 || g_race_qualifying)
-		race_player_prepare();
+	if (g_race_qualifying || (self.race_movetime == 0 && self.race_laptime == 0))
+		race_player_prepare(); // new player or qualifying
 
 	race_abandon_check(self);
 	return spawn_select(FALSE);
