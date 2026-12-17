@@ -35,7 +35,7 @@ void(void) navigation_poproute;
 void(entity target_waypoint) navigation_markroutes;
 void(entity fixed_source_waypoint) navigation_markroutes_inverted;
 void(entity e, float f, float rangebias) navigation_routerating;
-void(void) navigation_poptouchedgoals;
+entity(float extended) navigation_poptouchedgoals;
 void(void) navigation_goalrating_start;
 void(void) navigation_goalrating_end;
 entity(entity ent, float walkfromwp) navigation_findnearestwaypoint;

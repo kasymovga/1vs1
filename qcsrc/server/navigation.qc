@@ -565,38 +565,26 @@ void(entity e) navigation_teleported {
 
 // removes any currently touching waypoints from the goal stack
 // (this is how bots detect if they reached a goal)
-void(void) navigation_poptouchedgoals {
+entity(float extend) navigation_poptouchedgoals {
 	vector org, m1, m2;
 	org = self.origin;
 	m1 = org + self.mins;
 	m2 = org + self.maxs;
+	entity passed = NULL;
 	vector m1_notextended = m1, m2_notextended = m2;
 	// Loose goal touching check when running
 	entity goal = self.goalcurrent;
 	entity next_goal = self.goalstack01;
-	if (next_goal && goal.classname == "waypoint" && goal.size == '0 0 0' && !(self.flags & FLAG_ONGROUND)) {
-		vector p, p_next;
-		float extend = 0;
-		p_x = bound(m1_x, goal.origin_x, m2_x);
-		p_y = bound(m1_y, goal.origin_y, m2_y);
-		p_z = bound(m1_z, goal.origin_z, m2_z);
-		extend = self.velocity * normalize(ENTITY_CENTER(self.goalcurrent) - p) * 0.25;
-		if (extend > 0) {
-			m1 -= '1 1 1' * extend;
-			m2 += '1 1 1' * extend;
-		}
+	if (next_goal && goal.classname == "waypoint" && goal.size == '0 0 0') {
+		m1 -= '1 1 1' * extend;
+		m2 += '1 1 1' * extend;
 	}
-	while (self.goalcurrent && math_boxes_overlap(m1, m2, self.goalcurrent.absmin, self.goalcurrent.absmax)) {
+	if (self.goalcurrent && math_boxes_overlap(m1, m2, self.goalcurrent.absmin, self.goalcurrent.absmax)) {
 		// Detect personal waypoints
-		if (self.aistatus & AI_STATUS_WAYPOINT_PERSONAL_GOING)
-		if ((self.goalcurrent.wpflags & WAYPOINTFLAG_PERSONAL) && self.goalcurrent.owner==self) {
-			self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_GOING;
-			self.aistatus |= AI_STATUS_WAYPOINT_PERSONAL_REACHED;
-		}
+		passed = self.goalcurrent;
 		navigation_poproute();
-		m1 = m1_notextended;
-		m2 = m2_notextended;
 	}
+	return passed;
 }
 
 // begin a goal selection session (queries spawnfunc_waypoint network)

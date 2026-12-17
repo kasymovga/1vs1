@@ -435,9 +435,15 @@ void(void) havocbot_movetogoal {
 	if (self.goalcurrent == world)
 		return;
 
-	if (self.goalcurrent)
-		navigation_poptouchedgoals();
-
+	if (self.goalcurrent) {
+		entity w = navigation_poptouchedgoals(((self.aistatus & AI_STATUS_RUNNING) ? 100 : 0));
+		if (w.classname == "waypoint")
+		if (self.aistatus & AI_STATUS_WAYPOINT_PERSONAL_GOING)
+		if ((w.wpflags & WAYPOINTFLAG_PERSONAL) && w.owner == self) {
+			self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_GOING;
+			self.aistatus |= AI_STATUS_WAYPOINT_PERSONAL_REACHED;
+		}
+	}
 	// if ran out of goals try to use an alternative goal or get a new strategy asap
 	if (self.goalcurrent == world) {
 		self.bot_strategytime = 0;

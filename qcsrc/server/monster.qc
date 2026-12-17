@@ -354,7 +354,7 @@ void monster_event_damage(entity inflictor, entity attacker, float _damage, floa
 
 vector(void) monster_get_direction {
 	if (self.goalcurrent)
-		navigation_poptouchedgoals();
+		navigation_poptouchedgoals(((self.flags & FLAG_ONGROUND) ? 0 : (vlen(self.velocity) * 0.25)));
 
 	vector v;
 	if (self.goalcurrent) {
