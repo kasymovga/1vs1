@@ -570,10 +570,12 @@ void(void) navigation_poptouchedgoals {
 	org = self.origin;
 	m1 = org + self.mins;
 	m2 = org + self.maxs;
+	vector m1_notextended = m1, m2_notextended = m2;
 	// Loose goal touching check when running
 	entity goal = self.goalcurrent;
-	if (goal.classname == "waypoint" && goal.size == '0 0 0') {
-		vector p;
+	entity next_goal = self.goalstack01;
+	if (next_goal && goal.classname == "waypoint" && goal.size == '0 0 0' && !(self.flags & FLAG_ONGROUND)) {
+		vector p, p_next;
 		float extend = 0;
 		p_x = bound(m1_x, goal.origin_x, m2_x);
 		p_y = bound(m1_y, goal.origin_y, m2_y);
@@ -592,6 +594,8 @@ void(void) navigation_poptouchedgoals {
 			self.aistatus |= AI_STATUS_WAYPOINT_PERSONAL_REACHED;
 		}
 		navigation_poproute();
+		m1 = m1_notextended;
+		m2 = m2_notextended;
 	}
 }
 
