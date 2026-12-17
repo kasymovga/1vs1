@@ -502,6 +502,7 @@ void(void) race_trigger_checkpoint_verify {
 
 void(void) spawnfunc_race_trigger_checkpoint {
 	ENTITY_NOT_PER_PLAYER();
+	self.classname = "race_trigger_checkpoint";
 	vector o;
 	if (!g_race && !g_cts) {
 		remove(self);
@@ -1054,7 +1055,6 @@ void(void) spawnfunc_race_target_start_timer {
 	race_defrag = TRUE;
 	self.cnt = 0;
 	self.spawnflags = 1;
-	self.classname = "race_trigger_checkpoint";
 	self.target = ""; //workaround for some broken defrag maps
 	spawnfunc_race_trigger_checkpoint();
 	self.solid = VM_SOLID_NOT;
@@ -1068,7 +1068,6 @@ void(void) spawnfunc_race_target_stop_timer {
 	race_defrag = TRUE;
 	self.cnt = 1;
 	self.spawnflags = 9;
-	self.classname = "race_trigger_checkpoint";
 	self.target = ""; //workaround for some broken defrag maps
 	race_timed_checkpoint = 1;
 	race_highest_checkpoint = 1;
@@ -1084,7 +1083,6 @@ void(void) spawnfunc_race_target_checkpoint {
 	race_defrag = TRUE;
 	self.cnt = 1;
 	self.spawnflags = 1;
-	self.classname = "race_trigger_checkpoint";
 	self.target = ""; //workaround for some broken defrag maps
 	spawnfunc_race_trigger_checkpoint();
 	self.solid = VM_SOLID_NOT;
