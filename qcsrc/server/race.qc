@@ -310,22 +310,6 @@ void(entity e, float cp, float t, float spd, float tvalid) race_time_send {
 		race_checkpoint_lastplayers[cp] = e;
 		race_checkpoint_lasttimes[cp] = time;
 		race_checkpoint_lastlaps[cp] = lself;
-		msg_entity = oth;
-		RACE_WRITESPECTATABLE_MSG_ONE_VARNAME(dummy3, {
-			net_write_byte(MSG_ONE, SVC_TEMPENTITY);
-			net_write_byte(MSG_ONE, NET_TE_CSQC_RACE);
-			net_write_byte(MSG_ONE, RACE_NET_CHECKPOINT_HIT_RACE_BY_OPPONENT);
-			net_write_byte(MSG_ONE, race_checkpoint_id(cp)); // checkpoint the player now is at
-			if(e == oth) {
-				net_write_int24(MSG_ONE, 0);
-				net_write_byte(MSG_ONE, 0);
-				net_write_string(MSG_ONE, "");
-			} else {
-				net_write_int24(MSG_ONE, TIME_ENCODE(time - othtime));
-				net_write_byte(MSG_ONE, lother - lself);
-				net_write_string(MSG_ONE, e.netname); // record holder
-			}
-		});
 	}
 }
 
