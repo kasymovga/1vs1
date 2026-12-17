@@ -1,3 +1,17 @@
+enum {
+	HAVOCBOT_STATUS_ROAMING = 1, // Bot is just crawling the map. No enemies at sight
+	HAVOCBOT_STATUS_ATTACKING = 2, // There are enemies at sight
+	HAVOCBOT_STATUS_RUNNING = 4, // Bot is bunny hopping
+	HAVOCBOT_STATUS_DANGER_AHEAD = 8, // There is lava/slime/trigger_hurt ahead
+	HAVOCBOT_STATUS_OUT_JUMPPAD = 16, // Trying to get out of a "vertical" jump pad
+	HAVOCBOT_STATUS_OUT_WATER = 32, // Trying to get out of water
+	HAVOCBOT_STATUS_WAYPOINT_PERSONAL_LINKING = 64, // Waiting for the personal waypoint to be linked
+	HAVOCBOT_STATUS_WAYPOINT_PERSONAL_GOING = 128, // Going to a personal waypoint
+	HAVOCBOT_STATUS_WAYPOINT_PERSONAL_REACHED = 256, // Personal waypoint reached
+	HAVOCBOT_STATUS_JETPACK_FLYING = 512,
+	HAVOCBOT_STATUS_JETPACK_LANDING = 1024,
+};
+
 float bot_ai_bunnyhop_firstjumpdelay;
 float bot_ai_bunnyhop_skilloffset;
 float bot_ai_bunnyhop_startdistance;
@@ -27,7 +41,7 @@ void(void) havocbot_ai {
 		// if we don't have a goal and we're under water look for a waypoint near the "shore" and push it
 		if (self.deadflag != DEAD_NO)
 		if (self.goalcurrent==world)
-		if (self.waterlevel==VM_WATERLEVEL_SWIMMING || self.aistatus & AI_STATUS_OUT_WATER) {
+		if (self.waterlevel==VM_WATERLEVEL_SWIMMING || self.aistatus & HAVOCBOT_STATUS_OUT_WATER) {
 			// Look for the closest waypoint out of water
 			entity newgoal, head;
 			float bestdistance, distance;
@@ -75,8 +89,8 @@ void(void) havocbot_ai {
 	havocbot_aim();
 	bot_aim_lag_update();
 	if (self.bot_aimtarg && self.bot_aimtarg.bot_attack) {
-		self.aistatus |= AI_STATUS_ATTACKING;
-		self.aistatus &= ~AI_STATUS_ROAMING;
+		self.aistatus |= HAVOCBOT_STATUS_ATTACKING;
+		self.aistatus &= ~HAVOCBOT_STATUS_ROAMING;
 		if not(plugin_chain_bot_aim()) {
 			if (self.weapon) {
 				weapon_action(self.weapon, WEAPON_REQUEST_AIM);
@@ -93,14 +107,14 @@ void(void) havocbot_ai {
 				self.lastfiredweapon = self.weapon;
 		}
 	} else if (self.goalcurrent) {
-		self.aistatus |= AI_STATUS_ROAMING;
-		self.aistatus &= ~AI_STATUS_ATTACKING;
+		self.aistatus |= HAVOCBOT_STATUS_ROAMING;
+		self.aistatus &= ~HAVOCBOT_STATUS_ATTACKING;
 		vector now,v,next;//,heading;
 		float aimdistance,skillblend,distanceblend,blend;
 		next = now = self.goalcurrent.origin - (self.origin + self.view_ofs);
 		aimdistance = vlen(now);
 		//heading = self.velocity;
-		if (self.goalstack01 != self && self.goalstack01 != world && self.aistatus & AI_STATUS_RUNNING == 0 &&
+		if (self.goalstack01 != self && self.goalstack01 != world && self.aistatus & HAVOCBOT_STATUS_RUNNING == 0 &&
 				!(self.goalcurrent.wpflags & WAYPOINTFLAG_TELEPORT))
 			next = self.goalstack01.origin - (self.origin + self.view_ofs);
 
@@ -184,25 +198,25 @@ void(vector dir) havocbot_bunnyhop {
 	float bunnyhopdistance;
 	vector deviation;
 	// Don't jump when using some weapons
-	if (self.aistatus & AI_STATUS_ATTACKING)
+	if (self.aistatus & HAVOCBOT_STATUS_ATTACKING)
 	if (self.weapon & WEAPON_CAMPINGRIFLE)
 		return;
 
 	if (self.goalcurrent.classname == "player")
 		return;
 
-	if (self.aistatus & AI_STATUS_DANGER_AHEAD) {
-		self.aistatus &= ~AI_STATUS_RUNNING;
+	if (self.aistatus & HAVOCBOT_STATUS_DANGER_AHEAD) {
+		self.aistatus &= ~HAVOCBOT_STATUS_RUNNING;
 		self.BUTTON_JUMP = FALSE;
 		self.bot_canruntogoal = 0;
 		self.bot_timelastseengoal = 0;
 		return;
 	}
 	if (self.waterlevel > VM_WATERLEVEL_WETFEET) {
-		self.aistatus &= ~AI_STATUS_RUNNING;
+		self.aistatus &= ~HAVOCBOT_STATUS_RUNNING;
 		return;
 	}
-	if (self.bot_lastseengoal != self.goalcurrent && !(self.aistatus & AI_STATUS_RUNNING)) {
+	if (self.bot_lastseengoal != self.goalcurrent && !(self.aistatus & HAVOCBOT_STATUS_RUNNING)) {
 		self.bot_canruntogoal = 0;
 		self.bot_timelastseengoal = 0;
 	}
@@ -228,7 +242,7 @@ void(vector dir) havocbot_bunnyhop {
 					if (self.bot_canruntogoal != 1)
 						return;
 
-					if (self.aistatus & AI_STATUS_ROAMING)
+					if (self.aistatus & HAVOCBOT_STATUS_ROAMING)
 					if (self.goalcurrent.classname=="waypoint")
 					if not(self.goalcurrent.wpflags & WAYPOINTFLAG_PERSONAL)
 					if (fabs(self.goalcurrent.origin_z - self.origin_z) < self.maxs_z - self.mins_z)
@@ -246,11 +260,11 @@ void(vector dir) havocbot_bunnyhop {
 						}
 					}
 					if (checkdistance) {
-						self.aistatus &= ~AI_STATUS_RUNNING;
+						self.aistatus &= ~HAVOCBOT_STATUS_RUNNING;
 						if (bunnyhopdistance > bot_ai_bunnyhop_stopdistance)
 							self.BUTTON_JUMP = TRUE;
 					} else {
-						self.aistatus |= AI_STATUS_RUNNING;
+						self.aistatus |= HAVOCBOT_STATUS_RUNNING;
 						self.BUTTON_JUMP = TRUE;
 					}
 				}
@@ -263,11 +277,11 @@ void(vector dir) havocbot_bunnyhop {
 	// Release jump button
 	if (self.flags & FLAG_ONGROUND == 0) {
 		if (self.velocity_z < 0 || vlen(self.velocity)<sv_maxspeed)
-		if not(self.aistatus & AI_STATUS_JETPACK_FLYING)
+		if not(self.aistatus & HAVOCBOT_STATUS_JETPACK_FLYING)
 			self.BUTTON_JUMP = FALSE;
 
 		// Strafe
-		if (self.aistatus & AI_STATUS_RUNNING)
+		if (self.aistatus & HAVOCBOT_STATUS_RUNNING)
 		if (vlen(self.velocity)>sv_maxspeed) {
 			deviation = vectoangles(dir) - vectoangles(self.velocity);
 			while (deviation_y < -180) deviation_y = deviation_y + 360;
@@ -314,17 +328,17 @@ void(void) havocbot_movetogoal {
 	if (self.goalcurrent==self.navigation_jetpack_goal)
 	if (self.ammo_fuel || (self.items & IT_UNLIMITED_WEAPON_AMMO)) {
 		// Take off
-		if not(self.aistatus & AI_STATUS_JETPACK_FLYING) {
+		if not(self.aistatus & HAVOCBOT_STATUS_JETPACK_FLYING) {
 			// Brake almost completely so it can get a good direction
 			if (vlen(self.velocity - self.velocity_z * '0 0 1')>10)
 				return;
 
-			self.aistatus |= AI_STATUS_JETPACK_FLYING;
+			self.aistatus |= HAVOCBOT_STATUS_JETPACK_FLYING;
 		}
 		makevectors(self.v_angle_y * '0 1 0');
 		dir = normalize(self.navigation_jetpack_point - self.origin);
 		// Landing
-		if (self.aistatus & AI_STATUS_JETPACK_LANDING) {
+		if (self.aistatus & HAVOCBOT_STATUS_JETPACK_LANDING) {
 			// Calculate brake distance in xy
 			float db, v, d;
 			vector dxy;
@@ -340,14 +354,14 @@ void(void) havocbot_movetogoal {
 				}
 				// Switch to normal mode
 				self.navigation_jetpack_goal = world;
-				self.aistatus &= ~AI_STATUS_JETPACK_LANDING;
-				self.aistatus &= ~AI_STATUS_JETPACK_FLYING;
+				self.aistatus &= ~HAVOCBOT_STATUS_JETPACK_LANDING;
+				self.aistatus &= ~HAVOCBOT_STATUS_JETPACK_FLYING;
 				return;
 			}
 		} else if (checkpvs(self.origin,self.goalcurrent)) {
 			// If I can see the goal switch to landing code
-			self.aistatus &= ~AI_STATUS_JETPACK_FLYING;
-			self.aistatus |= AI_STATUS_JETPACK_LANDING;
+			self.aistatus &= ~HAVOCBOT_STATUS_JETPACK_FLYING;
+			self.aistatus |= HAVOCBOT_STATUS_JETPACK_LANDING;
 			return;
 		}
 		// Flying
@@ -436,12 +450,17 @@ void(void) havocbot_movetogoal {
 		return;
 
 	if (self.goalcurrent) {
-		entity w = navigation_poptouchedgoals(((self.aistatus & AI_STATUS_RUNNING) ? 100 : 0));
+		float extend = 0;
+		if (self.aistatus & HAVOCBOT_STATUS_RUNNING) {
+			extend = normalize(ENTITY_CENTER(self.goalcurrent) - ENTITY_CENTER(self)) * self.velocity * 0.25;
+			if (extend < 0) extend = 0;
+		}
+		entity w = navigation_poptouchedgoals(extend);
 		if (w.classname == "waypoint")
-		if (self.aistatus & AI_STATUS_WAYPOINT_PERSONAL_GOING)
+		if (self.aistatus & HAVOCBOT_STATUS_WAYPOINT_PERSONAL_GOING)
 		if ((w.wpflags & WAYPOINTFLAG_PERSONAL) && w.owner == self) {
-			self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_GOING;
-			self.aistatus |= AI_STATUS_WAYPOINT_PERSONAL_REACHED;
+			self.aistatus &= ~HAVOCBOT_STATUS_WAYPOINT_PERSONAL_GOING;
+			self.aistatus |= HAVOCBOT_STATUS_WAYPOINT_PERSONAL_REACHED;
 		}
 	}
 	// if ran out of goals try to use an alternative goal or get a new strategy asap
@@ -465,10 +484,10 @@ void(void) havocbot_movetogoal {
 	if (self.waterlevel) {
 		if (self.waterlevel > VM_WATERLEVEL_SWIMMING) {
 		//	flatdir_z = 1;
-			self.aistatus |= AI_STATUS_OUT_WATER;
+			self.aistatus |= HAVOCBOT_STATUS_OUT_WATER;
 		} else {
 			if (self.velocity_z >= 0 && !(self.watertype == CONTENT_WATER && self.goalcurrent.origin_z < self.origin_z) &&
-					(!(self.waterlevel == VM_WATERLEVEL_WETFEET && self.watertype == CONTENT_WATER) || self.aistatus & AI_STATUS_OUT_WATER))
+					(!(self.waterlevel == VM_WATERLEVEL_WETFEET && self.watertype == CONTENT_WATER) || self.aistatus & HAVOCBOT_STATUS_OUT_WATER))
 				self.BUTTON_JUMP = TRUE;
 			else
 				self.BUTTON_JUMP = FALSE;
@@ -476,8 +495,8 @@ void(void) havocbot_movetogoal {
 		dir = normalize(flatdir);
 		makevectors(self.v_angle_y * '0 1 0');
 	} else {
-		if (self.aistatus & AI_STATUS_OUT_WATER)
-			self.aistatus &= ~AI_STATUS_OUT_WATER;
+		if (self.aistatus & HAVOCBOT_STATUS_OUT_WATER)
+			self.aistatus &= ~HAVOCBOT_STATUS_OUT_WATER;
 
 		// jump if going toward an obstacle that doesn't look like stairs we
 		// can walk up directly
@@ -502,7 +521,7 @@ void(void) havocbot_movetogoal {
 		// Look ahead
 		trace_line(self.origin + self.view_ofs , dst_ahead, TRUE, world);
 		// Check head-banging against walls
-		if (vlen(self.origin + self.view_ofs - trace_endpos) < 25 && !(self.aistatus & AI_STATUS_OUT_WATER)) {
+		if (vlen(self.origin + self.view_ofs - trace_endpos) < 25 && !(self.aistatus & HAVOCBOT_STATUS_OUT_WATER)) {
 			self.BUTTON_JUMP = TRUE;
 			if (self.facingwalltime && time > self.facingwalltime) {
 				self.ignoregoal = self.goalcurrent;
@@ -521,9 +540,9 @@ void(void) havocbot_movetogoal {
 		}
 		// Check for water/slime/lava and dangerous edges
 		// (only when the bot is on the ground or jumping intentionally)
-		self.aistatus &= ~AI_STATUS_DANGER_AHEAD;
+		self.aistatus &= ~HAVOCBOT_STATUS_DANGER_AHEAD;
 		if (trace_fraction == 1)
-		if (self.flags & FLAG_ONGROUND || self.aistatus & AI_STATUS_RUNNING || self.BUTTON_JUMP == TRUE) {
+		if (self.flags & FLAG_ONGROUND || self.aistatus & HAVOCBOT_STATUS_RUNNING || self.BUTTON_JUMP == TRUE) {
 			// Look downwards
 			trace_line(dst_ahead , dst_down, TRUE, world);
 			if (trace_endpos_z < self.origin_z + self.mins_z) {
@@ -554,7 +573,7 @@ void(void) havocbot_movetogoal {
 		evadelava_z = 0;
 		makevectors(self.v_angle_y * '0 1 0');
 		if (evadeobstacle!='0 0 0'||evadelava!='0 0 0')
-			self.aistatus |= AI_STATUS_DANGER_AHEAD;
+			self.aistatus |= HAVOCBOT_STATUS_DANGER_AHEAD;
 	}
 	dodge = havocbot_dodge();
 	dodge = dodge * bound(0,0.5+(skill+bot_dodgeskill)*0.1,1);
@@ -777,10 +796,10 @@ float(void) havocbot_moveto_refresh_route {
 
 float(vector pos) havocbot_moveto {
 	entity wp;
-	if (self.aistatus & AI_STATUS_WAYPOINT_PERSONAL_GOING) {
+	if (self.aistatus & HAVOCBOT_STATUS_WAYPOINT_PERSONAL_GOING) {
 		// Step 4: Move to waypoint
 		if (self.havocbot_personal_waypoint==world) {
-			self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_GOING;
+			self.aistatus &= ~HAVOCBOT_STATUS_WAYPOINT_PERSONAL_GOING;
 			return BOT_CMD_STATUS_ERROR;
 		}
 		if (!bot_strategytoken_taken)
@@ -793,7 +812,7 @@ float(vector pos) havocbot_moveto {
 				self.havocbot_personal_waypoint_failcounter += 1;
 				self.havocbot_personal_waypoint_searchtime = time + 2;
 				if (self.havocbot_personal_waypoint_failcounter >= 30) {
-					self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_LINKING;
+					self.aistatus &= ~HAVOCBOT_STATUS_WAYPOINT_PERSONAL_LINKING;
 					remove(self.havocbot_personal_waypoint);
 					return BOT_CMD_STATUS_ERROR;
 				}
@@ -805,23 +824,23 @@ float(vector pos) havocbot_moveto {
 		bot_aim_dir(dir, -1);
 		// Go!
 		havocbot_movetogoal();
-		if (self.aistatus & AI_STATUS_WAYPOINT_PERSONAL_REACHED) {
+		if (self.aistatus & HAVOCBOT_STATUS_WAYPOINT_PERSONAL_REACHED) {
 			// Step 5: Waypoint reached
 			remove(self.havocbot_personal_waypoint);
-			self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_REACHED;
+			self.aistatus &= ~HAVOCBOT_STATUS_WAYPOINT_PERSONAL_REACHED;
 			return BOT_CMD_STATUS_FINISHED;
 		}
 		return BOT_CMD_STATUS_EXECUTING;
 	}
 	// Step 2: Linking waypoint
-	if (self.aistatus & AI_STATUS_WAYPOINT_PERSONAL_LINKING) {
+	if (self.aistatus & HAVOCBOT_STATUS_WAYPOINT_PERSONAL_LINKING) {
 		// Wait until it is linked
 		if (self.havocbot_personal_waypoint.nextthink)
 			return BOT_CMD_STATUS_EXECUTING;
 
 		self.havocbot_personal_waypoint_searchtime = time; // so we set the route next frame
-		self.aistatus &= ~AI_STATUS_WAYPOINT_PERSONAL_LINKING;
-		self.aistatus |= AI_STATUS_WAYPOINT_PERSONAL_GOING;
+		self.aistatus &= ~HAVOCBOT_STATUS_WAYPOINT_PERSONAL_LINKING;
+		self.aistatus |= HAVOCBOT_STATUS_WAYPOINT_PERSONAL_GOING;
 		// Step 3: Route to waypoint
 		return BOT_CMD_STATUS_EXECUTING;
 	}
@@ -832,7 +851,7 @@ float(vector pos) havocbot_moveto {
 	}
 	self.havocbot_personal_waypoint = wp;
 	self.havocbot_personal_waypoint_failcounter = 0;
-	self.aistatus |= AI_STATUS_WAYPOINT_PERSONAL_LINKING;
+	self.aistatus |= HAVOCBOT_STATUS_WAYPOINT_PERSONAL_LINKING;
 	return BOT_CMD_STATUS_EXECUTING;
 }
 
