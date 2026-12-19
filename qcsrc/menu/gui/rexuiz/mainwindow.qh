@@ -8,6 +8,7 @@ entity(void) gui_rexuiz_mainwindow_spawn;
 .entity winnerDialog;
 .entity hudDialog;
 .entity serverInfoDialog;
+.entity friendContextDialog;
 .entity languageDialog;
 .entity saveLoadDialog;
 .entity mainNexposee;

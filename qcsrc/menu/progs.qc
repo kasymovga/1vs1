@@ -12,6 +12,7 @@
 #include "gui/rexuiz/tab_settings_interface.qc"
 #include "gui/rexuiz/tab_settings_advanced.qc"
 #include "gui/rexuiz/dialog_multiplayer.qc"
+#include "gui/rexuiz/dialog_friends.qc"
 #include "gui/rexuiz/tab_settings_game.qc"
 #include "gui/rexuiz/tabcontroller.qc"
 #include "gui/rexuiz/slider_resolution.qc"

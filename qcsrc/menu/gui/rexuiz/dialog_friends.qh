@@ -1,0 +1,33 @@
+entity(void) gui_rexuiz_dialog_friendcontext_spawn;
+entity(float mode) gui_rexuiz_friendslist_make;
+entity(void) gui_rexuiz_dialog_friends_spawn;
+
+.void(entity, string, string, string, entity) friendContextLoad;
+.string fcTargetNick;
+.string fcTargetServer;
+.string fcTargetCName;
+.entity fcOwnerDialog;
+.entity fcNickLabel;
+.entity fcServerLabel;
+.entity fcFriendBtn;
+.entity fcFoeBtn;
+.entity fcJoinBtn;
+.entity fcFTellBtn;
+
+.void(entity) friendsListRebuild;
+.string(entity) friendsListSelectedNick;
+.string(entity) friendsListSelectedCName;
+.float flMode;
+.float flItemBuf;
+.string flFilterString;
+.float flLastRefresh;
+.float flHoverItem;
+.entity flOwnerDialog;
+
+.void(entity) friendsDialogRefreshAll;
+.entity fdFriendsList;
+.entity fdFoesList;
+.entity fdOnlineList;
+.entity fdFriendInput;
+.entity fdFoeInput;
+.entity fdOnlineFilter;
