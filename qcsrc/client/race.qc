@@ -17,9 +17,6 @@ string race_penaltyreason; // reason for penalty
 // RACE
 float race_mycheckpoint;
 float race_mycheckpointtime;
-float race_mycheckpointdelta;
-float race_mycheckpointlapsdelta;
-string race_mycheckpointenemy;
 float race_records_time[10];
 float race_records_speed[10];
 string race_records_name[10];
@@ -77,13 +74,6 @@ void(void) race_read {
 	case RACE_NET_CHECKPOINT_HIT_RACE:
 		race_mycheckpoint = net_read_byte();
 		race_mycheckpointtime = time;
-		race_mycheckpointdelta = TIME_DECODE(net_read_int24());
-		race_mycheckpointlapsdelta = net_read_byte();
-		if (race_mycheckpointlapsdelta >= 128)
-			race_mycheckpointlapsdelta -= 256;
-
-		str_unzone_ifneeded(race_mycheckpointenemy);
-		race_mycheckpointenemy = str_zone_ifneeded(net_read_string());
 		break;
 	case RACE_NET_PENALTY_RACE:
 		race_penaltyeventtime = time;

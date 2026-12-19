@@ -33,9 +33,6 @@ float race_defrag;
 float race_checkpoint_records[RACE_MAX_CHECKPOINTS];
 float race_checkpoint_speeds[RACE_MAX_CHECKPOINTS];
 string race_checkpoint_recordholders[RACE_MAX_CHECKPOINTS];
-float race_checkpoint_lasttimes[RACE_MAX_CHECKPOINTS];
-float race_checkpoint_lastlaps[RACE_MAX_CHECKPOINTS];
-entity race_checkpoint_lastplayers[RACE_MAX_CHECKPOINTS];
 float race_spawns;
 float race_highest_place_spawn; // number of places; a place higher gets spawned at 0
 float race_lowest_place_spawn; // where to spawn in qualifying
@@ -279,35 +276,13 @@ void(entity e, float cp, float t, float spd, float tvalid) race_time_send {
 			net_write_short(MSG_ONE, recordspeed);
 		});
 	} else { // RACE! Not Qualifying
-		float lself, lother, othtime;
-		entity oth;
-		oth = race_checkpoint_lastplayers[cp];
-		if (oth) {
-			lself = score_player_add(e, SP_RACE_LAPS, 0);
-			lother = race_checkpoint_lastlaps[cp];
-			othtime = race_checkpoint_lasttimes[cp];
-		} else
-			lself = lother = othtime = 0;
-
 		msg_entity = e;
 		RACE_WRITESPECTATABLE_MSG_ONE_VARNAME(dummy2, {
 			net_write_byte(MSG_ONE, SVC_TEMPENTITY);
 			net_write_byte(MSG_ONE, NET_TE_CSQC_RACE);
 			net_write_byte(MSG_ONE, RACE_NET_CHECKPOINT_HIT_RACE);
 			net_write_byte(MSG_ONE, race_checkpoint_id(cp)); // checkpoint the player now is at
-			if(e == oth) {
-				net_write_int24(MSG_ONE, 0);
-				net_write_byte(MSG_ONE, 0);
-				net_write_string(MSG_ONE, "");
-			} else {
-				net_write_int24(MSG_ONE, TIME_ENCODE(time - race_checkpoint_lasttimes[cp]));
-				net_write_byte(MSG_ONE, lself - lother);
-				net_write_string(MSG_ONE, oth.netname); // record holder
-			}
 		});
-		race_checkpoint_lastplayers[cp] = e;
-		race_checkpoint_lasttimes[cp] = time;
-		race_checkpoint_lastlaps[cp] = lself;
 	}
 }
 
