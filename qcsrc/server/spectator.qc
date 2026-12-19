@@ -164,7 +164,7 @@ void(void) spectator_player_think {
 		spectator_player_stop();
 	}
 	if (self.enemy != oldenemy)
-		plugin_InitSpectator();
+		plugin_spectator_init();
 
 	self.delay = self.BUTTON_ATCK;
 }
@@ -193,7 +193,7 @@ void() spectator_think {
 		}
 	}
 	if (self.enemy != oldenemy)
-		plugin_InitSpectator();
+		plugin_spectator_init();
 
 	self.delay = self.BUTTON_ATCK;
 }
@@ -203,6 +203,7 @@ void() spectator_observer_think {
 		if (spectator_spectate_next() == 1) {
 			self.classname = "spectator";
 			spectator_think();
+			plugin_spectator_init();
 			return;
 		}
 	}
@@ -211,6 +212,7 @@ void() spectator_observer_think {
 	} else if (self.BUTTON_ATCK) {
 		if (spectator_spectate_next() == 1) {
 			self.classname = "spectator";
+			plugin_spectator_init();
 		}
 	} else {
 		if (self.flags & FLAG_SPAWNING) {

@@ -1,5 +1,5 @@
-// QUALIFYING
 float race_checkpoint;
+// QUALIFYING
 float race_time;
 float race_speed;
 float race_laptime;
@@ -7,19 +7,17 @@ float race_checkpointtime;
 float race_previousbesttime;
 float race_previousbestspeed;
 string race_previousbestname;
-float race_nextcheckpoint;
-float race_nextbesttime;
-string race_nextbestname;
 float race_penaltyaccumulator; // qualifying: total penalty time in tenths
 float race_penaltyeventtime; // time when the player got the penalty
 float race_penaltytime; // duration of penalty time, in tenths
 string race_penaltyreason; // reason for penalty
 // RACE
-float race_mycheckpoint;
 float race_mycheckpointtime;
+// Record table
 float race_records_time[10];
 float race_records_speed[10];
 string race_records_name[10];
+// Split timer
 float race_checkpoints_times[10];
 float race_checkpoints_deltas[10];
 float race_checkpoints_times_old[10];
@@ -28,6 +26,7 @@ float race_checkpoints_count;
 float race_checkpoints_count_old;
 float race_checkpoints_shift;
 float race_checkpoints_last;
+
 void(float cp, float delta) race_checkpoints_times_update;
 
 void(void) race_read {
@@ -61,18 +60,13 @@ void(void) race_read {
 		race_laptime = 0;
 		race_checkpointtime = 0;
 		break;
-	case RACE_NET_CHECKPOINT_NEXT_SPEC_QUALIFYING: //information about next checkpoint
+	case RACE_NET_SPECTATOR_INIT_QUALIFYING: // time information for spectator
+		print("RACE_NET_SPECTATOR_INIT_QUALIFYING\n");
 		race_laptime = net_read_coord();
 		race_checkpointtime = -99999;
-		// fall through
-	case RACE_NET_CHECKPOINT_NEXT_QUALIFYING:
-		race_nextcheckpoint = net_read_byte();
-		race_nextbesttime = TIME_DECODE(net_read_int24());
-		str_unzone_ifneeded(race_nextbestname);
-		race_nextbestname = str_zone_ifneeded(net_read_string());
 		break;
 	case RACE_NET_CHECKPOINT_HIT_RACE:
-		race_mycheckpoint = net_read_byte();
+		race_checkpoint = net_read_byte();
 		race_mycheckpointtime = time;
 		break;
 	case RACE_NET_PENALTY_RACE:
@@ -424,7 +418,7 @@ void(void) race_sbar_draw {
 	} else {
 		if (race_mycheckpointtime) {
 			a = bound(0, 2 - (time - race_mycheckpointtime), 1);
-			s = race_checkpoint_string(race_mycheckpoint, 0, "");
+			s = race_checkpoint_string(race_checkpoint, 0, "");
 			drawcolorcodedstring(m - '0 16 0' - '8 0 0' * stringwidth(s, TRUE), s, '16 16 0', sbar_alpha_fg * a, VM_DRAWFLAG_NORMAL);
 		}
 		if (race_penaltytime && !race_penaltyaccumulator) {
