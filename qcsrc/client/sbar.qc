@@ -1480,7 +1480,7 @@ void(vector score_pos, vector score_size, float score_scale) sbar_score_draw_rac
 		float distsec = 0, distmsec, minusplus;
 		racemin = floor(score/(60 * TIME_FACTOR));
 		racesec = floor((score - racemin*(60 * TIME_FACTOR))/TIME_FACTOR);
-		racemsec = score - racemin*60*TIME_FACTOR - racesec*TIME_FACTOR;
+		racemsec = math_mod(score, TIME_FACTOR) * (1000 / TIME_FACTOR);
 		//vector pos = sbar_position(score_pos, '160 34 0' * score_scale, TRUE);
 		vector pos = score_pos;
 		vector font_size;
