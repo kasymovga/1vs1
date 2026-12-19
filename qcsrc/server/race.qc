@@ -104,7 +104,6 @@ float(float f) race_checkpoint_id {
 void(entity e) race_spectator_init_send { // qualifying only
 	float recordtime;
 	string recordholder;
-	print("race spectator init\n");
 	msg_entity = self;
 	net_write_byte(MSG_ONE, SVC_TEMPENTITY);
 	net_write_byte(MSG_ONE, NET_TE_CSQC_RACE);

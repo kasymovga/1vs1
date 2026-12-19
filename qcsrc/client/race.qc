@@ -61,7 +61,6 @@ void(void) race_read {
 		race_checkpointtime = 0;
 		break;
 	case RACE_NET_SPECTATOR_INIT_QUALIFYING: // time information for spectator
-		print("RACE_NET_SPECTATOR_INIT_QUALIFYING\n");
 		race_laptime = net_read_coord();
 		race_checkpointtime = -99999;
 		break;
