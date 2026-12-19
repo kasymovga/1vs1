@@ -2,8 +2,8 @@ float race_checkpoint;
 // QUALIFYING
 float race_time;
 float race_speed;
-float race_laptime;
-float race_checkpointtime;
+float race_starttime;
+float race_qualifying_checkpointtime;
 float race_previousbesttime;
 float race_previousbestspeed;
 string race_previousbestname;
@@ -12,7 +12,7 @@ float race_penaltyeventtime; // time when the player got the penalty
 float race_penaltytime; // duration of penalty time, in tenths
 string race_penaltyreason; // reason for penalty
 // RACE
-float race_mycheckpointtime;
+float race_checkpointtime;
 // Record table
 float race_records_time[10];
 float race_records_speed[10];
@@ -41,10 +41,10 @@ void(void) race_read {
 		race_previousbestname = str_zone_ifneeded(net_read_string());
 		race_speed = net_read_short();
 		race_previousbestspeed = net_read_short();
-		race_checkpointtime = max(time, 0.001);
+		race_qualifying_checkpointtime = max(time, 0.001);
 		if (race_checkpoint == 0 || race_checkpoint == 254) {
 			race_penaltyaccumulator = 0;
-			race_laptime = max(time, 0.001); // valid
+			race_starttime = max(time, 0.001); // valid
 			race_checkpoints_times_update(race_checkpoint, (race_previousbesttime ? (race_time - race_previousbesttime) : 0));
 			race_checkpoints_count_old = race_checkpoints_count;
 			race_checkpoints_count = 0;
@@ -57,16 +57,16 @@ void(void) race_read {
 		}
 		break;
 	case RACE_NET_CHECKPOINT_CLEAR:
-		race_laptime = 0;
-		race_checkpointtime = 0;
+		race_starttime = 0;
+		race_qualifying_checkpointtime = 0;
 		break;
 	case RACE_NET_SPECTATOR_INIT_QUALIFYING: // time information for spectator
-		race_laptime = net_read_coord();
-		race_checkpointtime = -99999;
+		race_starttime = net_read_coord();
+		race_qualifying_checkpointtime = -99999;
 		break;
 	case RACE_NET_CHECKPOINT_HIT_RACE:
 		race_checkpoint = net_read_byte();
-		race_mycheckpointtime = time;
+		race_checkpointtime = time;
 		break;
 	case RACE_NET_PENALTY_RACE:
 		race_penaltyeventtime = time;
@@ -375,8 +375,8 @@ void(void) race_sbar_draw {
 		}
 	}
 	m = '0.5 0 0' * CVAR(vid_conwidth) + '0 0.25 0' * CVAR(vid_conheight);
-	if (race_checkpointtime) {
-		a = bound(0, 2 - (time - race_checkpointtime), 1);
+	if (race_qualifying_checkpointtime) {
+		a = bound(0, 2 - (time - race_qualifying_checkpointtime), 1);
 		s = "";
 		s2 = "";
 		forcetime = "";
@@ -405,18 +405,18 @@ void(void) race_sbar_draw {
 			}
 		}
 		if (forcetime != "") {
-			a = bound(0, (time - race_checkpointtime) / 0.5, 1);
+			a = bound(0, (time - race_qualifying_checkpointtime) / 0.5, 1);
 			draw_string_expanding(m - '16 0 0' * stringwidth(forcetime, FALSE), forcetime, '32 32 0', '1 1 1', sbar_alpha_fg, 0, a);
 		} else
 			a = 1;
 
-		if (race_laptime && race_checkpoint != 255) {
-			s = TIME_ENCODED_TOSTRING(TIME_ENCODE(time + race_penaltyaccumulator - race_laptime));
+		if (race_starttime && race_checkpoint != 255) {
+			s = TIME_ENCODED_TOSTRING(TIME_ENCODE(time + race_penaltyaccumulator - race_starttime));
 			drawstring(m - '16 0 0' * stringwidth(s, FALSE), s, '32 32 0', '1 1 1', sbar_alpha_fg * a, VM_DRAWFLAG_NORMAL);
 		}
 	} else {
-		if (race_mycheckpointtime) {
-			a = bound(0, 2 - (time - race_mycheckpointtime), 1);
+		if (race_checkpointtime) {
+			a = bound(0, 2 - (time - race_checkpointtime), 1);
 			s = race_checkpoint_string(race_checkpoint, 0, "");
 			drawcolorcodedstring(m - '0 16 0' - '8 0 0' * stringwidth(s, TRUE), s, '16 16 0', sbar_alpha_fg * a, VM_DRAWFLAG_NORMAL);
 		}
