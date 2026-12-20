@@ -66,7 +66,7 @@ void(void) race_read {
 		break;
 	case RACE_NET_CHECKPOINT_HIT_RACE:
 		race_checkpoint = net_read_byte();
-		race_checkpointtime = time;
+		race_checkpointtime = max(time, 0.001);
 		break;
 	case RACE_NET_PENALTY_RACE:
 		race_penaltyeventtime = time;
@@ -437,8 +437,12 @@ void(void) race_sbar_draw {
 }
 
 void(vector pos, vector gameinfo_size, float gameinfo_scale) race_hud {
-	if (view_observer_status || view_spectatee_status) return;
-	if not(CVAR(cl_cts_split_timer)) return;
+	race_sbar_draw();
+	if (view_observer_status || view_spectatee_status || !CVAR(cl_cts_split_timer) || (!race_checkpoints_count && !race_checkpoints_count_old)) {
+		rm_hud_game_info_enabled = FALSE;
+		return;
+	}
+	rm_hud_game_info_enabled = TRUE;
 	SBAR_POSITION_AND_SCALE(pos, gameinfo_scale, '120 80 0', gameinfo_size, CVAR(sbar_gameinfo_background))
 	vector pos_text = pos;
 	drawfont = sbar_font;

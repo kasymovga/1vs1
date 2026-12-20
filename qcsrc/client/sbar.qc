@@ -1519,8 +1519,6 @@ void(vector score_pos, vector score_size, float score_scale) sbar_score_draw_rac
 		sbar_draw_num(pos + '20 14 0' * score_scale, racemin, -2, 0, font_size_x, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 	} else
 		sbar_score_draw_default(score_pos, score_size, score_scale);
-
-	race_sbar_draw();
 }
 
 float sbar_timelimit;

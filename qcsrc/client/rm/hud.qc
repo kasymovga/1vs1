@@ -931,12 +931,17 @@ void(void) rm_hud_draw {
 		// teamhud
 		hud_sector_x = thwidth;
 		hud_sector_pos_x = next_sector;
-		if (rm_hud_game_info_enabled && sbar_score_draw != sbar_nothing_draw) {
+		if (sbar_score_draw != sbar_nothing_draw && sbar_game_hud != sbar_nothing_draw) {
 			RM_HUD_LINE_SECTOR({
 				sector_mod = '0 0 0';
-			}, RM_HUD_BG_SECTOR, RM_HUD_BG_BORDER, RM_HUD_A_SECTOR, RM_HUD_A_BORDER)
-			game_info_pos = hud_sector_pos - '0 8 0';
-			game_info_size = hud_sector + '0 16 0';
+			}, RM_HUD_BG_SECTOR, RM_HUD_BG_BORDER, (rm_hud_game_info_enabled ? RM_HUD_A_SECTOR : 0), (rm_hud_game_info_enabled ? RM_HUD_A_BORDER : 0))
+			if (rm_hud_game_info_enabled) {
+				game_info_pos = hud_sector_pos - '0 8 0';
+				game_info_size = hud_sector + '0 16 0';
+			} else {
+				hud_sector_pos_x = next_sector;
+				hud_sector_x = -bw_right - bw_left;
+			}
 		} else {
 			hud_sector_pos_x = next_sector;
 			hud_sector_x = -bw_right - bw_left;
@@ -1042,12 +1047,17 @@ void(void) rm_hud_draw {
 			hud_sector_x = RM_HUD_SECWIDTH_NORMAL;
 
 		hud_sector_pos_x = next_sector;
-		if (rm_hud_game_info_enabled) {
+		if (sbar_score_draw != sbar_nothing_draw && sbar_game_hud != sbar_nothing_draw) {
 			RM_HUD_LINE_SECTOR({
 				sector_mod = '0 0 0';
-			}, RM_HUD_BG_SECTOR, RM_HUD_BG_BORDER, RM_HUD_A_SECTOR, RM_HUD_A_BORDER)
-			game_info_pos = hud_sector_pos - '0 8 0';
-			game_info_size = hud_sector + '0 16 0';
+			}, RM_HUD_BG_SECTOR, RM_HUD_BG_BORDER, (rm_hud_game_info_enabled ? RM_HUD_A_SECTOR : 0), (rm_hud_game_info_enabled ? RM_HUD_A_BORDER : 0))
+			if (rm_hud_game_info_enabled) {
+				game_info_pos = hud_sector_pos - '0 8 0';
+				game_info_size = hud_sector + '0 16 0';
+			} else {
+				hud_sector_x = -bw_left - bw_right;
+				hud_sector_pos_x = next_sector;
+			}
 		} else {
 			hud_sector_x = -bw_left - bw_right;
 			hud_sector_pos_x = next_sector;
@@ -1304,7 +1314,7 @@ void(void) rm_hud_draw {
 	// draw strength/invincibility icon and timer
 	rm_hud_powerups_draw(powerup_pos);
 	sbar_runes_draw();
-	if (game_info_size != '0 0 0')
+	if (sbar_score_draw != sbar_nothing_draw)
 		sbar_game_hud(game_info_pos, game_info_size, 1);
 }
 
