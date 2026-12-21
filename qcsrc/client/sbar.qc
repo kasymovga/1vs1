@@ -1704,6 +1704,9 @@ void(void) sbar_speed_draw {
 	drawfont = sbar_font;
 }
 
+vector sbar_acceleration_draw_velocity;
+float sbar_acceleration_draw_acceleration;
+float sbar_acceleration_draw_time;
 void(void) sbar_acceleration_draw {
 	vector pos, top, rgb;
 	if (view_spectatee_status)
@@ -1712,11 +1715,19 @@ void(void) sbar_acceleration_draw {
 	top_x = CVAR(vid_conwidth)/2;
 	top_z = top_y = 0;
 	float acceleration, ab;
-	if (CVAR(cl_showacceleration_z))
-		acceleration = (vlen(physics_velocity_frame_end) - vlen(physics_velocity_frame_begin)) * (1 / physics_frametime);
-	else
-		acceleration = (vlen(physics_velocity_frame_end - '0 0 1' * physics_velocity_frame_end_z) - vlen(physics_velocity_frame_begin - '0 0 1' * physics_velocity_frame_begin_z)) * (1 / physics_frametime);
+	float acceleration_frame = time - sbar_acceleration_draw_time;
+	if (acceleration_frame < 0.015) {
+		acceleration = sbar_acceleration_draw_acceleration;
+	} else {
+		if (CVAR(cl_showacceleration_z))
+			acceleration = (vlen(physics_velocity_frame_end) - vlen(sbar_acceleration_draw_velocity)) * (1 / acceleration_frame);
+		else
+			acceleration = (vlen(physics_velocity_frame_end - '0 0 1' * physics_velocity_frame_end_z) - vlen(sbar_acceleration_draw_velocity - '0 0 1' * sbar_acceleration_draw_velocity_z)) * (1 / acceleration_frame);
 
+		sbar_acceleration_draw_acceleration = acceleration;
+		sbar_acceleration_draw_velocity = physics_velocity_frame_end;
+		sbar_acceleration_draw_time = time;
+	}
 	ab = atan(acceleration * 0.0004 * CVAR(cl_showacceleration_scale)) / MATH_PI * CVAR(cl_showacceleration_width);
 	pos = top + CVAR(cl_showacceleration_offset) * '1 0 0' - CVAR(cl_showacceleration_size) / 2 * '0 1 0' + (CVAR(cl_showacceleration_position) * CVAR(vid_conheight)) * '0 1 0';
 	if (CVAR(cl_showacceleration_color_custom))
@@ -1724,15 +1735,19 @@ void(void) sbar_acceleration_draw {
 	else {
 		rgb = '1 1 1';
 		if (acceleration < 0) {
-			rgb = '1 .5 .5' - '0 .5 .5' * bound(0, -acceleration * 0.2, 1);
+			rgb = '1 .25 .25';
 		} else if (acceleration > 0) {
-			rgb = '.5 1 .5' - '.5 0 .5' * bound(0, +acceleration * 0.2, 1);
+			rgb = '.25 1 .25';
 		}
 	}
-	if (acceleration > 0)
+	if (acceleration > 0) {
 		drawpic(pos, "gfx/hud/accelerometer_gradient", ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-	else if (acceleration < 0)
+		drawpic(pos, "gfx/hud/accelerometer_gradient", ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+	} else if (acceleration < 0) {
 		drawpic(pos + ab * '1 0 0', "gfx/hud/accelerometer_gradient", -ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+		drawpic(pos + ab * '1 0 0', "gfx/hud/accelerometer_gradient", -ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+	}
+	sbar_acceleration_draw_acceleration = acceleration;
 }
 
 void(vector position) sbar_accuracy_description_draw {
