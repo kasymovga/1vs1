@@ -128,7 +128,7 @@ void(entity pl) race_ghost_best_announce {
 		tail = str_cdr(tail);
 		n = uri_unescape(str_car(tail));
 		tail = str_cdr(tail);
-		t = stof(str_car(tail));
+		t = race_records_string_to_time(str_car(tail));
 		tail = str_cdr(tail);
 		print_to(pl, PRINT_CHAT, "^8* Global CTS Ghost repeating ^7{1}^8's run with a result of ^7{2}^8 (recorded at {3})", n, TIME_ENCODED_TOSTRING(t), d);
 	}
@@ -140,7 +140,7 @@ void(entity pl) race_ghost_best_announce {
 		tail = str_cdr(tail);
 		n = uri_unescape(str_car(tail));
 		tail = str_cdr(tail);
-		t = stof(str_car(tail));
+		t = race_records_string_to_time(str_car(tail));
 		tail = str_cdr(tail);
 		print_to(pl, PRINT_CHAT, "^8* Session CTS Ghost repeating ^7{1}^8's run with a result of ^7{2}^8 (recorded at {3})", n, TIME_ENCODED_TOSTRING(t), d);
 	}
