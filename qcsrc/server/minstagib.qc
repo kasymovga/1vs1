@@ -352,7 +352,7 @@ float minstagib_item_give_to_handle(entity item, entity player) {
 		player.ammo_fuel = min(player.ammo_fuel + item.ammo_fuel, g_pickup_fuel_max);
 		player.pauserotfuel_finished = max(player.pauserotfuel_finished, time + g_balance_pause_fuel_rot);
 	}
-	if ((it = (item.items - (item.items & player.items)) & ITEM_PICKUPMASK)) {
+	if ((it = (item.items - (item.items & player.items)) & (ITEM_FUEL_REGEN | ITEM_JETPACK | ITEM_UNLIMITED_AMMO))) {
 		plugin_chain_item_give_to_picked = TRUE;
 		player.items |= it;
 		if (clienttype(player) == VM_CLIENTTYPE_REAL)

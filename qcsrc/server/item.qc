@@ -393,7 +393,7 @@ float(entity item, entity player) item_give_to {
 				} else if (akimbo_weapon_give(player, e.weapon, item.netname))
 					pickedup = TRUE;
 			}
-		if ((it = (item.items - (item.items & player.items)) & ITEM_PICKUPMASK)) {
+		if ((it = (item.items - (item.items & player.items)) & (ITEM_FUEL_REGEN | ITEM_JETPACK | ITEM_UNLIMITED_AMMO))) {
 			pickedup = TRUE;
 			player.items |= it;
 			if (clienttype(player) == VM_CLIENTTYPE_REAL)

@@ -29,11 +29,11 @@ float(float a, float b) target_items_func_and {
 }
 
 float(float a, float b) target_items_func_itembitset {
-	return (a - (a & (ITEM_PICKUPMASK | ITEM_FUEL | ITEM_STRENGTH | ITEM_INVINCIBLE | ITEM_SPEED | ITEM_INVISIBILITY))) | b;
+	return (a - (a & (ITEM_FUEL_REGEN | ITEM_JETPACK | ITEM_UNLIMITED_AMMO | ITEM_FUEL | ITEM_STRENGTH | ITEM_INVINCIBLE | ITEM_SPEED | ITEM_INVISIBILITY))) | b;
 }
 
 float(float a, float b) target_items_func_itemand {
-	return (a - (a & (ITEM_PICKUPMASK | ITEM_FUEL | ITEM_STRENGTH | ITEM_INVINCIBLE | ITEM_SPEED | ITEM_INVISIBILITY))) | (a & b);
+	return (a - (a & (ITEM_FUEL_REGEN | ITEM_JETPACK | ITEM_UNLIMITED_AMMO | ITEM_FUEL | ITEM_STRENGTH | ITEM_INVINCIBLE | ITEM_SPEED | ITEM_INVISIBILITY))) | (a & b);
 }
 
 float(float a, float b) target_items_func_or {
