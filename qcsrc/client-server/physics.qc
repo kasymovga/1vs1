@@ -20,6 +20,8 @@ void(void) physics_impact {
 	}
 	if (trace_ent.touch) {
 		entity oldself = self;
+		entity oldtrace_ent = trace_ent;
+		float oldtrace_fraction = trace_fraction;
 		entity oldother = other;
 		vector old_trace_plane_normal = trace_plane_normal;
 		if (physics_skimming > 0)
@@ -33,7 +35,7 @@ void(void) physics_impact {
 		trace_dphitq3surfaceflags = 0;
 		trace_plane_normal = -trace_plane_normal;
 		other = oldself;
-		self.touch(); //Lets hope there is not trace function in this touch function
+		self.touch();
 		self = oldself;
 		if (physics_velocity != self.velocity) {
 			physics_velocity = self.velocity;
@@ -41,6 +43,8 @@ void(void) physics_impact {
 		}
 		other = oldother;
 		trace_plane_normal = old_trace_plane_normal;
+		trace_ent = oldtrace_ent;
+		trace_fraction = oldtrace_fraction;
 	}
 }
 
@@ -197,7 +201,7 @@ void(void) physics_move {
 		if (trace1_fraction < 1) {
 			physics_impact();
 			if (trace_ent) {
-				if (trace_ent.solid <= VM_SOLID_TRIGGER || trace_ent.solid == VM_SOLID_CORPSE) //become non-solid after impact
+				if (wasfreed(trace_ent) || trace_ent.solid <= VM_SOLID_TRIGGER || trace_ent.solid == VM_SOLID_CORPSE) //become non-solid after impact
 					continue;
 
 				if (trace1_plane_normal_z > 0.7) {
