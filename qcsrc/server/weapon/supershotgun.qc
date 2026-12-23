@@ -113,7 +113,7 @@ void(float secondary, float barrels, float ballistic) weapon_supershotgun_attack
 			weapon_supershotgun_pellet(weapon_shotorg, shotdir_shifted + hor_spread * (random() - 0.5) * v_right, spread, s + (s * random() * spread * 5),
 					d, f, dtype, g, bounces);
 	}
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_shells = self.ammo_shells - a;
 
 	pointparticles(particleeffectnum("shotgun_muzzleflash"), weapon_shotorg_visual, weapon_shotdir * 1000, g_balance_shotgun_primary_ammo);
@@ -126,7 +126,7 @@ void(float secondary, float barrels, float ballistic) weapon_supershotgun_attack
 }
 
 void(void) weapon_supershotgun_attack2 {
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 	if (self.ammo_shells < g_balance_supershotgun_secondary_ammo) {
 		weapon_ready();
 		return;

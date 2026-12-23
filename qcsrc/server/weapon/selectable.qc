@@ -63,11 +63,11 @@ void(entity spot) weapon_selectable_player_spawn {
 	}
 	if (self.w_secondary_picked) {
 		self.weapons |= weapon_info(self.w_secondary_picked).weapons;
-		if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+		if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 			e = weapon_info(self.w_secondary_picked);
-			float a = e.items & IT_AMMO;
+			float a = e.items & ITEM_AMMO;
 			if (a) {
-				var .float ammofield = item_counter_field(e.items & IT_AMMO);
+				var .float ammofield = item_counter_field(e.items & ITEM_AMMO);
 				if (self.ammofield <= 0)
 					self.ammofield = cvar(strcat("g_start_weapon_selectable_", item_counter_field_name(a)));
 

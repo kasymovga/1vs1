@@ -184,7 +184,7 @@ float(float secondary) weapon_zapper_beam_expired {
 	if (!player_can_fire(o, TRUE))
 		return TRUE;
 
-	if not(o.items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(o.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		if (secondary) {
 			if (o.ammo_cells < 1)
 				return TRUE;
@@ -257,7 +257,7 @@ void(void) weapon_zapper_beam_think {
 			weapon_score_hits(o, targ, WEAPON_ZAPPER, 1, _damage);
 			damage(targ, self, o, _damage, WEAPON_ZAPPER, end, force * forcedir);
 		}
-		if not(self.enemy.items & IT_UNLIMITED_AMMO)
+		if not(self.enemy.items & ITEM_UNLIMITED_AMMO)
 			self.enemy.ammo_cells = self.enemy.ammo_cells - g_balance_zapper_primary_ammo;
 
 		self.lastdamage = self.lastdamage + wantedTicrate;
@@ -281,7 +281,7 @@ void(void) weapon_zapper_beam_think {
 }
 
 void(void) weapon_zapper_attack1 {
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 	if (!weapon_zapper_attack1_check_ammo(self))
 		return;
 
@@ -389,7 +389,7 @@ void(void) weapon_zapper_attack2 {
 	weapon_zapper_attack2_beam(o, weapon_shotorg, weapon_shotorg_visual, end, 0, range, g_balance_zapper_secondary_bounces, _damage, force);
 	antilag_end();
 	rm_buffs_meodp_hitscan_end(pts);
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - g_balance_zapper_secondary_ammo;
 }
 
@@ -425,7 +425,7 @@ void(void) weapon_zapper_shield_think {
 		return;
 	} else {
 		self.alpha = approach(self.alpha, 1, frametime * 10);
-		if not(self.owner.items & IT_UNLIMITED_AMMO)
+		if not(self.owner.items & ITEM_UNLIMITED_AMMO)
 			self.owner.ammo_cells = max(0, self.owner.ammo_cells - frametime * g_balance_zapper_secondary_shield_ammo);
 
 		if (self.owner.zapper_heat >= 0) {

@@ -56,7 +56,7 @@ void(void) weapon_hook_touch2 {
 
 void(void) weapon_hook_attack2 {
 	entity gren;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - g_balance_hook_secondary_ammo;
 
 	weapon_setup_shot (self, 4, "weapons/hookbomb_fire.wav", 0);
@@ -86,7 +86,7 @@ float(float req) weapon_hook {
 			if not(self.hook_state & HOOK_FIRING)
 			if (time > self.hook_refire)
 			if (weapon_prepareattack(0, -1)) {
-				if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+				if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 					self.ammo_cells = self.ammo_cells - g_balance_hook_primary_fuel;
 				self.hook_state |= HOOK_FIRING;
 				weapon_thinkf(WEAPON_FRAME_FIRE1, g_balance_hook_primary_animtime, weapon_ready);
@@ -108,7 +108,7 @@ float(float req) weapon_hook {
 			}
 			if (g_balance_hook_primary_hooked_fuel > 0) {
 				if ( time > self.hook_time_fueldecrease ) {
-					if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+					if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 						if ( self.ammo_cells >= (time - self.hook_time_fueldecrease) * g_balance_hook_primary_hooked_fuel ) {
 							self.ammo_cells -= (time - self.hook_time_fueldecrease) * g_balance_hook_primary_hooked_fuel;
 							self.hook_time_fueldecrease = time;

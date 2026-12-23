@@ -23,7 +23,7 @@ float(entity to, float sf) jetpack_physics_send {
 
 var void(void) jetpack_player_health_armor_mods_set_next;
 void(void) jetpack_player_health_armor_mods_set {
-	self.ammo_fuel = player_calc_rot_regen(self.ammo_fuel, g_balance_fuel_regenstable, g_balance_fuel_regen, g_balance_fuel_regenlinear, plugin_player_regen_mod * frametime * (time > self.pauseregen_finished) * ((self.items & IT_FUEL_REGEN) != 0), g_balance_fuel_rotstable, g_balance_fuel_rot, g_balance_fuel_rotlinear, plugin_player_rot_mod * frametime * (time > self.pauserotfuel_finished), g_balance_fuel_limit);
+	self.ammo_fuel = player_calc_rot_regen(self.ammo_fuel, g_balance_fuel_regenstable, g_balance_fuel_regen, g_balance_fuel_regenlinear, plugin_player_regen_mod * frametime * (time > self.pauseregen_finished) * ((self.items & ITEM_FUEL_REGEN) != 0), g_balance_fuel_rotstable, g_balance_fuel_rot, g_balance_fuel_rotlinear, plugin_player_rot_mod * frametime * (time > self.pauserotfuel_finished), g_balance_fuel_limit);
 	jetpack_player_health_armor_mods_set_next();
 }
 
@@ -41,12 +41,12 @@ float(float fvel) jetpack_velocity_mod {
 }
 
 float(void) jetpack_using {
-	if (self.items & IT_JETPACK) {
+	if (self.items & ITEM_JETPACK) {
 		if (!g_jetpack_fuel || self.ammo_fuel > 0)
 			return TRUE;
 
 		if not(self.buttons_old & 2)
-		if (self.items & IT_FUEL_REGEN)
+		if (self.items & ITEM_FUEL_REGEN)
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "You don't have any fuel for the ^2Jetpack");
 	}
 	return FALSE;
@@ -54,10 +54,10 @@ float(void) jetpack_using {
 
 var void() jetpack_player_effects_next_link;
 void() jetpack_player_effects {
-	if ((self.items & IT_FUEL_REGEN) || self.ammo_fuel > 0 || !g_jetpack_fuel)
-		self.items |= IT_FUEL;
+	if ((self.items & ITEM_FUEL_REGEN) || self.ammo_fuel > 0 || !g_jetpack_fuel)
+		self.items |= ITEM_FUEL;
 	else
-		self.items &= ~IT_FUEL;
+		self.items &= ~ITEM_FUEL;
 
 	if ((g_jetpack_hook_button ? self.BUTTON_HOOK : (self.BUTTON_JUMP && (self.flags & FLAG_JUMPRELEASED) && !(self.flags & FLAG_ONGROUND))) && !self.waterlevel && jetpack_using() && !self.deadflag) {
 		if not(self.modelflags & MF_ROCKET) {
@@ -112,7 +112,7 @@ void(void) jetpack_enable {
 void(entity e, string args, float set) jetpack_ability_init {
 	if (e) {
 		if (set) {
-			e.items |= (IT_JETPACK | IT_FUEL_REGEN);
+			e.items |= (ITEM_JETPACK | ITEM_FUEL_REGEN);
 			e.ammo_fuel = (g_jetpack_fuel ? max(0, cvar("g_balance_fuel_rotstable")): 999);
 		}
 	} else
@@ -126,6 +126,6 @@ void(void) jetpack_init {
 		return;
 
 	jetpack_enable();
-	player_start_items |= (IT_JETPACK | IT_FUEL_REGEN);
+	player_start_items |= (ITEM_JETPACK | ITEM_FUEL_REGEN);
 	player_start_ammo_fuel = (g_jetpack_fuel ? max(0, cvar("g_balance_fuel_rotstable")): 999);
 }

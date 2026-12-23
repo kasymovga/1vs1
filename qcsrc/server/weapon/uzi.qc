@@ -24,7 +24,7 @@ var .float uzi_buttonatck1 = BUTTON_ATCK;
 var .float uzi_buttonatck2 = BUTTON_ATCK2;
 
 void(float deathtype) weapon_uzi_attack {
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		if (self.bulletcounter == 1)
 			self.ammo_nails = self.ammo_nails - g_balance_uzi_first_ammo;
 		else
@@ -64,7 +64,7 @@ void(void) weapon_uzi_fire1_02 {
 		return;
 	}
 	if (self.uzi_buttonatck1) {
-		if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+		if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		if not(self.ammo_nails >= g_balance_uzi_sustained_ammo) {
 			weapon_switch_force(self, weapon_best(self));
 			weapon_ready();

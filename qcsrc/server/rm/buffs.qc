@@ -849,7 +849,7 @@ void(void) rm_buffs_player_think {
 			//FIXME: not the best solution
 			float i;
 			self.ammoclipmax = floor(self.ammoclipmax * g_buffs_supply_clip_limit_multiplier);
-			if (self.items & IT_UNLIMITED_WEAPON_AMMO)
+			if (self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 			if (self.ammoclip > 0 && self.ammoclipmax > 0) {
 				WEAPON_INFO_FOR_EACH_ID(i) {
 					weapon_action(i, WEAPON_REQUEST_RESETPLAYER);

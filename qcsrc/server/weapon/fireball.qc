@@ -176,7 +176,7 @@ void(void) weapon_fireball_attack2_frame1 {
 }
 
 void(void) weapon_fireball_attack2_frame0 {
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_fireball_secondary_ammo;
 
 	weapon_fireball_attack_effect(0, '-1.25 -3.75 0');
@@ -221,7 +221,7 @@ void(void) weapon_fireball_attack1 {
 	entity proj;
 	vector f_diff;
 	float c;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_fireball_primary_ammo;
 
 	c = math_mod(self.bulletcounter, 4);

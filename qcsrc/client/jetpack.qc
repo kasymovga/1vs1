@@ -2,10 +2,10 @@ entity jetpack_physics;
 
 float(void) jetpack_using {
 	float it = getstati(VM_STAT_ITEMS);
-	if not(it & IT_JETPACK)
+	if not(it & ITEM_JETPACK)
 		return 0;
 
-	if not(it & IT_FUEL)
+	if not(it & ITEM_FUEL)
 		return 0;
 
 	return 1;

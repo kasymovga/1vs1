@@ -1,6 +1,6 @@
 float(.float ammofield, .float clipfield, float ammo1, float ammo2) weapon_clip_checkmaxbullets {
 	float maxbulls;
-	if (self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if (self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		maxbulls = self.ammoclipmax;
 	else
 		maxbulls = min(self.ammoclipmax, floor(self.ammofield / min(ammo1, ammo2)));
@@ -26,7 +26,7 @@ void(.float ammofield, .float clipfield, float ammo1, float ammo2, string reload
 	if (self.clipfield >= self.ammoclipmax)
 		return;
 
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 	if (self.ammofield < min(ammo1, ammo2)) {
 		if (g_weapon_switch_to_empty)
 			print_to_spec(self, PRINT_CENTER, "No ammo", "", "", "");

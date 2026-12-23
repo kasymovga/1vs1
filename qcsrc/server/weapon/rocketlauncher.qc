@@ -142,7 +142,7 @@ void(entity inflictor, entity attacker, float _damage, float deathtype, vector h
 
 void(void) weapon_rocketlauncher_attack {
 	entity missile;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_rocketlauncher_ammo;
 
 	weapon_flash(WEAPON_FLASH_ROCKET);

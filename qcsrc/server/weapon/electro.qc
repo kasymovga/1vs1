@@ -126,7 +126,7 @@ void(entity inflictor, entity attacker, float _damage, float deathtype, vector h
 
 void(void) weapon_electro_attack {
 	entity proj;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - g_balance_electro_primary_ammo;
 
 	weapon_setup_shot(self, g_balance_electro_primary_recoil, "weapons/electro_fire.wav", 1);
@@ -145,7 +145,7 @@ void(void) weapon_electro_attack {
 
 void(void) weapon_electro_attack2 {
 	entity proj;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - g_balance_electro_secondary_ammo;
 
 	weapon_setup_shot(self, g_balance_electro_secondary_recoil, "weapons/electro_fire2.wav", 1);

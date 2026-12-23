@@ -263,12 +263,12 @@ void(float num, float secondary, float t) weapon_extra_attack {
 	if (fl) {
 		weapon_flash(fl);
 	}
-	if (at == IT_SHELLS)
+	if (at == ITEM_SHELLS)
 		casing_spawn(((random () * 50 + 50) * v_right) - (v_forward * (random () * 25 + 25)) - ((random () * 5 - 70) * v_up), 2, vectoangles(v_forward),'0 250 0', 100, 1, self);
-	else if (at == IT_NAILS)
+	else if (at == ITEM_NAILS)
 		casing_spawn(((random () * 50 + 50) * v_right) - (v_forward * (random () * 25 + 25)) - ((random () * 5 - 70) * v_up), 2, vectoangles(v_forward),'0 250 0', 100, 2, self);
 
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		float a;
 		if (secondary)
 			a = weapon_extra_secondary_ammo[num];
@@ -600,17 +600,17 @@ void(void) weapon_extra_init {
 		ats = cvar_string(strcat("g_weapon_extra_", ftos(i), "_ammo_type"));
 		switch (ats) {
 		case "cells":
-			at = IT_CELLS;
+			at = ITEM_CELLS;
 			break;
 		case "bullets":
 		case "nails":
-			at = IT_NAILS;
+			at = ITEM_NAILS;
 			break;
 		case "rockets":
-			at = IT_ROCKETS;
+			at = ITEM_ROCKETS;
 			break;
 		case "shells":
-			at = IT_SHELLS;
+			at = ITEM_SHELLS;
 			break;
 		}
 		weapon_extra_ammo_type[i] = at;

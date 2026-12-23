@@ -103,7 +103,7 @@ void(void) minstagib_weapon_attack {
 		}
 		effect_impact(trace_endpos, 10000, 0, 0, 800 * warpzone_transform_velocity(warpzone_trace_transform, weapon_shotdir), EFFECT_IMPACT_NEX, self);
 	}
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - 1;
 }
 
@@ -157,7 +157,7 @@ void(void) minstagib_weapon_laser_attack_rapid {
 #define minstagib_weapon weapon_minstanex
 float(float req) minstagib_weapon {
 	if (req == WEAPON_REQUEST_AIM) {
-		if (self.ammo_cells > 0 || self.items & IT_UNLIMITED_AMMO)
+		if (self.ammo_cells > 0 || self.items & ITEM_UNLIMITED_AMMO)
 			self.BUTTON_ATCK = bot_aim(1000000, 0, 1, FALSE);
 		else
 			self.BUTTON_ATCK2 = bot_aim(g_balance_laser_primary_speed, 0, g_balance_laser_primary_lifetime, FALSE);
@@ -245,7 +245,7 @@ void(float itemid) minstagib_items {
 		self.classname = "minstagib";
 
 	// replace rocket launchers and nex guns with ammo cells
-	if (itemid == IT_CELLS) {
+	if (itemid == ITEM_CELLS) {
 		if not(minstagib_ammo || g_minstagib_health_drop) {
 			remove(self);
 			return;
@@ -257,21 +257,21 @@ void(float itemid) minstagib_items {
 			self.health = 1;
 			item_start(sv_model_healthlarge, "models/items/g_h50.md3",
 				"misc/mediumhealth.wav", 45, 0,
-				"Health", IT_CELLS, 0, item_generic_pickupevalfunc, 100);
+				"Health", ITEM_CELLS, 0, item_generic_pickupevalfunc, 100);
 		} else {
 			item_start(sv_model_ammocells, "models/items/a_cells.md3",
 				"misc/itempickup.wav", 45, 0,
-				"Nex Ammo", IT_CELLS, 0, item_generic_pickupevalfunc, 100);
+				"Nex Ammo", ITEM_CELLS, 0, item_generic_pickupevalfunc, 100);
 		}
 		return;
 	}
 	// replace with extra lives
-	if (itemid == IT_NAILS)
+	if (itemid == ITEM_NAILS)
 	if (g_minstagib_extralives) {
 		self.max_health = 1;
 		item_start(sv_model_armorlarge, "models/items/g_a25.md3",
 			"misc/megahealth.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup,
-			"Extralife", IT_NAILS, FLAG_POWERUP, item_generic_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
+			"Extralife", ITEM_NAILS, FLAG_POWERUP, item_generic_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
 		return;
 	}
 	remove(self);
@@ -295,7 +295,7 @@ void() minstagib_player_think {
 	if (time < self.minstagib_nextthink || self.deadflag || map_finished)
 		return;
 
-	if not(self.items & IT_UNLIMITED_AMMO)
+	if not(self.items & ITEM_UNLIMITED_AMMO)
 	if (self.ammo_cells <= 0) {
 		if (self.health <= 5) {
 			print_to_spec(self, PRINT_CENTER, "you're dead now...", "", "", "");
@@ -352,7 +352,7 @@ float minstagib_item_give_to_handle(entity item, entity player) {
 		player.ammo_fuel = min(player.ammo_fuel + item.ammo_fuel, g_pickup_fuel_max);
 		player.pauserotfuel_finished = max(player.pauserotfuel_finished, time + g_balance_pause_fuel_rot);
 	}
-	if ((it = (item.items - (item.items & player.items)) & IT_PICKUPMASK)) {
+	if ((it = (item.items - (item.items & player.items)) & ITEM_PICKUPMASK)) {
 		plugin_chain_item_give_to_picked = TRUE;
 		player.items |= it;
 		if (clienttype(player) == VM_CLIENTTYPE_REAL)
@@ -373,10 +373,10 @@ float minstagib_item_give_to_handle(entity item, entity player) {
 				sound_play2(player, "announcer/robotic/narrowly.wav");
 		}
 		// sound not available
-		// else if(item.items == IT_CELLS)
+		// else if(item.items == ITEM_CELLS)
 		//	play2(player, "announce/robotic/ammo.wav");
 
-		if not(player.items & IT_UNLIMITED_AMMO)
+		if not(player.items & ITEM_UNLIMITED_AMMO)
 			player.ammo_cells = min (player.ammo_cells + g_minstagib_ammo_drop, 999);
 		player.health = max(100, player.health);
 	}
@@ -405,13 +405,13 @@ void minstagib_player_health_armor_mods_set() {
 }
 
 /* replace items in minstagib
- * IT_STRENGTH	 = invisibility
- * IT_NAILS	 = extra lives
- * IT_INVINCIBLE = speed
+ * ITEM_STRENGTH	 = invisibility
+ * ITEM_NAILS	 = extra lives
+ * ITEM_INVINCIBLE = speed
  */
 float(float wpn) minstagib_WeaponSpawnHandle {
 	if (wpn == MINSTAGIB_WEAPON ||wpn == WEAPON_NEX || wpn == WEAPON_ROCKET_LAUNCHER) {
-		minstagib_items(IT_CELLS);
+		minstagib_items(ITEM_CELLS);
 		self.think = minst_remove_item;
 		self.nextthink = time;
 	} else
@@ -428,7 +428,7 @@ float(float doreduce) minstagib_weapon_throw_allowed {
 	return minstagib_weapon_throw_allowed_next(doreduce);
 }
 
-void spawnfunc_minstagib_extra_lives() { minstagib_items(IT_NAILS); }
+void spawnfunc_minstagib_extra_lives() { minstagib_items(ITEM_NAILS); }
 
 var void() minstagib_entity_spawn_pre_next;
 void() minstagib_entity_spawn_pre {
@@ -522,7 +522,7 @@ float(void) minstagib_player_equip_handle {
 	self.ammo_shells = 0;
 	self.ammo_nails = 0;
 	self.ammo_rockets = 0;
-	if not(player_start_items & IT_UNLIMITED_AMMO) {
+	if not(player_start_items & ITEM_UNLIMITED_AMMO) {
 		self.ammo_cells = cvar("g_minstagib_ammo_start");
 	} else
 		self.ammo_cells = 0;
@@ -532,7 +532,7 @@ float(void) minstagib_player_equip_handle {
 
 var void() minstagib_ItemRespawnCountDown_next;
 void() minstagib_ItemRespawnCountDown {
-	if (self.items == IT_NAILS) {
+	if (self.items == ITEM_NAILS) {
 		plugin_ItemName = "item-extralife";
 		plugin_ItemColor = '1 0 0';
 	}
@@ -588,14 +588,14 @@ void(void) minstagib_init {
 	plugin_chain_ItemRespawnCountDown = minstagib_ItemRespawnCountDown;
 	plugin_chain_ArmorBlockPercentMod = minstagib_ArmorBlockPercentMod;
 	MINSTAGIB_WEAPON = WEAPON_LAST + 1;
-	weapon_register(MINSTAGIB_WEAPON, minstagib_weapon, IT_CELLS, 7, 1, 0, 1, "minstanex", "minstanex", "MinstaNex");
+	weapon_register(MINSTAGIB_WEAPON, minstagib_weapon, ITEM_CELLS, 7, 1, 0, 1, "minstanex", "minstanex", "MinstaNex");
 	weapon_precache(MINSTAGIB_WEAPON);
 }
 
 void(void) spawnfunc_item_minst_cells {
 	if (g_minstagib) {
 		minst_no_auto_cells = 1;
-		minstagib_items(IT_CELLS);
+		minstagib_items(ITEM_CELLS);
 	} else
 		remove(self);
 }

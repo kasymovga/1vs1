@@ -326,7 +326,7 @@ void(void) havocbot_movetogoal {
 	// Jetpack navigation
 	if (self.navigation_jetpack_goal)
 	if (self.goalcurrent==self.navigation_jetpack_goal)
-	if (self.ammo_fuel || (self.items & IT_UNLIMITED_WEAPON_AMMO)) {
+	if (self.ammo_fuel || (self.items & ITEM_UNLIMITED_WEAPON_AMMO)) {
 		// Take off
 		if not(self.aistatus & HAVOCBOT_STATUS_JETPACK_FLYING) {
 			// Brake almost completely so it can get a good direction
@@ -377,7 +377,7 @@ void(void) havocbot_movetogoal {
 	if not(self.flags & FLAG_ONGROUND) {
 		trace_box(self.origin, self.mins, self.maxs, self.origin + '0 0 -65536', TRACE_MOVE_NOMONSTERS, self);
 		if (trigger_tracebox_hits_hurt(self.origin, self.mins, self.maxs, trace_endpos ))
-		if (self.items & IT_JETPACK) {
+		if (self.items & ITEM_JETPACK) {
 			trace_box(self.origin, self.mins, self.maxs, self.origin + '0 0 65536', TRACE_MOVE_NOMONSTERS, self);
 			if (trigger_tracebox_hits_hurt(self.origin, self.mins, self.maxs, trace_endpos + '0 0 1' )) {
 				if (self.velocity_z<0) {

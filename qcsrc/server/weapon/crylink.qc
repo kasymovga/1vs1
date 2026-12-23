@@ -99,7 +99,7 @@ void(void) weapon_crylink_attack {
 	entity prevproj, tmpproj, proj = NULL;
 	vector s;
 	vector forward, right, up;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - g_balance_crylink_primary_ammo;
 
 	weapon_setup_shot (self, g_balance_crylink_primary_recoil, "weapons/crylink_fire.wav", g_balance_crylink_primary_shots);
@@ -153,7 +153,7 @@ void(void) weapon_crylink_attack {
 void(void) weapon_crylink_attack2 {
 	float counter = 0;
 	entity prevproj, tmpproj, proj = NULL;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_cells = self.ammo_cells - g_balance_crylink_secondary_ammo;
 
 	weapon_setup_shot (self, g_balance_crylink_secondary_recoil, "weapons/crylink_fire2.wav", g_balance_crylink_secondary_shots);

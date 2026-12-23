@@ -38,7 +38,7 @@ var .float hlac_buttonatck2 = BUTTON_ATCK2;
 void(void) weapon_hlac_attack {
 	entity missile;
 	float spread;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		self.ammo_cells = self.ammo_cells - g_balance_hlac_primary_ammo;
 	}
 	spread = g_balance_hlac_primary_spread_min + (g_balance_hlac_primary_spread_add * self.bulletcounter);
@@ -81,7 +81,7 @@ void(void) weapon_hlac_attack2f {
 
 void(void) weapon_hlac_attack2 {
 	float i;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		self.ammo_cells = self.ammo_cells - g_balance_hlac_secondary_ammo;
 	}
 	float n;
@@ -112,7 +112,7 @@ void(void) weapon_hlack_fire1_02 {
 		self.hlac_ammoclip -= 1;
 	}
 	if (self.hlac_buttonatck1) {
-		if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+		if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		if (self.ammo_cells < g_balance_hlac_primary_ammo) {
 			weapon_switch_force(self, weapon_best(self));
 			weapon_ready();

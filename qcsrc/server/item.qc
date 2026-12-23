@@ -112,12 +112,12 @@ float(entity player, entity item) item_generic_pickupevalfunc {
 
 floatfield(float it) item_counter_field {
 	switch (it) {
-	case IT_SHELLS:      return ammo_shells;
-	case IT_NAILS:       return ammo_nails;
-	case IT_ROCKETS:     return ammo_rockets;
-	case IT_CELLS:       return ammo_cells;
-	case IT_HEALTH:      return health;
-	case IT_ARMOR:       return armorvalue;
+	case ITEM_SHELLS:      return ammo_shells;
+	case ITEM_NAILS:       return ammo_nails;
+	case ITEM_ROCKETS:     return ammo_rockets;
+	case ITEM_CELLS:       return ammo_cells;
+	case ITEM_HEALTH:      return health;
+	case ITEM_ARMOR:       return armorvalue;
 	// add more things here (health, armor)
 	}
 	return NULL;
@@ -125,10 +125,10 @@ floatfield(float it) item_counter_field {
 
 string(float it) item_counter_field_name {
 	switch (it) {
-	case IT_SHELLS:      return "shells";
-	case IT_NAILS:       return "nails";
-	case IT_ROCKETS:     return "rockets";
-	case IT_CELLS:       return "cells";
+	case ITEM_SHELLS:      return "shells";
+	case ITEM_NAILS:       return "nails";
+	case ITEM_ROCKETS:     return "rockets";
+	case ITEM_CELLS:       return "cells";
 	// add more things here (health, armor)
 	}
 	return NULL;
@@ -179,9 +179,9 @@ void (entity e, float mode) item_show {
 
 void(void) item_respawn {
 	item_show(self, 1);
-	if (self.items == IT_STRENGTH)
+	if (self.items == ITEM_STRENGTH)
 		sound (self, CHAN_TRIGGER, "misc/strength_respawn.wav", VOL_BASE, ATTN_NORM);	// play respawn sound
-	else if (self.items == IT_INVINCIBLE)
+	else if (self.items == ITEM_INVINCIBLE)
 		sound (self, CHAN_TRIGGER, "misc/shield_respawn.wav", VOL_BASE, ATTN_NORM);	// play respawn sound
 	else
 		sound (self, CHAN_TRIGGER, "misc/itemrespawn.wav", VOL_BASE, ATTN_NORM);	// play respawn sound
@@ -204,12 +204,12 @@ void(void) item_respawn_countdown {
 			plugin_ItemName = NULL;
 			plugin_chain_ItemRespawnCountDown();
 			switch (self.items) {
-			case IT_STRENGTH:     plugin_ItemName = "item-strength"; plugin_ItemColor = '0 0 1'; break;
-			case IT_INVINCIBLE:   plugin_ItemName = "item-shield"; plugin_ItemColor = '1 0 1'; break;
-			case IT_SPEED:        plugin_ItemName = "item-speed2"; plugin_ItemColor = '1 1 0'; break;
-			case IT_INVISIBILITY: plugin_ItemName = "item-invis2"; plugin_ItemColor = '0 1 0'; break;
-			case IT_JETPACK:      plugin_ItemName = "item-jetpack"; plugin_ItemColor = '0.5 0.5 0.5'; break;
-			case IT_AKIMBO:       plugin_ItemName = "item-akimbo"; plugin_ItemColor = '0 1 1'; break;
+			case ITEM_STRENGTH:     plugin_ItemName = "item-strength"; plugin_ItemColor = '0 0 1'; break;
+			case ITEM_INVINCIBLE:   plugin_ItemName = "item-shield"; plugin_ItemColor = '1 0 1'; break;
+			case ITEM_SPEED:        plugin_ItemName = "item-speed2"; plugin_ItemColor = '1 1 0'; break;
+			case ITEM_INVISIBILITY: plugin_ItemName = "item-invis2"; plugin_ItemColor = '0 1 0'; break;
+			case ITEM_JETPACK:      plugin_ItemName = "item-jetpack"; plugin_ItemColor = '0.5 0.5 0.5'; break;
+			case ITEM_AKIMBO:       plugin_ItemName = "item-akimbo"; plugin_ItemColor = '0 1 1'; break;
 			}
 			if (plugin_ItemName) {
 				marker_Spawn(plugin_ItemName, 0, 0, self, '0 0 64', world, 0, self, waypointsprite_attached, TRUE);
@@ -393,7 +393,7 @@ float(entity item, entity player) item_give_to {
 				} else if (akimbo_weapon_give(player, e.weapon, item.netname))
 					pickedup = TRUE;
 			}
-		if ((it = (item.items - (item.items & player.items)) & IT_PICKUPMASK)) {
+		if ((it = (item.items - (item.items & player.items)) & ITEM_PICKUPMASK)) {
 			pickedup = TRUE;
 			player.items |= it;
 			if (clienttype(player) == VM_CLIENTTYPE_REAL)
@@ -439,7 +439,7 @@ float(entity item, entity player) item_give_to {
 		}
 	}
 	if (item.spawnshieldtime)
-	if ((it = (item.items & IT_KEYS))) {
+	if ((it = (item.items & ITEM_KEYS))) {
 		if ((player.items & it) == it)
 			goto skip;
 
@@ -638,13 +638,13 @@ float(entity player, entity item) commodity_pickupevalfunc {
 		if not(wi.weapons_extra & player.weapons_extra)
 			continue;
 
-		if (wi.items & IT_SHELLS)
+		if (wi.items & ITEM_SHELLS)
 			need_shells = TRUE;
-		else if (wi.items & IT_NAILS)
+		else if (wi.items & ITEM_NAILS)
 			need_nails = TRUE;
-		else if (wi.items & IT_ROCKETS)
+		else if (wi.items & ITEM_ROCKETS)
 			need_rockets = TRUE;
-		else if (wi.items & IT_CELLS)
+		else if (wi.items & ITEM_CELLS)
 			need_cells = TRUE;
 	}
 	// TODO: figure out if the player even has the weapon this ammo is for?
@@ -761,13 +761,13 @@ void (string itemmodel, string defitemmodel, string pickupsound, float defaultre
 		item_precache(itemmodel, defitemmodel, pickupsound);
 		precache_sound("misc/itemrespawn.wav");
 		precache_sound("misc/itemrespawncountdown.wav");
-		if (itemid == IT_STRENGTH)
+		if (itemid == ITEM_STRENGTH)
 			precache_sound("misc/strength_respawn.wav");
 
-		if (itemid == IT_INVINCIBLE)
+		if (itemid == ITEM_INVINCIBLE)
 			precache_sound("misc/shield_respawn.wav");
 
-		if ((itemid & (IT_POWERUPS | IT_HEALTH | IT_ARMOR | IT_KEYS)) || self.weapons || self.weapons_extra)
+		if ((itemid & (ITEM_POWERUPS | ITEM_HEALTH | ITEM_ARMOR | ITEM_KEYS)) || self.weapons || self.weapons_extra)
 			self.message2 = "###item###"; // for finding the nearest item using find()
 	}
 	self.bot_pickup = TRUE;
@@ -841,7 +841,7 @@ void(void) spawnfunc_item_rockets {
 		return;
 	}
 	self.ammo_rockets = (self.count ? self.count : g_pickup_rockets);
-	item_start(sv_model_ammorockets, "models/items/a_rockets.md3", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "rockets", IT_ROCKETS, 0, commodity_pickupevalfunc, 3000);
+	item_start(sv_model_ammorockets, "models/items/a_rockets.md3", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "rockets", ITEM_ROCKETS, 0, commodity_pickupevalfunc, 3000);
 }
 
 void(void) spawnfunc_item_bullets {
@@ -850,7 +850,7 @@ void(void) spawnfunc_item_bullets {
 		return;
 	}
 	self.ammo_nails = (self.count ? self.count : g_pickup_nails);
-	item_start(sv_model_ammobullets, "models/items/a_bullets.mdl", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "bullets", IT_NAILS, 0, commodity_pickupevalfunc, 2000);
+	item_start(sv_model_ammobullets, "models/items/a_bullets.mdl", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "bullets", ITEM_NAILS, 0, commodity_pickupevalfunc, 2000);
 }
 
 void(void) spawnfunc_item_cells {
@@ -859,7 +859,7 @@ void(void) spawnfunc_item_cells {
 		return;
 	}
 	self.ammo_cells = (self.count ? self.count : g_pickup_cells);
-	item_start(sv_model_ammocells, "models/items/a_cells.md3", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "cells", IT_CELLS, 0, commodity_pickupevalfunc, 2000);
+	item_start(sv_model_ammocells, "models/items/a_cells.md3", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "cells", ITEM_CELLS, 0, commodity_pickupevalfunc, 2000);
 }
 
 void(void) spawnfunc_item_shells {
@@ -868,7 +868,7 @@ void(void) spawnfunc_item_shells {
 		return;
 	}
 	self.ammo_shells = (self.count ? self.count : g_pickup_shells);
-	item_start(sv_model_ammoshells, "models/items/a_shells.md3", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "shells", IT_SHELLS, 0, commodity_pickupevalfunc, 500);
+	item_start(sv_model_ammoshells, "models/items/a_shells.md3", "misc/itempickup.wav", g_pickup_respawntime_ammo, g_pickup_respawntimejitter_ammo, "shells", ITEM_SHELLS, 0, commodity_pickupevalfunc, 500);
 }
 
 void(void) spawnfunc_item_armor_small {
@@ -878,7 +878,7 @@ void(void) spawnfunc_item_armor_small {
 	}
 	self.armorvalue = g_pickup_armorsmall;
 	self.max_armorvalue = g_pickup_armorsmall_max;
-	item_start(sv_model_armorsmall, "models/items/g_a1.md3", "misc/armor1.wav", g_pickup_respawntime_armorsmall, g_pickup_respawntimejitter_armorsmall, "5 Armor", IT_ARMOR, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_LOW);
+	item_start(sv_model_armorsmall, "models/items/g_a1.md3", "misc/armor1.wav", g_pickup_respawntime_armorsmall, g_pickup_respawntimejitter_armorsmall, "5 Armor", ITEM_ARMOR, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_LOW);
 }
 
 void(void) spawnfunc_item_armor_medium {
@@ -893,7 +893,7 @@ void(void) spawnfunc_item_armor_medium {
 	hint_add("Collect armor to stay alive longer.");
 	self.armorvalue = g_pickup_armormedium;
 	self.max_armorvalue = g_pickup_armormedium_max;
-	item_start(sv_model_armormedium, "models/items/g_armormedium.md3", "misc/armor10.wav", g_pickup_respawntime_armormedium, g_pickup_respawntimejitter_armormedium, "25 Armor", IT_ARMOR, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_MID);
+	item_start(sv_model_armormedium, "models/items/g_armormedium.md3", "misc/armor10.wav", g_pickup_respawntime_armormedium, g_pickup_respawntimejitter_armormedium, "25 Armor", ITEM_ARMOR, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_MID);
 }
 
 void(void) spawnfunc_item_armor_big {
@@ -908,7 +908,7 @@ void(void) spawnfunc_item_armor_big {
 	hint_add("Collect armor to stay alive longer.");
 	self.armorvalue = g_pickup_armorbig;
 	self.max_armorvalue = g_pickup_armorbig_max;
-	item_start(sv_model_armorbig, "models/items/g_a50.md3","misc/armor17_5.wav", g_pickup_respawntime_armorbig, g_pickup_respawntimejitter_armorbig, "50 Armor", IT_ARMOR, 0, commodity_pickupevalfunc, 20000);
+	item_start(sv_model_armorbig, "models/items/g_a50.md3","misc/armor17_5.wav", g_pickup_respawntime_armorbig, g_pickup_respawntimejitter_armorbig, "50 Armor", ITEM_ARMOR, 0, commodity_pickupevalfunc, 20000);
 }
 
 void(void) spawnfunc_item_armor_large {
@@ -923,7 +923,7 @@ void(void) spawnfunc_item_armor_large {
 	hint_add("Collect armor to stay alive longer.");
 	self.armorvalue = g_pickup_armorlarge;
 	self.max_armorvalue = g_pickup_armorlarge_max;
-	item_start(sv_model_armorlarge, "models/items/g_a25.md3", "misc/armor25.wav", g_pickup_respawntime_armorlarge, g_pickup_respawntimejitter_armorlarge, "100 Armor", IT_ARMOR, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
+	item_start(sv_model_armorlarge, "models/items/g_a25.md3", "misc/armor25.wav", g_pickup_respawntime_armorlarge, g_pickup_respawntimejitter_armorlarge, "100 Armor", ITEM_ARMOR, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
 }
 
 void(void) spawnfunc_item_health_small {
@@ -933,7 +933,7 @@ void(void) spawnfunc_item_health_small {
 	}
 	self.health = g_pickup_healthsmall;
 	self.max_health = g_pickup_healthsmall_max;
-	item_start(sv_model_healthsmall, "models/items/g_h1.md3", "misc/minihealth.wav", g_pickup_respawntime_healthsmall, g_pickup_respawntimejitter_healthsmall, "5 Health", IT_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_LOW);
+	item_start(sv_model_healthsmall, "models/items/g_h1.md3", "misc/minihealth.wav", g_pickup_respawntime_healthsmall, g_pickup_respawntimejitter_healthsmall, "5 Health", ITEM_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_LOW);
 }
 
 void(void) spawnfunc_item_health_medium {
@@ -947,7 +947,7 @@ void(void) spawnfunc_item_health_medium {
 	}
 	self.max_health = g_pickup_healthmedium_max;
 	self.health = g_pickup_healthmedium;
-	item_start(sv_model_healthmedium, "models/items/g_h25.md3", "misc/mediumhealth.wav", g_pickup_respawntime_healthmedium, g_pickup_respawntimejitter_healthmedium, "25 Health", IT_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_MID);
+	item_start(sv_model_healthmedium, "models/items/g_h25.md3", "misc/mediumhealth.wav", g_pickup_respawntime_healthmedium, g_pickup_respawntimejitter_healthmedium, "25 Health", ITEM_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_MID);
 }
 
 void(void) spawnfunc_item_health_large {
@@ -961,7 +961,7 @@ void(void) spawnfunc_item_health_large {
 	}
 	self.max_health = g_pickup_healthlarge_max;
 	self.health = g_pickup_healthlarge;
-	item_start(sv_model_healthlarge, "models/items/g_h50.md3", "misc/mediumhealth.wav", g_pickup_respawntime_healthlarge, g_pickup_respawntimejitter_healthlarge, "50 Health", IT_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_MID);
+	item_start(sv_model_healthlarge, "models/items/g_h50.md3", "misc/mediumhealth.wav", g_pickup_respawntime_healthlarge, g_pickup_respawntimejitter_healthlarge, "50 Health", ITEM_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_MID);
 }
 
 void(void) spawnfunc_item_health_mega {
@@ -976,7 +976,7 @@ void(void) spawnfunc_item_health_mega {
 	hint_add("Collect extra health to stay alive longer.");
 	self.max_health = g_pickup_healthmega_max;
 	self.health = g_pickup_healthmega;
-	item_start(sv_model_healthmega, "models/items/g_h100.md3", "misc/megahealth.wav", g_pickup_respawntime_healthmega, g_pickup_respawntimejitter_healthmega, "100 Health", IT_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
+	item_start(sv_model_healthmega, "models/items/g_h100.md3", "misc/megahealth.wav", g_pickup_respawntime_healthmega, g_pickup_respawntimejitter_healthmega, "100 Health", ITEM_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
 }
 
 void(void) spawnfunc_item_strength {
@@ -985,7 +985,7 @@ void(void) spawnfunc_item_strength {
 		return;
 	}
 	self.strength_finished = (self.count ? self.count : g_balance_powerup_strength_time);
-	item_start(sv_model_powerupstrength, "models/items/g_strength.md3", "misc/powerup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Strength Powerup", IT_STRENGTH, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
+	item_start(sv_model_powerupstrength, "models/items/g_strength.md3", "misc/powerup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Strength Powerup", ITEM_STRENGTH, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
 	powerup_strength_init();
 }
 
@@ -995,7 +995,7 @@ void(void) spawnfunc_item_akimbo {
 		return;
 	}
 	self.akimbo_finished = (self.count ? self.count : g_balance_powerup_akimbo_time);
-	item_start(sv_model_powerupstrength, "models/items/g_akimbo.md3", "misc/powerup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Akimbo Powerup", IT_AKIMBO, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
+	item_start(sv_model_powerupstrength, "models/items/g_akimbo.md3", "misc/powerup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Akimbo Powerup", ITEM_AKIMBO, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
 	self.modelflags |= MF_ROTATE;
 	powerup_akimbo_init();
 }
@@ -1006,7 +1006,7 @@ void(void) spawnfunc_item_invincible {
 		return;
 	}
 	self.invincible_finished = (self.count ? self.count : g_balance_powerup_invincible_time);
-	item_start(sv_model_powerupinvincible, "models/items/g_invincible.md3", "misc/powerup_shield.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Shield", IT_INVINCIBLE, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
+	item_start(sv_model_powerupinvincible, "models/items/g_invincible.md3", "misc/powerup_shield.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Shield", ITEM_INVINCIBLE, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
 	powerup_invincible_init();
 }
 
@@ -1028,7 +1028,7 @@ void(void) spawnfunc_item_invisibility {
 		return;
 	}
 	self.invisibility_finished = (self.count ? self.count : g_balance_powerup_invisibility_time);
-	item_start(sv_model_powerupinvisibility, "models/items/g_invisibility.md3", "misc/powerup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Invisibility", IT_INVISIBILITY, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
+	item_start(sv_model_powerupinvisibility, "models/items/g_invisibility.md3", "misc/powerup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Invisibility", ITEM_INVISIBILITY, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
 	self.modelflags |= MF_ROTATE;
 	self.customizeentityforclient = item_glow_customize;
 	powerup_invisibility_init();
@@ -1040,25 +1040,25 @@ void(void) spawnfunc_item_speed {
 		return;
 	}
 	self.speed_finished = (self.count ? self.count : g_balance_powerup_speed_time);
-	item_start(sv_model_powerupspeed, "models/items/g_speed.md3", "misc/powerup_shield.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Speed", IT_SPEED, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
+	item_start(sv_model_powerupspeed, "models/items/g_speed.md3", "misc/powerup_shield.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Speed", ITEM_SPEED, FLAG_POWERUP, item_generic_pickupevalfunc, 100000);
 	self.modelflags |= MF_ROTATE;
 	self.customizeentityforclient = item_glow_customize;
 	powerup_speed_init();
 }
 
 float(entity player, entity door) item_key_apply {
-	float has_keys = (door.items & IT_KEYS);
+	float has_keys = (door.items & ITEM_KEYS);
 	if not(has_keys) return TRUE;
 	has_keys = (has_keys == (has_keys & player.items));
 	if not(has_keys) {
 		if (door.state == FUNC_STATE_BOTTOM)
 		if (clienttype(player) == VM_CLIENTTYPE_REAL) {
 			string s;
-			if  (door.items & IT_KEY1)
+			if  (door.items & ITEM_KEY1)
 				s = "Silver Key";
-			else if (door.items & IT_KEY2)
+			else if (door.items & ITEM_KEY2)
 				s = "Gold Key";
-			else if (door.items & IT_KEY3)
+			else if (door.items & ITEM_KEY3)
 				s = "Blood Key";
 			else
 				s = "Unknown Key";
@@ -1074,15 +1074,15 @@ float(entity player, entity door) item_key_apply {
 		if (door.state == FUNC_STATE_BOTTOM && has_keys) {
 			entity pl;
 			PLAYER_FOR_EACH(pl) if ((pl.items & door.items) && (!team_teams || pl.team == player.team)) {
-				pl.items &= ~(door.items & IT_KEYS);
+				pl.items &= ~(door.items & ITEM_KEYS);
 				if (clienttype(pl) == VM_CLIENTTYPE_REAL) {
-					if (door.items & IT_KEY1)
+					if (door.items & ITEM_KEY1)
 						print_to(pl, PRINT_CENTER, "{1}^7 is used", "^5Silver Key", "", "");
 
-					if (door.items & IT_KEY2)
+					if (door.items & ITEM_KEY2)
 						print_to(pl, PRINT_CENTER, "{1}^7 is used", "^3Gold Key", "", "");
 
-					if (door.items & IT_KEY3)
+					if (door.items & ITEM_KEY3)
 						print_to(pl, PRINT_CENTER, "{1}^7 is used", "^1Blood Key", "", "");
 				}
 				sound(pl, CHAN_AUTO, "kh/destroy.wav", VOL_BASE, ATTN_NORM);
@@ -1099,12 +1099,12 @@ void(entity spot) item_key_player_spawn {
 		entity pl;
 		PLAYER_FOR_EACH(pl) {
 			if (self != pl && (!team_teams || self.team == pl.team)) {
-				self.items |= (pl.items & IT_KEYS);
+				self.items |= (pl.items & ITEM_KEYS);
 				break;
 			}
 		}
 	} else
-		self.items &= ~IT_KEYS; //items probably already cleared, but just in case
+		self.items &= ~ITEM_KEYS; //items probably already cleared, but just in case
 }
 
 float item_key_init_done;
@@ -1137,24 +1137,24 @@ void(float key, string name, vector _colormod) item_key_spawn {
 }
 
 void(void) spawnfunc_item_key_gold {
-	item_key_spawn(IT_KEY2, "Gold Key", '1 1 0');
+	item_key_spawn(ITEM_KEY2, "Gold Key", '1 1 0');
 }
 
 void(void) spawnfunc_item_key_silver {
-	item_key_spawn(IT_KEY1, "Silver Key", '0 0 0');
+	item_key_spawn(ITEM_KEY1, "Silver Key", '0 0 0');
 }
 
 void(void) spawnfunc_item_key_blood {
-	item_key_spawn(IT_KEY3, "Blood Key", '1 0 0');
+	item_key_spawn(ITEM_KEY3, "Blood Key", '1 0 0');
 }
 
 void(void) spawnfunc_item_jetpack {
-	if (player_start_items & IT_JETPACK) {
+	if (player_start_items & ITEM_JETPACK) {
 		remove(self);
 		return;
 	}
 	self.ammo_fuel = (self.count ? self.count : g_pickup_fuel_jetpack);
-	item_start("", "models/items/g_jetpack.md3", "misc/itempickup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Jet pack", IT_JETPACK, FLAG_POWERUP, commodity_pickupevalfunc, BOT_PICKUP_RATING_LOW);
+	item_start("", "models/items/g_jetpack.md3", "misc/itempickup.wav", g_pickup_respawntime_powerup, g_pickup_respawntimejitter_powerup, "Jet pack", ITEM_JETPACK, FLAG_POWERUP, commodity_pickupevalfunc, BOT_PICKUP_RATING_LOW);
 	jetpack_enable();
 }
 
@@ -1179,7 +1179,7 @@ void(void) spawnfunc_item_mushroom {
 	self.max_health = cvar("g_pickup_healthmushroom_max");
 	self.health = cvar("g_pickup_healthmushroom");
 	self.cnt = cvar("g_pickup_healthmushroom_time");
-	item_start(sv_model_mushroom, "models/items/g_h100.md3", "misc/megahealth.wav", g_pickup_respawntime_mushroom, g_pickup_respawntimejitter_mushroom, "Mushroom", IT_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
+	item_start(sv_model_mushroom, "models/items/g_h100.md3", "misc/megahealth.wav", g_pickup_respawntime_mushroom, g_pickup_respawntimejitter_mushroom, "Mushroom", ITEM_HEALTH, 0, commodity_pickupevalfunc, BOT_PICKUP_RATING_HIGH);
 	self.touch = item_mushroom_touch;
 }
 
@@ -1370,7 +1370,7 @@ void(void) item_init {
 		player_start_ammo_nails = 0;
 		player_start_ammo_rockets = 0;
 		player_start_ammo_cells = 0;
-		player_start_items |= IT_UNLIMITED_AMMO;
+		player_start_items |= ITEM_UNLIMITED_AMMO;
 	}
 	WEAPON_INFO_FOR_EACH(e) {
 		if (!(e.weapon))

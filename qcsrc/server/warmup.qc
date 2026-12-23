@@ -106,7 +106,7 @@ void(void) warmup_init {
 	warmup_start_ammo_fuel = player_start_ammo_fuel;
 	warmup_start_health = player_start_health;
 	warmup_start_armorvalue = player_start_armorvalue;
-	if not(player_start_items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(player_start_items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		warmup_start_ammo_shells = max(0, cvar("g_warmup_start_ammo_shells"));
 		warmup_start_ammo_cells = max(0, cvar("g_warmup_start_ammo_cells"));
 		warmup_start_ammo_nails = max(0, cvar("g_warmup_start_ammo_nails"));

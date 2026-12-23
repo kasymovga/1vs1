@@ -403,7 +403,7 @@ void(entity e, float f, float rangebias) navigation_routerating {
 
 	//print("routerating ", etos(e), " = ", ftos(f), " - ", ftos(rangebias), "\n");
 	// Evaluate path using jetpack
-	if (self.items & IT_JETPACK)
+	if (self.items & ITEM_JETPACK)
 	if (bot_ai_navigation_jetpack)
 	if (vlen(self.origin - e.origin) > bot_ai_navigation_jetpack_mindistance) {
 		vector pointa, pointb;
@@ -445,7 +445,7 @@ void(entity e, float f, float rangebias) navigation_routerating {
 			t += xydistance / g_jetpack_maxspeed_side;
 			fuel = t * g_jetpack_fuel * 0.8;
 			// enough fuel ?
-			if (self.ammo_fuel>fuel || (self.items & IT_UNLIMITED_WEAPON_AMMO)) {
+			if (self.ammo_fuel>fuel || (self.items & ITEM_UNLIMITED_WEAPON_AMMO)) {
 				// Estimate cost
 				// (as onground costs calculation is mostly based on distances, here we do the same establishing some relationship
 				//  - between air and ground speeds)

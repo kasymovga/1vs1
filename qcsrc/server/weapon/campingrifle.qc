@@ -56,7 +56,7 @@ void(void) weapon_campingrifle_checkreloadandready {
 }
 
 void(float pSpread, float pDamage, float pHeadshotAddedDamage, float pForce, float pSpeed, float pLifetime, float pAmmo, float deathtype, float pBulletConstant) weapon_campingrifle_fire {
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_nails -= pAmmo;
 
 	bullet_begin(pSpeed, PROJECTILE_BULLET_GLOWING, particleeffectnum("tr_rifle"));

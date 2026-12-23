@@ -3,14 +3,14 @@ float weapon_wheel_under_cursor;
 float weapon_wheel_available;
 
 float(entity e) weapon_wheel_ammo_check {
-	if ((e.items & IT_AMMO) && e.health) {
-		if (e.items & IT_SHELLS)
+	if ((e.items & ITEM_AMMO) && e.health) {
+		if (e.items & ITEM_SHELLS)
 			return e.health <= getstati(VM_STAT_SHELLS);
-		else if (e.items & IT_NAILS)
+		else if (e.items & ITEM_NAILS)
 			return e.health <= getstati(VM_STAT_NAILS);
-		else if (e.items & IT_ROCKETS)
+		else if (e.items & ITEM_ROCKETS)
 			return e.health <= getstati(VM_STAT_ROCKETS);
-		else if (e.items & IT_CELLS)
+		else if (e.items & ITEM_CELLS)
 			return e.health <= getstati(VM_STAT_CELLS);
 	}
 	return TRUE;
@@ -86,14 +86,14 @@ void(void) weapon_wheel_draw {
 		pos_y = sin(apos) * 150 * (sp ? 1.5 : 1) + CVAR(vid_conheight) * 0.5 - 20;
 		noammo = FALSE;
 		a = 0;
-		if (e.items & IT_AMMO) {
-			if (e.items & IT_SHELLS)
+		if (e.items & ITEM_AMMO) {
+			if (e.items & ITEM_SHELLS)
 				a = getstati(VM_STAT_SHELLS);
-			else if (e.items & IT_NAILS)
+			else if (e.items & ITEM_NAILS)
 				a = getstati(VM_STAT_NAILS);
-			else if (e.items & IT_ROCKETS)
+			else if (e.items & ITEM_ROCKETS)
 				a = getstati(VM_STAT_ROCKETS);
-			else if (e.items & IT_CELLS)
+			else if (e.items & ITEM_CELLS)
 				a = getstati(VM_STAT_CELLS);
 
 			if (e.health && e.health > a)

@@ -198,7 +198,7 @@ float(entity item, entity plr) coop_item_give_to_handle {
 	coop_item_give = NULL;
 	if ((item.flags & FLAG_POWERUP) //no powerups
 			|| (item.flags & FLAG_WEAPON) //no weapons
-			|| (item.items & (IT_KEY1 | IT_KEY2 | IT_KEY3)) //no keys
+			|| (item.items & (ITEM_KEY1 | ITEM_KEY2 | ITEM_KEY3)) //no keys
 			|| coop_item_give_recursion //no recursion
 			|| str_sub(item.classname, 0, 7) == "dropped") //no dropped item
 		goto finish;

@@ -29,11 +29,11 @@ float(float a, float b) target_items_func_and {
 }
 
 float(float a, float b) target_items_func_itembitset {
-	return (a - (a & (IT_PICKUPMASK | IT_FUEL | IT_STRENGTH | IT_INVINCIBLE | IT_SPEED | IT_INVISIBILITY))) | b;
+	return (a - (a & (ITEM_PICKUPMASK | ITEM_FUEL | ITEM_STRENGTH | ITEM_INVINCIBLE | ITEM_SPEED | ITEM_INVISIBILITY))) | b;
 }
 
 float(float a, float b) target_items_func_itemand {
-	return (a - (a & (IT_PICKUPMASK | IT_FUEL | IT_STRENGTH | IT_INVINCIBLE | IT_SPEED | IT_INVISIBILITY))) | (a & b);
+	return (a - (a & (ITEM_PICKUPMASK | ITEM_FUEL | ITEM_STRENGTH | ITEM_INVINCIBLE | ITEM_SPEED | ITEM_INVISIBILITY))) | (a & b);
 }
 
 float(float a, float b) target_items_func_or {
@@ -112,16 +112,16 @@ void(void) target_items_use {
 		target_items_change(0, armorvalue, target_items_func_set, "misc/armor25.wav", "");
 		target_items_change(1, items, target_items_func_itembitset, "misc/powerup.wav", "misc/poweroff.wav");
 		target_items_change(1, weapons, target_items_func_bitset, "weapons/weaponpickup.wav", "");
-		if ((self.items & activator.items) & IT_STRENGTH)
+		if ((self.items & activator.items) & ITEM_STRENGTH)
 			activator.strength_finished = time + self.strength_finished;
 
-		if ((self.items & activator.items) & IT_INVINCIBLE)
+		if ((self.items & activator.items) & ITEM_INVINCIBLE)
 			activator.invincible_finished = time + self.invincible_finished;
 
-		if ((self.items & activator.items) & IT_SPEED)
+		if ((self.items & activator.items) & ITEM_SPEED)
 			activator.speed_finished = time + self.speed_finished;
 
-		if ((self.items & activator.items) & IT_INVISIBILITY)
+		if ((self.items & activator.items) & ITEM_INVISIBILITY)
 			activator.invisibility_finished = time + self.invisibility_finished;
 	} else if (self.spawnflags == 1) { // AND/MIN
 		target_items_change(0, ammo_shells, target_items_func_min, "misc/itempickup.wav", "");
@@ -133,16 +133,16 @@ void(void) target_items_use {
 		target_items_change(0, armorvalue, target_items_func_min, "misc/armor25.wav", "");
 		target_items_change(1, items, target_items_func_itemand, "misc/powerup.wav", "misc/poweroff.wav");
 		target_items_change(1, weapons, target_items_func_and, "weapons/weaponpickup.wav", "");
-		if ((self.items & activator.items) & IT_STRENGTH)
+		if ((self.items & activator.items) & ITEM_STRENGTH)
 			activator.strength_finished = min(activator.strength_finished, time + self.strength_finished);
 
-		if ((self.items & activator.items) & IT_INVINCIBLE)
+		if ((self.items & activator.items) & ITEM_INVINCIBLE)
 			activator.invincible_finished = min(activator.invincible_finished, time + self.invincible_finished);
 
-		if ((self.items & activator.items) & IT_SPEED)
+		if ((self.items & activator.items) & ITEM_SPEED)
 			activator.speed_finished = min(activator.speed_finished, time + self.speed_finished);
 
-		if ((self.items & activator.items) & IT_INVISIBILITY)
+		if ((self.items & activator.items) & ITEM_INVISIBILITY)
 			activator.invisibility_finished = min(activator.invisibility_finished, time + self.invisibility_finished);
 	} else if (self.spawnflags == 2) { // OR/MAX
 		target_items_change(0, ammo_shells, target_items_func_max, "misc/itempickup.wav", "");
@@ -154,16 +154,16 @@ void(void) target_items_use {
 		target_items_change(0, armorvalue, target_items_func_max, "misc/armor25.wav", "");
 		target_items_change(1, items, target_items_func_or, "misc/powerup.wav", "misc/poweroff.wav");
 		target_items_change(1, weapons, target_items_func_or, "weapons/weaponpickup.wav", "");
-		if ((self.items & activator.items) & IT_STRENGTH)
+		if ((self.items & activator.items) & ITEM_STRENGTH)
 			activator.strength_finished = max(activator.strength_finished, time + self.strength_finished);
 
-		if ((self.items & activator.items) & IT_INVINCIBLE)
+		if ((self.items & activator.items) & ITEM_INVINCIBLE)
 			activator.invincible_finished = max(activator.invincible_finished, time + self.invincible_finished);
 
-		if ((self.items & activator.items) & IT_SPEED)
+		if ((self.items & activator.items) & ITEM_SPEED)
 			activator.speed_finished = max(activator.speed_finished, time + self.speed_finished);
 
-		if ((self.items & activator.items) & IT_INVISIBILITY)
+		if ((self.items & activator.items) & ITEM_INVISIBILITY)
 			activator.invisibility_finished = max(activator.invisibility_finished, time + self.invisibility_finished);
 	} else if (self.spawnflags == 4) { // ANDNOT/MIN
 		target_items_change(0, ammo_shells, target_items_func_min, "misc/itempickup.wav", "");
@@ -175,28 +175,28 @@ void(void) target_items_use {
 		target_items_change(0, armorvalue, target_items_func_min, "misc/armor25.wav", "");
 		target_items_change(1, items, target_items_func_andnot, "misc/powerup.wav", "misc/poweroff.wav");
 		target_items_change(1, weapons, target_items_func_andnot, "weapons/weaponpickup.wav", "");
-		if ((self.items & activator.items) & IT_STRENGTH)
+		if ((self.items & activator.items) & ITEM_STRENGTH)
 			activator.strength_finished = min(activator.strength_finished, time + self.strength_finished);
 
-		if ((self.items & activator.items) & IT_INVINCIBLE)
+		if ((self.items & activator.items) & ITEM_INVINCIBLE)
 			activator.invincible_finished = min(activator.invincible_finished, time + self.invincible_finished);
 
-		if ((self.items & activator.items) & IT_SPEED)
+		if ((self.items & activator.items) & ITEM_SPEED)
 			activator.speed_finished = min(activator.speed_finished, time + self.speed_finished);
 
-		if ((self.items & activator.items) & IT_INVISIBILITY)
+		if ((self.items & activator.items) & ITEM_INVISIBILITY)
 			activator.invisibility_finished = min(activator.invisibility_finished, time + self.invisibility_finished);
 	}
-	if not(activator.items & IT_STRENGTH)
+	if not(activator.items & ITEM_STRENGTH)
 		activator.strength_finished = 0;
 
-	if not(activator.items & IT_INVINCIBLE)
+	if not(activator.items & ITEM_INVINCIBLE)
 		activator.invincible_finished = 0;
 
-	if not(activator.items & IT_SPEED)
+	if not(activator.items & ITEM_SPEED)
 		activator.speed_finished = 0;
 
-	if not(activator.items & IT_INVISIBILITY)
+	if not(activator.items & ITEM_INVISIBILITY)
 		activator.invisibility_finished = 0;
 
 	if (activator.health > h0)
@@ -249,15 +249,15 @@ void(void) spawnfunc_target_items {
 	precache_sound("weapons/weaponpickup.wav");
 	n = tokenize_console(self.netname);
 	for (i = 0; i < n; ++i) {
-		if     (argv(i) == "unlimited_ammo")         self.items |= IT_UNLIMITED_AMMO;
-		else if (argv(i) == "unlimited_weapon_ammo")  self.items |= IT_UNLIMITED_WEAPON_AMMO;
-		else if (argv(i) == "unlimited_superweapons") self.items |= IT_UNLIMITED_SUPERWEAPONS;
-		else if (argv(i) == "strength")               { self.items |= IT_STRENGTH; powerup_strength_init(); }
-		else if (argv(i) == "invincible")             { self.items |= IT_INVINCIBLE; powerup_invincible_init(); }
-		else if (argv(i) == "speed")                  { self.items |= IT_SPEED; powerup_speed_init(); }
-		else if (argv(i) == "invisibility")           { self.items |= IT_INVISIBILITY; powerup_invisibility_init(); }
-		else if (argv(i) == "jetpack")                { self.items |= IT_JETPACK; if not(self.ammo_fuel) self.ammo_fuel = g_balance_fuel_limit; jetpack_enable(); }
-		else if (argv(i) == "fuel_regen")             { self.items |= IT_FUEL_REGEN; if not(self.ammo_fuel) self.ammo_fuel = g_balance_fuel_limit; }
+		if     (argv(i) == "unlimited_ammo")         self.items |= ITEM_UNLIMITED_AMMO;
+		else if (argv(i) == "unlimited_weapon_ammo")  self.items |= ITEM_UNLIMITED_WEAPON_AMMO;
+		else if (argv(i) == "unlimited_superweapons") self.items |= ITEM_UNLIMITED_SUPERWEAPONS;
+		else if (argv(i) == "strength")               { self.items |= ITEM_STRENGTH; powerup_strength_init(); }
+		else if (argv(i) == "invincible")             { self.items |= ITEM_INVINCIBLE; powerup_invincible_init(); }
+		else if (argv(i) == "speed")                  { self.items |= ITEM_SPEED; powerup_speed_init(); }
+		else if (argv(i) == "invisibility")           { self.items |= ITEM_INVISIBILITY; powerup_invisibility_init(); }
+		else if (argv(i) == "jetpack")                { self.items |= ITEM_JETPACK; if not(self.ammo_fuel) self.ammo_fuel = g_balance_fuel_limit; jetpack_enable(); }
+		else if (argv(i) == "fuel_regen")             { self.items |= ITEM_FUEL_REGEN; if not(self.ammo_fuel) self.ammo_fuel = g_balance_fuel_limit; }
 		else {
 			WEAPON_INFO_FOR_EACH(e) {
 				if (argv(i) == e.netname) {

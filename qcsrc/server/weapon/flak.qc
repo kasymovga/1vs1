@@ -97,7 +97,7 @@ void(void) weapon_flak_attack {
 				g_balance_flak_primary_speed, g_balance_flak_primary_speed_up,
 				g_balance_flak_primary_damage, g_balance_flak_primary_force, WEAPON_SUPERSHOTGUN, g_balance_flak_primary_gravityfactor, bounces);
 
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_shells = self.ammo_shells - g_balance_flak_primary_ammo;
 
 	pointparticles(particleeffectnum("shotgun_muzzleflash"), weapon_shotorg_visual, weapon_shotdir * 1000, g_balance_shotgun_primary_ammo);
@@ -149,7 +149,7 @@ void(void) weapon_flak_bomb_touch {
 
 void(void) weapon_flak_bomb {
 	entity gren;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_shells = self.ammo_shells - g_balance_flak_secondary_ammo;
 
 	if (g_balance_flak_magazinecapacity)

@@ -1,32 +1,34 @@
-float IT_UNLIMITED_WEAPON_AMMO = 1;
-// when this bit is set, using a weapon does not reduce ammo. Checkpoints can give this powerup.
-float IT_UNLIMITED_SUPERWEAPONS = 2;
-// when this bit is set, using a superweapon does not throw it away. Checkpoints can give this powerup.
-float IT_CTF_SHIELDED = 4; // set for the flag shield
-// using jetpack
-float IT_JETPACK = 16; // actual item
-float IT_FUEL_REGEN = 32; // fuel regeneration trigger
-const float IT_FUEL = 128;
-float IT_SHELLS = 256;
-float IT_NAILS = 512;
-float IT_ROCKETS = 1024;
-float IT_CELLS = 2048;
-float IT_SUPERWEAPON = 4096;
-float IT_HEALTH = 32768;
-// union:
-// for items:
-const float IT_KEY1 = 131072;
-const float IT_KEY2 = 262144;
-const float IT_KEY3 = 65536;
-const float IT_KEYS = (IT_KEY1 | IT_KEY2 | IT_KEY3);
-// end
-const float IT_AKIMBO = 64;
-const float IT_INVISIBILITY = 524288;
-const float IT_SPEED = 1048576;
-const float IT_STRENGTH = 4194304;
-const float IT_INVINCIBLE = 16384;
-float IT_ARMOR = 8192;
-float IT_AMMO = 7936; // IT_SHELLS | IT_NAILS | IT_ROCKETS | IT_CELLS | IT_SUPERWEAPON;
-float IT_PICKUPMASK = 51; // IT_FUEL_REGEN | IT_JETPACK | IT_UNLIMITED_AMMO; // strength and invincible are handled separately
-float IT_UNLIMITED_AMMO = 3; // IT_UNLIMITED_SUPERWEAPONS | IT_UNLIMITED_WEAPON_AMMO;
-float IT_POWERUPS = (IT_AKIMBO | IT_FUEL | IT_INVISIBILITY | IT_INVINCIBLE | IT_STRENGTH | IT_SPEED);
+enum {
+	ITEM_UNLIMITED_WEAPON_AMMO = 1,
+	// when this bit is set, using a weapon does not reduce ammo. Checkpoints can give this powerup.
+	ITEM_UNLIMITED_SUPERWEAPONS = 2,
+	// when this bit is set, using a superweapon does not throw it away. Checkpoints can give this powerup.
+	ITEM_CTF_SHIELDED = 4, // set for the flag shield
+	// using jetpack
+	ITEM_JETPACK = 16, // actual item
+	ITEM_FUEL_REGEN = 32, // fuel regeneration trigger
+	ITEM_FUEL = 128,
+	ITEM_SHELLS = 256,
+	ITEM_NAILS = 512,
+	ITEM_ROCKETS = 1024,
+	ITEM_CELLS = 2048,
+	ITEM_SUPERWEAPON = 4096,
+	ITEM_HEALTH = 32768,
+	// union:
+	// for items:
+	ITEM_KEY1 = 131072,
+	ITEM_KEY2 = 262144,
+	ITEM_KEY3 = 65536,
+	ITEM_KEYS = (ITEM_KEY1 | ITEM_KEY2 | ITEM_KEY3),
+	// end
+	ITEM_AKIMBO = 64,
+	ITEM_INVISIBILITY = 524288, // same as VM_ITEM_INVISIBILITY (for visual effects)
+	ITEM_SPEED = 1048576, // same as VM_ITEM_INVINCIBLE (for visual effects)
+	ITEM_STRENGTH = 4194304, // same as VM_ITEM_QUAD (for visual effects)
+	ITEM_INVINCIBLE = 16384,
+	ITEM_ARMOR = 8192,
+	ITEM_AMMO = 7936, // ITEM_SHELLS | ITEM_NAILS | ITEM_ROCKETS | ITEM_CELLS | ITEM_SUPERWEAPON;
+	ITEM_PICKUPMASK = 51, // ITEM_FUEL_REGEN | ITEM_JETPACK | ITEM_UNLIMITED_AMMO; // strength and invincible are handled separately
+	ITEM_UNLIMITED_AMMO = 3, // ITEM_UNLIMITED_SUPERWEAPONS | ITEM_UNLIMITED_WEAPON_AMMO;
+	ITEM_POWERUPS = (ITEM_AKIMBO | ITEM_FUEL | ITEM_INVISIBILITY | ITEM_INVINCIBLE | ITEM_STRENGTH | ITEM_SPEED),
+};

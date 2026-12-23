@@ -161,7 +161,7 @@ void(float out) weapon_porto_attack {
 	gren.think = weapon_porto_think;
 	gren.touch = weapon_porto_touch;
 	gren.velocity = weapon_shotdir * g_balance_porto_primary_speed;
-	if (self.items & IT_STRENGTH)
+	if (self.items & ITEM_STRENGTH)
 		gren.velocity = gren.velocity * g_balance_powerup_strength_force;
 
 	weapon_setup_projectile_velocity(gren);

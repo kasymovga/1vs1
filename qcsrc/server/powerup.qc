@@ -90,7 +90,7 @@ void() powerup_init {
 
 var void(entity targ, entity attacker, float deathtype) powerup_invincible_damage_mods_set_next;
 void(entity targ, entity attacker, float deathtype) powerup_invincible_damage_mods_set {
-	if (targ.items & IT_INVINCIBLE) {
+	if (targ.items & ITEM_INVINCIBLE) {
 		if (deathtype == DEATH_HURTTRIGGER) {
 			plugin_chain_damage_mod = plugin_chain_damage_mod * g_balance_powerup_invincible_takehurtdamage;
 		} else {
@@ -111,16 +111,16 @@ void(float finished, string samp) powerup_countdown {
 
 var void() powerup_invincible_player_effects_next;
 void() powerup_invincible_player_effects {
-	if (self.items & IT_INVINCIBLE) {
+	if (self.items & ITEM_INVINCIBLE) {
 		powerup_countdown(self.invincible_finished, "misc/poweroff.wav");
 		self.effects = self.effects | (VM_EF_RED | VM_EF_ADDITIVE | VM_EF_FULLBRIGHT);
 		if (time > self.invincible_finished) {
-			self.items = self.items - (self.items & IT_INVINCIBLE);
+			self.items = self.items - (self.items & ITEM_INVINCIBLE);
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Shield has worn off");
 		}
 	} else if (self.invincible_finished) {
 		if (time < self.invincible_finished) {
-			self.items = self.items | IT_INVINCIBLE;
+			self.items = self.items | ITEM_INVINCIBLE;
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Shield surrounds you");
 		} else if (time > self.invincible_finished + 1) //1 second for fade effect on client
 			self.invincible_finished = 0;
@@ -146,7 +146,7 @@ void() powerup_invincible_init {
 var void(entity targ, entity attacker, float deathtype) powerup_strength_damage_mods_set_next;
 void(entity targ, entity attacker, float deathtype) powerup_strength_damage_mods_set {
 	// apply strength multiplier
-	if ((attacker.items & IT_STRENGTH)) {
+	if ((attacker.items & ITEM_STRENGTH)) {
 		if(targ == attacker) {
 			plugin_chain_damage_mod = plugin_chain_damage_mod * g_balance_powerup_strength_selfdamage;
 			plugin_chain_damage_mod_force = plugin_chain_damage_mod_force * g_balance_powerup_strength_selfforce;
@@ -160,16 +160,16 @@ void(entity targ, entity attacker, float deathtype) powerup_strength_damage_mods
 
 var void() powerup_strength_player_effects_next;
 void() powerup_strength_player_effects {
-	if (self.items & IT_STRENGTH) {
+	if (self.items & ITEM_STRENGTH) {
 		powerup_countdown(self.strength_finished, "misc/poweroff.wav");
 		self.effects = self.effects | (VM_EF_BLUE | VM_EF_ADDITIVE | VM_EF_FULLBRIGHT);
 		if (time > self.strength_finished) {
-			self.items = self.items - (self.items & IT_STRENGTH);
+			self.items = self.items - (self.items & ITEM_STRENGTH);
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Strength has worn off");
 		}
 	} else if (self.strength_finished) {
 		if (time < self.strength_finished) {
-			self.items = self.items | IT_STRENGTH;
+			self.items = self.items | ITEM_STRENGTH;
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Strength infuses your weapons with devastating power");
 		} else if (time > self.strength_finished + 1) //1 second for fade effect on client
 			self.strength_finished = 0;
@@ -180,7 +180,7 @@ void() powerup_strength_player_effects {
 var float(entity e, vector v, string snd) powerup_strength_weapon_setup_shotdir_hanlde_next;
 float(entity e, vector v, string snd) powerup_strength_weapon_setup_shotdir_hanlde {
 	if (snd != "")
-	if (e.items & IT_STRENGTH)
+	if (e.items & ITEM_STRENGTH)
 		sound(e, CHAN_AUTO, "weapons/strength_fire.wav", VOL_BASE, ATTN_NORM);
 
 	return powerup_strength_weapon_setup_shotdir_hanlde_next(e, v, snd);
@@ -206,15 +206,15 @@ void() powerup_strength_init {
 
 var void() powerup_akimbo_player_effects_next;
 void() powerup_akimbo_player_effects {
-	if (self.items & IT_AKIMBO) {
+	if (self.items & ITEM_AKIMBO) {
 		powerup_countdown(self.akimbo_finished, "misc/poweroff.wav");
 		if (time > self.akimbo_finished) {
-			self.items = self.items - (self.items & IT_AKIMBO);
+			self.items = self.items - (self.items & ITEM_AKIMBO);
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Akimbo has worn off");
 		}
 	} else if (self.akimbo_finished) {
 		if (time < self.akimbo_finished) {
-			self.items = self.items | IT_AKIMBO;
+			self.items = self.items | ITEM_AKIMBO;
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Akimbo: double gun, double fun");
 		} else if (time > self.akimbo_finished + 1) //1 second for fade effect on client
 			self.akimbo_finished = 0;
@@ -247,15 +247,15 @@ float() powerup_speed_weapon_rate_factor {
 
 var void() powerup_speed_player_effects_next;
 void() powerup_speed_player_effects {
-	if (self.items & IT_SPEED) {
+	if (self.items & ITEM_SPEED) {
 		powerup_countdown(self.speed_finished, "misc/poweroff.wav");
 		if (time > self.speed_finished) {
-			self.items = self.items - (self.items & IT_SPEED);
+			self.items = self.items - (self.items & ITEM_SPEED);
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Speed has worn off");
 		}
 	} else if (self.speed_finished) {
 		if (time < self.speed_finished) {
-			self.items = self.items | IT_SPEED;
+			self.items = self.items | ITEM_SPEED;
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3You are on speed");
 		} else if (time > self.speed_finished + 1) //1 second for fade effect on client
 			self.speed_finished = 0;
@@ -291,15 +291,15 @@ void() powerup_speed_init {
 
 var void() powerup_invisibility_player_effects_next;
 void() powerup_invisibility_player_effects {
-	if (self.items & IT_INVISIBILITY) {
+	if (self.items & ITEM_INVISIBILITY) {
 		powerup_countdown(self.invisibility_finished, "misc/poweroff.wav");
 		if (time > self.invisibility_finished) {
-			self.items &= ~IT_INVISIBILITY;
+			self.items &= ~ITEM_INVISIBILITY;
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3Invisibility has worn off");
 		}
 	} else if (self.invisibility_finished) {
 		if (time < self.invisibility_finished) {
-			self.items |= IT_INVISIBILITY;
+			self.items |= ITEM_INVISIBILITY;
 			PRINT_TO_INFO_IF_REAL_SHORT(self, "^3You are invisible");
 		} else if (time > self.invisibility_finished + 1) //1 second for fade effect on client
 			self.invisibility_finished = 0;

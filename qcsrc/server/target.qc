@@ -312,8 +312,8 @@ void(void) spawnfunc_target_give {
 }
 
 void(void) target_remove_powerups_use {
-	if not(player_start_items & IT_JETPACK) {
-		activator.items &= ~IT_JETPACK;
+	if not(player_start_items & ITEM_JETPACK) {
+		activator.items &= ~ITEM_JETPACK;
 		activator.ammo_fuel = 0;
 	}
 	activator.strength_finished = 0;

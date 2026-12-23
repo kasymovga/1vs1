@@ -69,10 +69,10 @@ string(entity pl, string msg) chat_formatmessage {
 				wep = pl.cnt;
 			replacement = weapon_name(wep);
 		} else if (escape == "W") {
-			if (pl.items & IT_SHELLS) replacement = "shells";
-			else if (pl.items & IT_NAILS) replacement = "bullets";
-			else if (pl.items & IT_ROCKETS) replacement = "rockets";
-			else if (pl.items & IT_CELLS) replacement = "cells";
+			if (pl.items & ITEM_SHELLS) replacement = "shells";
+			else if (pl.items & ITEM_NAILS) replacement = "bullets";
+			else if (pl.items & ITEM_ROCKETS) replacement = "rockets";
+			else if (pl.items & ITEM_CELLS) replacement = "cells";
 			else replacement = "batteries"; // ;)
 		} else if (escape == "x") {
 			replacement = pl.cursor_trace_ent.netname;

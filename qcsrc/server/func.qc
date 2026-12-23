@@ -1567,15 +1567,15 @@ void(void) spawnfunc_func_door {
 	self.use = func_door_use;
     if (self.spawnflags & FUNC_DOOR_KEY_GOLD_OR_CRUSH) {
 		if (self.wait < 0)
-			self.items |= IT_KEY2;
+			self.items |= ITEM_KEY2;
 		else
 			self.dmg = 10000;
 	}
 	if (self.spawnflags & FUNC_DOOR_KEY_SILVER)
-		self.items |= IT_KEY1;
+		self.items |= ITEM_KEY1;
 
 	if (self.spawnflags & FUNC_DOOR_KEY_BLOOD)
-		self.items |= IT_KEY3;
+		self.items |= ITEM_KEY3;
 
 	func_generic_squish_setup();
 	self.blocked = func_door_blocked;

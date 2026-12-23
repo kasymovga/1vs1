@@ -75,7 +75,7 @@ void(void) weapon_hagar_touch_stick {
 
 void(void) weapon_hagar_attack {
 	entity missile;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_hagar_primary_ammo;
 
 	weapon_setup_shot (self, g_balance_hagar_recoil, "weapons/hagar_fire.wav", 1);
@@ -94,7 +94,7 @@ void(void) weapon_hagar_attack {
 
 void(void) weapon_hagar_attack2 {
 	entity missile;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_hagar_secondary_ammo;
 
 	weapon_setup_shot (self, g_balance_hagar_recoil, "weapons/hagar_fire.wav", 1);
@@ -120,7 +120,7 @@ void(void) spawnfunc_weapon_hagar {
 }
 
 void(void) weapon_hagar_burst_3 {
-	if not(self.ammo_rockets >= g_balance_hagar_secondary_ammo || (self.items & IT_UNLIMITED_WEAPON_AMMO)) {
+	if not(self.ammo_rockets >= g_balance_hagar_secondary_ammo || (self.items & ITEM_UNLIMITED_WEAPON_AMMO)) {
 		weapon_ready();
 		return;
 	}
@@ -129,7 +129,7 @@ void(void) weapon_hagar_burst_3 {
 }
 
 void(void) weapon_hagar_burst_2 {
-	if not(self.ammo_rockets >= g_balance_hagar_secondary_ammo || (self.items & IT_UNLIMITED_WEAPON_AMMO)) {
+	if not(self.ammo_rockets >= g_balance_hagar_secondary_ammo || (self.items & ITEM_UNLIMITED_WEAPON_AMMO)) {
 		weapon_ready();
 		return;
 	}

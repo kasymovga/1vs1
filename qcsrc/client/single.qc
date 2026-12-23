@@ -1,6 +1,6 @@
 void(vector pos, vector gameinfo_size, float gameinfo_scale) single_hud {
 	float secrets_total = getstati(STAT_TOTALSECRETS);
-	float have_keys = (sbar_stat_items & IT_KEYS);
+	float have_keys = (sbar_stat_items & ITEM_KEYS);
 	if not((rm_hud_game_info_enabled = (!view_observer_status && (have_keys || secrets_total))))
 		return;
 
@@ -31,13 +31,13 @@ void(vector pos, vector gameinfo_size, float gameinfo_scale) single_hud {
 				v3 = '28 0 0' * gameinfo_scale;
 			}
 		}
-		if (sbar_stat_items & IT_KEY1)
+		if (sbar_stat_items & ITEM_KEY1)
 			drawpic(pos + v1, "gfx/hud/sb_kh_blue", v2, '1.125 1.125 0.75', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 
-		if (sbar_stat_items & IT_KEY2)
+		if (sbar_stat_items & ITEM_KEY2)
 			drawpic(pos + (v1 + v3), "gfx/hud/sb_kh_yellow", v2, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 
-		if (sbar_stat_items & IT_KEY3)
+		if (sbar_stat_items & ITEM_KEY3)
 			drawpic(pos + (v1 + v3 * 2), "gfx/hud/sb_kh_red", v2, '2 0.5 0.5', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 	}
 	if (secrets_total) {

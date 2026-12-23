@@ -89,7 +89,7 @@ void(entity inflictor, entity attacker, float _damage, float deathtype, vector h
 
 void(void) weapon_grenadelauncher_attack {
 	entity gren;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_grenadelauncher_primary_ammo;
 
 	if (g_balance_grenadelauncher_magazinecapacity)
@@ -115,7 +115,7 @@ void(void) weapon_grenadelauncher_attack {
 
 void(void) weapon_grenadelauncher_attack2 {
 	entity gren;
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_rockets = self.ammo_rockets - g_balance_grenadelauncher_secondary_ammo;
 
 	if (g_balance_grenadelauncher_magazinecapacity)

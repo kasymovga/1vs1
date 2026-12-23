@@ -133,7 +133,7 @@ void(entity targ, entity inflictor, entity attacker, float _damage, float deatht
 							if (physics_is_flying(targ))
 								damage_yoda = max(1, damage_yoda);
 
-							if (targ.items & IT_INVISIBILITY)
+							if (targ.items & ITEM_INVISIBILITY)
 								damage_yoda = 2;
 
 							if (deathtype & HITTYPE_HEADSHOT)

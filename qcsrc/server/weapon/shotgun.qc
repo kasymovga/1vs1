@@ -46,7 +46,7 @@ void(void) weapon_shotgun_attack {
 				EFFECT_IMPACT_PELLET, WEAPON_SHOTGUN, g_balance_shotgun_primary_gravityfactor, g_balance_shotgun_primary_bulletconstant);
 
 	bullet_end();
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO)
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO)
 		self.ammo_shells = self.ammo_shells - g_balance_shotgun_primary_ammo;
 
 	pointparticles(particleeffectnum("shotgun_muzzleflash"), weapon_shotorg_visual, weapon_shotdir * 1000, g_balance_shotgun_primary_ammo);
@@ -64,7 +64,7 @@ void(void) weapon_shotgun_attack2 {
 		}
 		self.sg_ammoclip -= 1;
 	}
-	if not(self.items & IT_UNLIMITED_WEAPON_AMMO) {
+	if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
 		if (self.ammo_shells < g_balance_shotgun_secondary_ammo) {
 			weapon_ready();
 			return;

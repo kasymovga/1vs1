@@ -387,10 +387,10 @@ float(float i) rm_hud_get_ammo_stat {
 
 float(float i) rm_hud_get_ammo_item_code {
 	switch(i) {
-	case 0: return IT_SHELLS;
-	case 1: return IT_NAILS;
-	case 2: return IT_ROCKETS;
-	case 3: return IT_CELLS;
+	case 0: return ITEM_SHELLS;
+	case 1: return ITEM_NAILS;
+	case 2: return ITEM_ROCKETS;
+	case 3: return ITEM_CELLS;
 	}
 	return -1;
 }
@@ -671,15 +671,15 @@ void(vector sectorpos) rm_hud_powerups_draw {
 		}
 	}
 	if (sbar_keys_is_powerups)
-	if (sbar_stat_items & IT_KEYS) {
+	if (sbar_stat_items & ITEM_KEYS) {
 		pos = sectorpos;
-		if (sbar_stat_items & IT_KEY1) {
+		if (sbar_stat_items & ITEM_KEY1) {
 			drawpic(pos + (strength_time ? '0 -32 0' : '0 0 0'), "gfx/hud/sb_kh_blue", picsize, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_ADDITIVE);
 		}
-		if (sbar_stat_items & IT_KEY2) {
+		if (sbar_stat_items & ITEM_KEY2) {
 			drawpic(pos + ((strength_time2 || invincibility_time2) ? '40 -32 0' : '40 0 0'), "gfx/hud/sb_kh_yellow", picsize, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_ADDITIVE);
 		}
-		if (sbar_stat_items & IT_KEY3) {
+		if (sbar_stat_items & ITEM_KEY3) {
 			drawpic(pos + (invincibility_time ? '80 -32 0' : '80 0 0'), "gfx/hud/sb_kh_red", picsize, '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_ADDITIVE);
 		}
 	}
@@ -807,10 +807,10 @@ void(void) rm_hud_draw {
 		}
 	}
 	float pw_alpha = 0;
-	rm_hud_powerups_enabled = ((sbar_stat_items & IT_POWERUPS) ? 1 : 0);
+	rm_hud_powerups_enabled = ((sbar_stat_items & ITEM_POWERUPS) ? 1 : 0);
 	if not(rm_hud_powerups_enabled)
 	if (sbar_keys_is_powerups) {
-		rm_hud_powerups_enabled = ((sbar_stat_items & IT_KEYS) ? 1 : 0);
+		rm_hud_powerups_enabled = ((sbar_stat_items & ITEM_KEYS) ? 1 : 0);
 	}
 	if (rm_hud_powerups_enabled != rm_hud_powerups_state) {
 		if (rm_hud_powerups_enabled)
@@ -1208,7 +1208,7 @@ void(void) rm_hud_draw {
 					pos_x = ammosector_pos;
 					drawpic(pos + '0 5 0', rm_hud_get_ammo_picture(i), '24 24 0', '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 					if (!a) {
-						if (sbar_stat_items & IT_UNLIMITED_WEAPON_AMMO)
+						if (sbar_stat_items & ITEM_UNLIMITED_WEAPON_AMMO)
 							a = max(0, isclip);
 
 						draw_pic_expanding(pos + '0 5 0', rm_hud_get_ammo_picture(i), '24 24 0', '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL, 1 - bound(0, (rm_hud_ammo_notify_time - time)*2, 1));
@@ -1229,7 +1229,7 @@ void(void) rm_hud_draw {
 					else
 						sbar_draw_num(pos + '26 5 0', (isclip ? max(0, isclip) : a), 3, 0, 24, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 				}
-				if ((isclip || !(sbar_stat_items & itemcode)) && !(sbar_stat_items & IT_UNLIMITED_WEAPON_AMMO) && (i != rm_hud_ammo_last || CVAR(cl_rm_hud_alt))) {
+				if ((isclip || !(sbar_stat_items & itemcode)) && !(sbar_stat_items & ITEM_UNLIMITED_WEAPON_AMMO) && (i != rm_hud_ammo_last || CVAR(cl_rm_hud_alt))) {
 					pos_y = sbar_bottom_y - 43;
 					pos_x = ammosector_pos - bw_left + ((RM_HUD_SECWIDTH_NORMAL + bw_right)/2) + a_offset - (42/2) * min(a_unused, ((CVAR(cl_rm_hud_alt) && CVAR(vid_conwidth) >= 950) ? 4 : 3));
 					drawpic(pos, rm_hud_get_ammo_picture(i), '10 10 0', '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);

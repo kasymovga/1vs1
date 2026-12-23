@@ -46,6 +46,13 @@ enum {
 	VM_FL_JUMPRELEASED = 4096, //engine
 };
 
+enum { // powerup items, affect screen effects
+	VM_IT_INVISIBILITY = 524288,
+	VM_IT_INVULNERABILITY = 1048576,
+	VM_IT_SUIT = 2097152,
+	VM_IT_QUAD = 4194304,
+};
+
 enum {
 	VM_SOLID_NOT = 0,
 	VM_SOLID_TRIGGER = 1,

@@ -88,7 +88,7 @@ void monster_set_route() {
 	float f1 = 0, f2 = 0, f3 = 0, f4 = 0;
 	entity p;
 	self.bot_strategytime = time + 1 + random() * 1;
-	if (self.items & IT_JETPACK) {
+	if (self.items & ITEM_JETPACK) {
 		self.navigation_jetpack_goal = NULL;
 		if (self.enemy) {
 			trace_line(ENTITY_CENTER(self), ENTITY_CENTER(self.enemy), TRACE_MOVE_NOMONSTERS, self);
@@ -115,7 +115,7 @@ void monster_set_route() {
 
 		navigation_goalrating_end();
 	}
-	if (self.items & IT_JETPACK) {
+	if (self.items & ITEM_JETPACK) {
 		bot_ai_navigation_jetpack = f1;
 		bot_ai_navigation_jetpack_mindistance = f2;
 	}
@@ -198,7 +198,7 @@ void monster_drop_item(float item_code, string _model, string _sound, string _na
 	if (random() > 0.3)
 		return;
 
-	if (player_start_items & IT_UNLIMITED_WEAPON_AMMO)
+	if (player_start_items & ITEM_UNLIMITED_WEAPON_AMMO)
 		return;
 
 	entity e = self;
@@ -232,16 +232,16 @@ void monster_die() {
 	}
 	self.think = stdproc_remove;
 	if (self.ammo_shells)
-		monster_drop_item(IT_SHELLS, "models/items/a_shells.md3", "misc/itempickup.wav", "Shells", ammo_shells, self.ammo_shells);
+		monster_drop_item(ITEM_SHELLS, "models/items/a_shells.md3", "misc/itempickup.wav", "Shells", ammo_shells, self.ammo_shells);
 
 	if (self.ammo_nails)
-		monster_drop_item(IT_NAILS, "models/items/a_bullets.mdl", "misc/itempickup.wav", "Bullets", ammo_nails, self.ammo_nails);
+		monster_drop_item(ITEM_NAILS, "models/items/a_bullets.mdl", "misc/itempickup.wav", "Bullets", ammo_nails, self.ammo_nails);
 
 	if (self.ammo_rockets)
-		monster_drop_item(IT_ROCKETS, "models/items/a_rockets.md3", "misc/itempickup.wav", "Rockets", ammo_rockets, self.ammo_rockets);
+		monster_drop_item(ITEM_ROCKETS, "models/items/a_rockets.md3", "misc/itempickup.wav", "Rockets", ammo_rockets, self.ammo_rockets);
 
 	if (self.ammo_cells)
-		monster_drop_item(IT_CELLS, "models/items/a_cells.md3", "misc/itempickup.wav", "Cells", ammo_cells, self.ammo_cells);
+		monster_drop_item(ITEM_CELLS, "models/items/a_cells.md3", "misc/itempickup.wav", "Cells", ammo_cells, self.ammo_cells);
 }
 
 void(entity inflictor, entity attacker, float _damage, float deathtype, vector hitloc, vector force) monster_corpse_event_damage {
@@ -663,7 +663,7 @@ void monster_prepare(void() hunt, void() walk, void() idle) {
 }
 
 void monster_set_fly() {
-	self.items = IT_JETPACK | IT_UNLIMITED_WEAPON_AMMO;
+	self.items = ITEM_JETPACK | ITEM_UNLIMITED_WEAPON_AMMO;
 }
 
 float monster_walk_finished(void() idle, float dist) {
