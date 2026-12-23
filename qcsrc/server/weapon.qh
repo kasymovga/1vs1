@@ -20,7 +20,6 @@ float g_weapon_switch_to_empty;
 
 vector weapon_shotorg;
 vector weapon_shotdir;
-vector weapon_shotpoint;
 vector weapon_shotorg_visual;
 string weapon_deathtypestring;
 string weapon_fragprefix;

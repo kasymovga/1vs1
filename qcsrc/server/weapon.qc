@@ -1016,23 +1016,20 @@ void(entity ent, vector s_forward, float recoil, string snd, float maxhits) weap
 		} else
 			ent.punchangle_x = min(ent.punchangle_x, recoil * -1);
 	}
-	if (akimbo_active(ent) || vecs == '0 0 0')
+	if (plugin_chain_weapon_setup_shotdir_hanlde(ent, s_forward, snd)) {
+	} else if (vecs == '0 0 0')
 		weapon_shotdir = s_forward;
 	else {
 		float dphitcontentsmask_save = ent.dphitcontentsmask;
 		ent.dphitcontentsmask = VM_DPCONTENTS_SOLID | VM_DPCONTENTS_BODY | VM_DPCONTENTS_CORPSE;
 		warpzone_trace_line(o, o + s_forward * WORLD_MAX_SHOT_DISTANCE, TRACE_MOVE_NOMONSTERS, ent);
 		ent.dphitcontentsmask = dphitcontentsmask_save;
-		weapon_shotpoint = warpzone_untransform_origin(warpzone_trace_transform, trace_endpos);
-		weapon_shotdir = normalize(weapon_shotpoint - weapon_shotorg);
+		weapon_shotdir = normalize(warpzone_untransform_origin(warpzone_trace_transform, trace_endpos) - weapon_shotorg);
 	}
 	if (ent.lastshot_time < time) {
-		if (snd != "")
+		if (snd != "") {
 			sound (ent, CHAN_WEAPON, snd, VOL_BASE, ATTN_NORM);
-
-		if (ent.items & IT_STRENGTH)
-			sound (ent, CHAN_AUTO, "weapons/strength_fire.wav", VOL_BASE, ATTN_NORM);
-
+		}
 		ent.lastshot_time = time;
 	}
 }

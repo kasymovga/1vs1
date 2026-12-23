@@ -177,6 +177,15 @@ void() powerup_strength_player_effects {
 	powerup_strength_player_effects_next();
 }
 
+var float(entity e, vector v, string snd) powerup_strength_weapon_setup_shotdir_hanlde_next;
+float(entity e, vector v, string snd) powerup_strength_weapon_setup_shotdir_hanlde {
+	if (snd != "")
+	if (e.items & IT_STRENGTH)
+		sound(e, CHAN_AUTO, "weapons/strength_fire.wav", VOL_BASE, ATTN_NORM);
+
+	return powerup_strength_weapon_setup_shotdir_hanlde_next(e, v, snd);
+}
+
 float powerup_strength_init_done;
 void() powerup_strength_init {
 	if (powerup_strength_init_done)
@@ -191,6 +200,8 @@ void() powerup_strength_init {
 	plugin_chain_player_effects = powerup_strength_player_effects;
 	powerup_strength_damage_mods_set_next = plugin_chain_damage_mods_set;
 	plugin_chain_damage_mods_set = powerup_strength_damage_mods_set;
+	powerup_strength_weapon_setup_shotdir_hanlde_next = plugin_chain_weapon_setup_shotdir_hanlde;
+	plugin_chain_weapon_setup_shotdir_hanlde = powerup_strength_weapon_setup_shotdir_hanlde;
 }
 
 var void() powerup_akimbo_player_effects_next;

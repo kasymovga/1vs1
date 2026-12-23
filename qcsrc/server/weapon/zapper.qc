@@ -227,7 +227,8 @@ void(void) weapon_zapper_beam_think {
 	vector org = weapon_zapper_visual_shotorg(self.enemy);
 	makevectors(self.owner.v_angle);
 	antilag_begin(o);
-	weapon_setup_shot(self.enemy, 0, "", 0);
+	weapon_setup_shot(self.enemy, 0, (self.cnt ? "weapons/zapper_fire.wav" : ""), 0);
+	self.cnt = 0;
 	float fract;
 	entity targ;
 	vector end = weapon_shotorg + weapon_shotdir * g_balance_zapper_primary_range;
@@ -284,8 +285,8 @@ void(void) weapon_zapper_attack1 {
 	if (!weapon_zapper_attack1_check_ammo(self))
 		return;
 
-	sound(self, CHAN_WEAPON, "weapons/zapper_fire.wav", VOL_BASE, ATTN_NORM);
 	entity e = spawn();
+	e.cnt = 1;
 	e.classname = "zapper_beam";
 	e.think = weapon_zapper_beam_think;
 	e.nextthink = time;
@@ -382,8 +383,7 @@ void(void) weapon_zapper_attack2 {
 	entity ao = akimbo_owner(self);
 	entity pts = rm_buffs_meodp_hitscan_begin(self);
 	antilag_begin(ao);
-	sound(ao, CHAN_WEAPON, ((random() > 0.5) ? "misc/arc1.wav": "misc/arc2.wav"), VOL_BASE, ATTN_NORM);
-	weapon_setup_shot(self, g_balance_zapper_secondary_recoil, "", 1);
+	weapon_setup_shot(self, g_balance_zapper_secondary_recoil, ((random() > 0.5) ? "misc/arc1.wav": "misc/arc2.wav"), 1);
 	vector end = weapon_shotorg + weapon_shotdir * range;
 	entity o = akimbo_owner(self);
 	weapon_zapper_attack2_beam(o, weapon_shotorg, weapon_shotorg_visual, end, 0, range, g_balance_zapper_secondary_bounces, _damage, force);
