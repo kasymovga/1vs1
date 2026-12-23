@@ -187,13 +187,10 @@ void(vector v1, vector v2, float r, float stackprotect) physics_triggers {
 		physics_triggers(m, v2, r, stackprotect);
 		return;
 	}
-	entity e = findradius((v2_absmins + v2_absmaxs) * 0.5, r);
+	entity e = vm_findradius_field((v2_absmins + v2_absmaxs) * 0.5, r, physics_chain);
 	entity oldself = self;
 	entity oldother = other;
 	entity e1 = e;
-	for (; e1; e1 = e1.chain) {
-		e1.physics_chain = e1.chain;
-	}
 	for (; e; e = e.physics_chain) {
 		if (e == oldself) continue;
 		if (e.clipgroup && oldself.clipgroup == e.clipgroup) continue;
