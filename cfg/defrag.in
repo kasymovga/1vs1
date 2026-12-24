@@ -209,6 +209,10 @@ set _defrag_g_lava_fire_factor 0
 set _defrag_g_steponslope 1
 set _defrag_g_pickup_ammo_negative_is_infinite 1
 set _defrag_g_waterfriction_use_waterlevel 1
+set _defrag_g_weapon_ammo_shells_low 2
+set _defrag_g_weapon_ammo_bullets_low 10
+set _defrag_g_weapon_ammo_cells_low 10
+set _defrag_g_weapon_ammo_rockets_low 2
 //set _defrag_g_spawn_znudge -8
 set defragcpm_profile "Defrag CPM"
 set defragcpm_inherit _defrag

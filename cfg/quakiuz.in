@@ -131,4 +131,8 @@ set quakiuz_g_spawnreplace_ammo_shells item_shells
 set quakiuz_g_balance_chainsaw_primary_damage 50
 set quakiuz_g_balance_chainsaw_secondary 0
 set quakiuz_g_weaponreplace_shotgun shotgun
+set quakiuz_g_weapon_ammo_shells_low 2
+set quakiuz_g_weapon_ammo_bullets_low 10
+set quakiuz_g_weapon_ammo_cells_low 10
+set quakiuz_g_weapon_ammo_rockets_low 2
 set quakiuz_duel_inherit "duel quakiuz"
