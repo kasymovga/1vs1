@@ -569,8 +569,8 @@ void(void) weapon_frame {
 	}
 	entity wi = NULL;
 	if (self.weapon) {
+		wi = weapon_info(self.weapon);
 		if not(self.items & ITEM_UNLIMITED_WEAPON_AMMO) {
-			wi = weapon_info(self.weapon);
 			float ac = weapon_ammo_check(wi);
 			if not(ac)
 				self.items |= ITEM_NO_AMMO;
