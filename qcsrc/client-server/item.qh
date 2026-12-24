@@ -3,7 +3,8 @@ enum {
 	// when this bit is set, using a weapon does not reduce ammo. Checkpoints can give this powerup.
 	ITEM_UNLIMITED_SUPERWEAPONS = 2,
 	// when this bit is set, using a superweapon does not throw it away. Checkpoints can give this powerup.
-	ITEM_CTF_SHIELDED = 4, // set for the flag shield
+	ITEM_LOW_AMMO = 4, // set for the flag shield
+	ITEM_NO_AMMO = 8,
 	// using jetpack
 	ITEM_JETPACK = 16, // actual item
 	ITEM_FUEL_REGEN = 32, // fuel regeneration trigger
@@ -14,8 +15,6 @@ enum {
 	ITEM_CELLS = 2048,
 	ITEM_SUPERWEAPON = 4096,
 	ITEM_HEALTH = 32768,
-	// union:
-	// for items:
 	ITEM_KEY1 = 131072,
 	ITEM_KEY2 = 262144,
 	ITEM_KEY3 = 65536,

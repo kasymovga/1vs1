@@ -1865,7 +1865,7 @@ void(void) sbar_game_init {
 	}
 }
 
-void(vector pos, float a, float active, string image) sbar_ammo_draw {
+void(vector pos, float a, float active, string image, float low) sbar_ammo_draw {
 	float alpha;
 	if (active) {
 		alpha = 1;
@@ -1874,7 +1874,7 @@ void(vector pos, float a, float active, string image) sbar_ammo_draw {
 		alpha = 0.7;
 
 	drawpic(pos + '56 3 0' * CVAR(sbar_ammo_scale), image, '18 18 0' * CVAR(sbar_ammo_scale), '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-	if (a < 10)
+	if (a <= low)
 		sbar_color = '1 0 0';
 	else
 		sbar_color = '1 1 1';
@@ -1964,6 +1964,27 @@ void(float hgtype, vector hgapos, float hgdetons, float hgammo) sbar_nadget_mess
 	} else if (hgtype == NADGET_GG && hgammo) {
 		draw_string_colorcoded_center(hgapos - sbar_fontsize_y * '0 2 0', strcat("^3Press ^1", strtoupper(input_command_key("hook / nadget key", "+hook")), " ^3to win!"), sbar_fontsize, 0.6, VM_DRAWFLAG_NORMAL);
 	}
+}
+
+float(void) sbar_ammo_low_draw {
+	if (sbar_stat_items & (ITEM_NO_AMMO | ITEM_LOW_AMMO)) {
+		if (sbar_stat_items & ITEM_LOW_AMMO) {
+			if (CVAR(sbar_ammo_warning)) {
+				drawfont = sbar_bigfont;
+				draw_string_center('0 120 0', _("LOW AMMO"), 2 * sbar_fontsize, '1 1 0.2', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				drawfont = sbar_font;
+			}
+			return 1;
+		} else {
+			if (CVAR(sbar_ammo_warning)) {
+				drawfont = sbar_bigfont;
+				draw_string_center('0 120 0', _("NO AMMO"), 2 * sbar_fontsize, '1 0.2 0.2', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				drawfont = sbar_font;
+			}
+			return 1;
+		}
+	}
+	return 0;
 }
 
 void(void) sbar_draw {
@@ -2068,6 +2089,7 @@ void(void) sbar_draw {
 		// ammo
 		float a; // i will be the ammo type (already declared), a will contain how much ammo there is of type i
 		float clip = getstati(STAT_BULLETS_LOADED);
+		float low = sbar_ammo_low_draw();
 		pos = sbar_position(CVAR(sbar_ammo_position), '172 48 0' * CVAR(sbar_ammo_scale), CVAR(sbar_ammo_background));
 		if (clip) {
 			if (clip < 0) clip = 0;
@@ -2084,7 +2106,7 @@ void(void) sbar_draw {
 				if (sbar_stat_items & ITEM_UNLIMITED_WEAPON_AMMO) {
 					sbar_draw_num(pos + '35 15 0' * CVAR(sbar_ammo_scale), clip, 3, 0, 24 * CVAR(sbar_ammo_scale), '1 1 0.5', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 				} else {
-					if (a < 10)
+					if (low)
 						sbar_draw_num(pos + '35 8 0' * CVAR(sbar_ammo_scale), a, 3, 0, 16 * CVAR(sbar_ammo_scale), '0.7 0 0', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 					else
 						sbar_draw_num(pos + '35 8 0' * CVAR(sbar_ammo_scale), a, 3, 0, 16 * CVAR(sbar_ammo_scale), '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
@@ -2104,7 +2126,7 @@ void(void) sbar_draw {
 				if (at) {
 					a = getstati(at);
 					drawpic(pos + '106 13 0' * CVAR(sbar_ammo_scale), ai, '24 24 0' * CVAR(sbar_ammo_scale), '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-					if (a < 10)
+					if (low)
 						sbar_draw_num(pos + '35 15 0' * CVAR(sbar_ammo_scale), a, 3, 0, 24 * CVAR(sbar_ammo_scale), '0.7 0 0', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 					else
 						sbar_draw_num(pos + '35 15 0' * CVAR(sbar_ammo_scale), a, 3, 0, 24 * CVAR(sbar_ammo_scale), '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
@@ -2112,19 +2134,19 @@ void(void) sbar_draw {
 			} else {
 				a = getstati(VM_STAT_SHELLS);
 				if (a > 0) {
-					sbar_ammo_draw(pos, a, sbar_stat_items & ITEM_SHELLS, "gfx/hud/sb_shells");
+					sbar_ammo_draw(pos, a, sbar_stat_items & ITEM_SHELLS, "gfx/hud/sb_shells", weapon_ammo_shells_low);
 				}
 				a = getstati(VM_STAT_NAILS);
 				if (a > 0) {
-					sbar_ammo_draw(pos + '0 26 0' * CVAR(sbar_ammo_scale), a, sbar_stat_items & ITEM_NAILS, "gfx/hud/sb_bullets");
+					sbar_ammo_draw(pos + '0 26 0' * CVAR(sbar_ammo_scale), a, sbar_stat_items & ITEM_NAILS, "gfx/hud/sb_bullets", weapon_ammo_bullets_low);
 				}
 				a = getstati(VM_STAT_ROCKETS);
 				if (a > 0) {
-					sbar_ammo_draw(pos + '86 0 0' * CVAR(sbar_ammo_scale), a, sbar_stat_items & ITEM_ROCKETS, "gfx/hud/sb_rocket");
+					sbar_ammo_draw(pos + '86 0 0' * CVAR(sbar_ammo_scale), a, sbar_stat_items & ITEM_ROCKETS, "gfx/hud/sb_rocket", weapon_ammo_rockets_low);
 				}
 				a = getstati(VM_STAT_CELLS);
 				if (a > 0) {
-					sbar_ammo_draw(pos + '86 26 0' * CVAR(sbar_ammo_scale), a, sbar_stat_items & ITEM_CELLS, "gfx/hud/sb_cells");
+					sbar_ammo_draw(pos + '86 26 0' * CVAR(sbar_ammo_scale), a, sbar_stat_items & ITEM_CELLS, "gfx/hud/sb_cells", weapon_ammo_cells_low);
 				}
 			}
 		}

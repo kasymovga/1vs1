@@ -8,7 +8,7 @@ entity(void) gui_rexuiz_dialog_gamesettings_spawn {
 	me.title = "Game Settings";
 	me.color = SKINCOLOR_DIALOG_TEAMSELECT;
 	me.intendedWidth = 0.5;
-	me.rows = 24;
+	me.rows = 25;
 	me.columns = 6;
 	me.name = "GameSettings";
 	me.classname = "NexuizGameSettingsDialog";
@@ -192,6 +192,8 @@ void(entity me) gui_rexuiz_dialog_gamesettings_fill {
 		me.TD(me, 1, 5, e = gui_rexuiz_checkbox_make(0, "sbar_increment_maptime", _("Incremental timer")));
 	me.TR(me);
 		me.TD(me, 1, 5, e = gui_rexuiz_checkbox_make(0, "sbar_showcurrentammo", _("Show only current ammo")));
+	me.TR(me);
+		me.TD(me, 1, 5, e = gui_rexuiz_checkbox_make(0, "sbar_ammo_warning", _("Show low-ammo warning")));
 	me.TR(me);
 		me.TD(me, 1, 5, e = gui_rexuiz_button_make(_("HUD Selection..."), '0 0 0'));
 			e.onClick = gui_rexuiz_dialog_gamesettings_hud;

@@ -4,3 +4,7 @@ void(void) weapon_cross_origin_set;
 float weapon_current;
 void(void) weapon_info_read;
 void(void) weapon_update_icons;
+float weapon_ammo_bullets_low;
+float weapon_ammo_rockets_low;
+float weapon_ammo_cells_low;
+float weapon_ammo_shells_low;

@@ -129,3 +129,7 @@ float(float wr) weapon_fireball;
 float(float wr) weapon_porto;
 float(float wr) weapon_pryaxe;
 float(float wr) weapon_flak;
+float g_weapon_ammo_shells_low;
+float g_weapon_ammo_rockets_low;
+float g_weapon_ammo_bullets_low;
+float g_weapon_ammo_cells_low;
