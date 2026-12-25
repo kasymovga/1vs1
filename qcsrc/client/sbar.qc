@@ -1966,19 +1966,37 @@ void(float hgtype, vector hgapos, float hgdetons, float hgammo) sbar_nadget_mess
 	}
 }
 
+float sbar_ammo_low_draw_last1;
+float sbar_ammo_low_draw_last2;
 float(void) sbar_ammo_low_draw {
 	if (sbar_stat_items & (ITEM_NO_AMMO | ITEM_LOW_AMMO)) {
+		float w = CVAR(sbar_ammo_warning);
+		if not(w) w = weapon_ammo_warning; // use server default
 		if (sbar_stat_items & ITEM_LOW_AMMO) {
-			if (CVAR(sbar_ammo_warning)) {
+			if (w > 0) {
 				drawfont = sbar_bigfont;
-				draw_string_center('0 120 0', _("LOW AMMO"), 2 * sbar_fontsize, '1 1 0.2', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				if (w == 1)
+					draw_string_center('0 120 0', _("LOW AMMO"), 2 * sbar_fontsize, '1 1 0.2', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				else {
+					if (time + frametime * 2 >= sbar_ammo_low_draw_last1) {
+						print_center_replace(_("^3Low^7 ammo"), _("^1No^7 ammo"));
+						sbar_ammo_low_draw_last1 = time + CVAR(scr_centertime);
+					}
+				}
 				drawfont = sbar_font;
 			}
 			return 1;
 		} else {
-			if (CVAR(sbar_ammo_warning)) {
+			if (w > 0) {
 				drawfont = sbar_bigfont;
-				draw_string_center('0 120 0', _("NO AMMO"), 2 * sbar_fontsize, '1 0.2 0.2', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				if (w == 1)
+					draw_string_center('0 120 0', _("NO AMMO"), 2 * sbar_fontsize, '1 0.2 0.2', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
+				else {
+					if (time + frametime * 2 >= sbar_ammo_low_draw_last2) {
+						print_center_replace(_("^1No^7 ammo"), _("^3Low^7 ammo"));
+						sbar_ammo_low_draw_last2 = time + CVAR(scr_centertime);
+					}
+				}
 				drawfont = sbar_font;
 			}
 			return 1;

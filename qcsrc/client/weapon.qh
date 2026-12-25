@@ -8,3 +8,4 @@ float weapon_ammo_bullets_low;
 float weapon_ammo_rockets_low;
 float weapon_ammo_cells_low;
 float weapon_ammo_shells_low;
+float weapon_ammo_warning;

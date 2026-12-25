@@ -1319,6 +1319,8 @@ void(void) weapon_init {
 	CVAR_CACHE(g_weapon_ammo_rockets_low);
 	CVAR_CACHE(g_weapon_ammo_bullets_low);
 	CVAR_CACHE(g_weapon_ammo_cells_low);
+	CVAR_CACHE(g_weapon_ammo_warning);
+	g_weapon_ammo_warning = bound(0, g_weapon_ammo_warning, 2);
 	sv_qcanimation_melee_morph1angles = stov(cvar_string("sv_qcanimation_melee_morph1angles"));
 	sv_qcanimation_melee_morph2angles = stov(cvar_string("sv_qcanimation_melee_morph2angles"));
 	sv_qcanimation_melee_morph1origin = stov(cvar_string("sv_qcanimation_melee_morph1origin"));

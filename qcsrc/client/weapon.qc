@@ -41,6 +41,7 @@ void(void) weapon_info_read {
 	weapon_ammo_rockets_low = net_read_byte();
 	weapon_ammo_cells_low = net_read_byte();
 	weapon_ammo_bullets_low = net_read_byte();
+	weapon_ammo_warning = net_read_byte();
 	while ((wid = net_read_byte())) {
 		imp = net_read_byte();
 		at = net_read_int24();

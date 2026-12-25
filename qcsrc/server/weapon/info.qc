@@ -4,6 +4,7 @@ void(void) weapon_info_send {
 	net_write_byte(MSG_ENTITY, g_weapon_ammo_rockets_low);
 	net_write_byte(MSG_ENTITY, g_weapon_ammo_cells_low);
 	net_write_byte(MSG_ENTITY, g_weapon_ammo_bullets_low);
+	net_write_byte(MSG_ENTITY, g_weapon_ammo_warning);
 	WEAPON_INFO_FOR_EACH(e) {
 		if not(e.weapon) continue;
 		net_write_byte(MSG_ENTITY, e.weapon);

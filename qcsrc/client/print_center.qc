@@ -1,13 +1,27 @@
-#define PRINT_CENTER_MAX_LINES 30
+#define PRINT_CENTER_MAX_LINES 16
 string print_center_messages[PRINT_CENTER_MAX_LINES];
 float print_center_width[PRINT_CENTER_MAX_LINES];
 vector print_center_start;
 float print_center_expire;
+float print_center_modified_time;
 float print_center_expires[PRINT_CENTER_MAX_LINES];
 float print_center_last;
 float print_center_offset_hint;
 vector print_center_fontsize;
 float print_center_num;
+
+void(float n) print_center_delete_top {
+	float i;
+	for (i = 0; i < n; i++) {
+		str_unzone_ifneeded(print_center_messages[i]);
+	}
+	for (i = n; i < print_center_num; i++) {
+		print_center_messages[i - n] = print_center_messages[i];
+		print_center_expires[i - n] = print_center_expires[i];
+		print_center_width[i - n] = print_center_width[i];
+	}
+	print_center_num -= n;
+}
 
 void(string strMessage) print_center {
 	float i, j, n, hcount;
@@ -44,6 +58,7 @@ void(string strMessage) print_center {
 		print_center_num = 0;
 
 	n = tokenizebyseparator(strMessage, "\n");
+	if (n > PRINT_CENTER_MAX_LINES) n = PRINT_CENTER_MAX_LINES;
 	hcount = 0;
 	if (print_center_num) { //check for duplicates
 		float duplicates = 0;
@@ -72,18 +87,20 @@ void(string strMessage) print_center {
 			return;
 		}
 	}
-	i = print_center_num;
+	if (n + print_center_num > PRINT_CENTER_MAX_LINES)
+		print_center_delete_top(n + print_center_num - PRINT_CENTER_MAX_LINES);
+
 	for (j = 0; j < print_center_num; j++) {
 		if (s == "")
 			hcount += 0.5;
 		else
 			hcount += 1;
 	}
+	i = print_center_num;
 	for (j = 0; j < n; ++j) {
 		str_wrapped_line_remaining = argv(j);
 		while (str_wrapped_line_remaining) {
 			s = str_wrapped_line(CVAR(vid_conwidth) * 0.75 / print_center_fontsize_x, str_width_colors);
-			str_unzone_ifneeded(print_center_messages[i]);
 			print_center_messages[i] = str_zone_ifneeded(s);
 			print_center_width[i] = stringwidth(s, TRUE);
 			RM({
@@ -100,6 +117,7 @@ void(string strMessage) print_center {
 				break;
 		}
 	}
+	print_center_num = i;
 	float h, havail;
 	h = print_center_fontsize_y*hcount;
 	havail = CVAR(vid_conheight);
@@ -118,9 +136,35 @@ void(string strMessage) print_center {
 			),
 			havail - h
 		);
-	print_center_num = i;
 	print_center_expire = time + CVAR(scr_centertime);
 	print_center_last = time;
+}
+
+void(string new_msg, string old_msg) print_center_replace {
+	float i;
+	string m;
+	for (i = 0; i < print_center_num; i++) {
+		m = print_center_messages[i];
+		if (m == new_msg) { // already presents
+			if (rm_active) {
+				print_center_expires[i] = time + CVAR(scr_centertime);
+			} else {
+				print_center_expire = time + CVAR(scr_centertime);
+			}
+			return;
+		} else if (m == old_msg) {
+			str_unzone_ifneeded(m);
+			print_center_messages[i] = str_zone_ifneeded(new_msg);
+			print_center_width[i] = stringwidth(m, TRUE);
+			if (rm_active) {
+				print_center_expires[i] = time + CVAR(scr_centertime);
+			} else {
+				print_center_expire = time + CVAR(scr_centertime);
+			}
+			return;
+		}
+	}
+	print_center(new_msg);
 }
 
 void(void) print_center_draw {
@@ -132,20 +176,17 @@ void(void) print_center_draw {
 	if (rm_active && !CVAR(rm_simpleeffects)) {
 		if (print_center_num) {
 			if (1 - 4 * (time - print_center_expires[0]) <= 0) {
-				str_unzone_ifneeded(print_center_messages[0]);
-				for (i = 1; i < print_center_num; i++) {
-					print_center_messages[i - 1] = print_center_messages[i];
-					print_center_expires[i - 1] = print_center_expires[i];
-					print_center_width[i - 1] = print_center_width[i];
-				}
-				print_center_num--;
-				print_center_messages[print_center_num] = "";
-				print_center_expires[print_center_num] = 0;
-				print_center_width[print_center_num] = 0;
+				print_center_delete_top(1);
 			}
 			for (i = 0; i < print_center_num; i++) {
 				a = bound(0, 1 - 4 * (time - print_center_expires[i]), 1);
-				if (a <= 0) continue;
+				if (a <= 0) {
+					if (i == print_center_num - 1) {
+						str_unzone_ifneeded(print_center_messages[i]);
+						print_center_num--;
+					}
+					continue;
+				}
 				pos_x = (CVAR(vid_conwidth) - print_center_fontsize_x * print_center_width[i] * a) * 0.5;
 				ts = print_center_messages[i];
 				if (ts != "") {

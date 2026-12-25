@@ -706,3 +706,4 @@ set g_weapon_ammo_shells_low 5
 set g_weapon_ammo_bullets_low 10
 set g_weapon_ammo_cells_low 10
 set g_weapon_ammo_rockets_low 8
+set g_weapon_ammo_warning 0 "Default warning mode for players: 0 - none, 1 - big, 2 - small (centerpint)"
