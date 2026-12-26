@@ -193,7 +193,7 @@ void(entity me) gui_rexuiz_dialog_gamesettings_fill {
 	me.TR(me);
 		me.TD(me, 1, 5, e = gui_rexuiz_checkbox_make(0, "sbar_showcurrentammo", _("Show only current ammo")));
 	me.TR(me);
-		me.TD(me, 1, 2.5, e = gui_rexuiz_textlabel_make(0, _("Show low-ammo warning")));
+		me.TD(me, 1, 2.5, e = gui_rexuiz_textlabel_make(0, _("Show low ammo warning")));
 		me.TD(me, 1, 2.5, e = gui_rexuiz_textslider_make("sbar_ammo_warning"));
 			e.addValue(e, _("Never"), "-1");
 			e.addValue(e, _("When requested"), "0");

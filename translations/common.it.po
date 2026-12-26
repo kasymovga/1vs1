@@ -1143,3 +1143,27 @@ msgstr "{1} could not hide from {2}'s fireball"
 
 msgid "^1You are jailed\n^1Press ^3{+use}^1 to spectate"
 msgstr "^1You are jailed\n^1Press ^3{+use}^1 to spectate"
+
+msgid "NO AMMO"
+msgstr "NO AMMO"
+
+msgid "LOW AMMO"
+msgstr "LOW AMMO"
+
+msgid "^1No^7 ammo"
+msgstr "^1No^7 ammo"
+
+msgid "^3Low^7 ammo"
+msgstr "^3Low^7 ammo"
+
+msgid "Show low ammo warning"
+msgstr "Show low ammo warning"
+
+msgid "When requested"
+msgstr "When requested"
+
+msgid "Big"
+msgstr "Big"
+
+msgid "Small"
+msgstr "Small"

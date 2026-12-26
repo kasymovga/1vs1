@@ -1143,3 +1143,27 @@ msgstr "{1} не прячется вовремя от файербола игр�
 
 msgid "^1You are jailed\n^1Press ^3{+use}^1 to spectate"
 msgstr "^1Вы за решёткой\n^1Нажмите ^3{+use}^1 для наблюдения"
+
+msgid "NO AMMO"
+msgstr "НЕТ ПАТРОНОВ"
+
+msgid "LOW AMMO"
+msgstr "МАЛО ПАТРОНОВ"
+
+msgid "^1No^7 ammo"
+msgstr "^1Нет^7 патронов"
+
+msgid "^3Low^7 ammo"
+msgstr "^3Мало^7 патронов"
+
+msgid "Show low ammo warning"
+msgstr "Предупреждать о патронах"
+
+msgid "When requested"
+msgstr "По запросу"
+
+msgid "Big"
+msgstr "Крупно"
+
+msgid "Small"
+msgstr "Мелко"

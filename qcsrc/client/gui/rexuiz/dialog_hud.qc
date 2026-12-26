@@ -43,18 +43,18 @@ void(entity me) gui_rexuiz_dialog_hud_rm_save {
 void(entity me) gui_rexuiz_dialog_hud_fill {
 	entity e;
 	me.TR(me);
-		me.TD(me, 1, 1, e = gui_rexuiz_textlabel_make(0, _("Show radar:")));
+		me.TD(me, 1, 1.5, e = gui_rexuiz_textlabel_make(0, _("Show radar:")));
 		me.TD(me, 1, 1.5, e = gui_rexuiz_textslider_make("cl_teamradar"));
 			e.addValue(e, _("Never"), "0");
 			e.addValue(e, _("Teamplay"), "1");
 			e.addValue(e, _("Always"), "2");
 			e.configureNexuizTextSliderValues(e);
 	me.TR(me);
-		me.TD(me, 1, 1, e = gui_rexuiz_textlabel_make(0, _("Use RM HUD:")));
+		me.TD(me, 1, 1.5, e = gui_rexuiz_textlabel_make(0, _("Use RM HUD:")));
 		me.TD(me, 1, 1.5, e = gui_rexuiz_textslider_make("cl_rm_hud"));
-			e.addValue(e, "Never", "-1");
-			e.addValue(e, "When requested", "0");
-			e.addValue(e, "Always", "1");
+			e.addValue(e, _("Never"), "-1");
+			e.addValue(e, _("When requested"), "0");
+			e.addValue(e, _("Always"), "1");
 			e.configureNexuizTextSliderValues(e);
 			e.saveCvars = gui_rexuiz_dialog_hud_rm_save;
 	me.TR(me);

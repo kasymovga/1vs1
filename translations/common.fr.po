@@ -1157,3 +1157,27 @@ msgstr "{1} n'a pas pu se cacher de la boule de feu de {2}"
 
 msgid "^1You are jailed\n^1Press ^3{+use}^1 to spectate"
 msgstr "^1Tu es emprisonné\n^1Appuyez sur ^3{+use}^1 pour observer"
+
+msgid "NO AMMO"
+msgstr "AUCUNE MUNITION"
+
+msgid "LOW AMMO"
+msgstr "MUNITIONS FAIBLES"
+
+msgid "^1No^7 ammo"
+msgstr "^1Aucune^7 munition"
+
+msgid "^3Low^7 ammo"
+msgstr "Munitions ^3faibles^7"
+
+msgid "Show low ammo warning"
+msgstr "Avertissement de munitions faibles"
+
+msgid "When requested"
+msgstr "Sur demande"
+
+msgid "Big"
+msgstr "Grand"
+
+msgid "Small"
+msgstr "Petite"

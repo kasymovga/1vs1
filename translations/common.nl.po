@@ -1301,3 +1301,27 @@ msgstr "{1} kon zich niet verbergen voor de vuurbal van {2}"
 
 msgid "^1You are jailed\n^1Press ^3{+use}^1 to spectate"
 msgstr "^1Je zit gevangen\n^1Druk op ^3{+use}^1 om te kijken"
+
+msgid "NO AMMO"
+msgstr "GEEN MUNITIE"
+
+msgid "LOW AMMO"
+msgstr "WEINIG MUNITIE"
+
+msgid "^1No^7 ammo"
+msgstr "^1Geen^7 munitie"
+
+msgid "^3Low^7 ammo"
+msgstr "^3Weinig^7 munitie"
+
+msgid "Show low ammo warning"
+msgstr "Waarschuwing munitie"
+
+msgid "When requested"
+msgstr "Op verzoek"
+
+msgid "Big"
+msgstr "Groot"
+
+msgid "Small"
+msgstr "Klein"
