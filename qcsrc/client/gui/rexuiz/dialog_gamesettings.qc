@@ -240,5 +240,5 @@ void(entity me) gui_rexuiz_dialog_gamesettings_fill {
 			me.TD(me, 1, 5, e = gui_rexuiz_checkbox_make(0, "rm_anonspec", _("Spectate anonymously")));
 	})
 	me.gotoRC(me, me.rows - 1, 0);
-		me.TD(me, 1, me.columns, gui_rexuiz_commandbutton_make("Apply immediately", '0 0 0', ";sendcvar cl_voice;sendcvar cl_gunalpha;sendcvar cl_autoswitch;sendcvar cl_gunalign_force_center;sendcvar cl_gunalign;sendcvar cl_showweaponspawns;sendcvar cl_damage_screen_effects;menu_cmd sync;sendcvar rm_showspec;sendcvar rm_anonspec;sendcvar cl_cts_ghost", GUI_REXUIZ_COMMANDBUTTON_CLOSE));
+		me.TD(me, 1, me.columns, gui_rexuiz_commandbutton_make(_("Apply immediately"), '0 0 0', ";sendcvar cl_voice;sendcvar cl_gunalpha;sendcvar cl_autoswitch;sendcvar cl_gunalign_force_center;sendcvar cl_gunalign;sendcvar cl_showweaponspawns;sendcvar cl_damage_screen_effects;menu_cmd sync;sendcvar rm_showspec;sendcvar rm_anonspec;sendcvar cl_cts_ghost", GUI_REXUIZ_COMMANDBUTTON_CLOSE));
 }
