@@ -55,7 +55,7 @@ void(string strMessage) print_center {
 		return;
 
 	if (print_center_num && print_center_last + 0.5 <= time && !rm_active && !CVAR(rm_simpleeffects))
-		print_center_num = 0;
+		print_center_delete_top(print_center_num);
 
 	n = tokenizebyseparator(strMessage, "\n");
 	if (n > PRINT_CENTER_MAX_LINES) n = PRINT_CENTER_MAX_LINES;
