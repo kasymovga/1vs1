@@ -153,9 +153,9 @@ void(string new_msg, string old_msg) print_center_replace {
 			}
 			return;
 		} else if (m == old_msg) {
-			str_unzone_ifneeded(print_center_messages[i]);
+			str_unzone_ifneeded(m);
 			print_center_messages[i] = str_zone_ifneeded(new_msg);
-			print_center_width[i] = stringwidth(m, TRUE);
+			print_center_width[i] = stringwidth(new_msg, TRUE);
 			if (rm_active) {
 				print_center_expires[i] = time + CVAR(scr_centertime);
 			} else {
