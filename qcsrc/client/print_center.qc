@@ -60,7 +60,7 @@ void(string strMessage) print_center {
 	n = tokenizebyseparator(strMessage, "\n");
 	if (n > PRINT_CENTER_MAX_LINES) n = PRINT_CENTER_MAX_LINES;
 	hcount = 0;
-	if (print_center_num) { //check for duplicates
+	if (n <= print_center_num) { //check for duplicates
 		float duplicates = 0;
 		for (i = 0; i < n; i++) {
 			s = argv(i);
@@ -153,7 +153,7 @@ void(string new_msg, string old_msg) print_center_replace {
 			}
 			return;
 		} else if (m == old_msg) {
-			str_unzone_ifneeded(m);
+			str_unzone_ifneeded(print_center_messages[i]);
 			print_center_messages[i] = str_zone_ifneeded(new_msg);
 			print_center_width[i] = stringwidth(m, TRUE);
 			if (rm_active) {
