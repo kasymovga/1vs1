@@ -74,6 +74,11 @@ void(void) spawnfunc_coop_teleporter {
 		remove(self);
 		return;
 	}
+	if (self.target == "") {
+		print("WARNING: coop_teleporter without target!\n");
+		remove(self);
+		return;
+	}
 	precache_model("models/portal.md3");
 	setmodel(self, "models/portal.md3");
 	setsize(self, '-32 -32 0', '32 32 40');
