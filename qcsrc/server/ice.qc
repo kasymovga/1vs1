@@ -361,6 +361,7 @@ float(entity inflictor, entity attacker, float _damage, float deathtype, vector 
 			deathtype == DEATH_HURTTRIGGER) {
 		entity spot = player_spawn_spot();
 		pointparticles(particleeffectnum("teleport"), ENTITY_CENTER(self), '0 0 0', 1);
+		self.fire_endtime = -1; // prevent DEATH_LAVA damage from fire
 		client_put_to_spot(spot);
 		self.velocity = '0 0 0';
 		if (physics_current_player == self) physics_velocity = '0 0 0';
