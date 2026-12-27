@@ -10,8 +10,26 @@ var .float score_team_primary;
 float score_team_primary_scorefield;
 float score_flags_primary;
 float score_team_flags_primary;
-void(entity e, float f) score_send_delayed;
+void(entity e, float field) score_send_delayed;
 float score_registered;
+// The fields that sort players, in registration order, so comparing two
+// players does not go through all SCORE_FILEDS_MAX fields (each read of
+// score_flags[i] or scores[i] with a variable i is a call).
+#define SCORE_SORT_FIELDS_MAX 4
+float score_sort_count;
+var .float score_sort1;
+var .float score_sort2;
+var .float score_sort3;
+var .float score_sort4;
+float score_sort1_flags;
+float score_sort2_flags;
+float score_sort3_flags;
+float score_sort4_flags;
+// worldstatus and clientstatus are only read by the engine to answer
+// status queries: rebuilt when a score changed, or once a second for
+// joins, leaves and spectators.
+float score_status_dirty;
+float score_status_next;
 float score_team_registered;
 
 vector(entity t1, entity t2, .float field, float fieldflags, vector previous) score_field_compare {
@@ -133,6 +151,15 @@ float(string label, float scoreflags) score_register {
 		score_primary = scores[score_registered];
 		score_flags_primary = scoreflags;
 	}
+	if (scoreflags & SCORE_FLAG_SORT_PRIO_MASK) {
+		score_sort_count++;
+		switch (score_sort_count) {
+		case 1: score_sort1 = scores[score_registered]; score_sort1_flags = scoreflags; break;
+		case 2: score_sort2 = scores[score_registered]; score_sort2_flags = scoreflags; break;
+		case 3: score_sort3 = scores[score_registered]; score_sort3_flags = scoreflags; break;
+		case 4: score_sort4 = scores[score_registered]; score_sort4_flags = scoreflags; break;
+		}
+	}
 	score_registered++;
 	return score_registered - 1;
 }
@@ -179,9 +206,10 @@ void() score_send_delayed_think {
 	self.lastshot_time = time + 1;
 }
 
-void(entity e, float f) score_send_delayed {
-	if (score_flags[f] & SCORE_FLAG_HIDDEN) return;
-	e.flags |= f;
+void(entity e, float field) score_send_delayed {
+	score_status_dirty = TRUE;
+	if (score_flags[field] & SCORE_FLAG_HIDDEN) return;
+	e.flags |= pow(2, field);
 	if not(e.nextthink)
 		e.nextthink = max(e.lastshot_time, time);
 }
@@ -240,7 +268,7 @@ void(entity player) score_clear {
 	for (i = 0; i < SCORE_FILEDS_MAX; ++i) if not(score_flags[i] & SCORE_FLAG_NOCLEAR) {
 		if (sk.(scores[i]) != 0)
 			if (score_label[i] != "")
-				score_send_delayed(sk, pow(2, i));
+				score_send_delayed(sk, i);
 
 		if (i != SP_TEAM)
 			sk.(scores[i]) = 0;
@@ -262,7 +290,7 @@ void() score_clear_all {
 
 				if (sk.(scores[i]) != 0)
 					if (score_label[i] != "")
-						score_send_delayed(sk, pow(2, i));
+						score_send_delayed(sk, i);
 
 				sk.(scores[i]) = 0;
 			}
@@ -335,7 +363,7 @@ float(entity player, float scorefield, float score) score_player_set {
 	}
 	if (!score_initialized || map_finished) return 0;
 	s = score_keeper_get(player);
-	score_send_delayed(s, pow(2, scorefield));
+	score_send_delayed(s, scorefield);
 	return (s.(scores[scorefield]) = score);
 }
 
@@ -350,7 +378,7 @@ float(entity player, float scorefield, float score) score_player_add {
 	s = score_keeper_get(player);
 	if (score)
 		if (score_label[scorefield] != "")
-			score_send_delayed(s, pow(2, scorefield));
+			score_send_delayed(s, scorefield);
 
 	float newscore = (s.(scores[scorefield]) + score);
 	s.(scores[scorefield]) = newscore;
@@ -369,33 +397,45 @@ float(entity player, float pscorefield, float tscorefield, float score) score_pl
 float(entity t1, entity t2) score_compare_players {
 	if (!t1 || !t2) return (!t2) - !t1;
 	vector result = '0 0 0';
-	float i;
-	for (i = 0; i < SCORE_FILEDS_MAX; ++i) {
-		var .float f;
-		f = scores[i];
-		result = score_field_compare(t1, t2, f, score_flags[i], result);
+	if (score_sort_count > SCORE_SORT_FIELDS_MAX) {
+		float i;
+		for (i = 0; i < SCORE_FILEDS_MAX; ++i) {
+			var .float f;
+			f = scores[i];
+			result = score_field_compare(t1, t2, f, score_flags[i], result);
+		}
+		return result_x;
 	}
+	// The fields that do not sort leave the result as it is.
+	if (score_sort_count >= 1) result = score_field_compare(t1, t2, score_sort1, score_sort1_flags, result);
+	if (score_sort_count >= 2) result = score_field_compare(t1, t2, score_sort2, score_sort2_flags, result);
+	if (score_sort_count >= 3) result = score_field_compare(t1, t2, score_sort3, score_sort3_flags, result);
+	if (score_sort_count >= 4) result = score_field_compare(t1, t2, score_sort4, score_sort4_flags, result);
 	return result_x;
 }
 
 void() score_winning_condition_helper {
 	float c;
-	string s;
+	string s = "";
 	entity p;
 	float fullstatus;
 	entity winnerscorekeeper;
 	entity secondscorekeeper;
 	entity sk;
-	s = game_type_name(game_type);
-	s = strcat(s, ":", cvar_string("rexuizversion"));
-	s = strcat(s, "::", score_player_string(world, 2)); // make this 1 once we can
-	fullstatus = vm_cvar("g_full_getstatus_responses");
+	float status_due = (score_status_dirty || time >= score_status_next);
+	if (status_due) {
+		s = game_type_name(game_type);
+		s = strcat(s, ":", cvar_string("rexuizversion"));
+		s = strcat(s, "::", score_player_string(world, 2)); // make this 1 once we can
+	}
 	if (score_team_entities_count) {
 		float t;
-		s = strcat(s, ":", score_team_string(0, 1));
-		for (t = 0; t < 16; ++t)
-			if (score_teem_keepers[t])
-				s = strcat(s, ":", ftos(t+1), ":", score_team_string(t+1, 1));
+		if (status_due) {
+			s = strcat(s, ":", score_team_string(0, 1));
+			for (t = 0; t < 16; ++t)
+				if (score_teem_keepers[t])
+					s = strcat(s, ":", ftos(t+1), ":", score_team_string(t+1, 1));
+		}
 
 		score_winning_condition_helper_winnerteam = -1;
 		score_winning_condition_helper_secondteam = -1;
@@ -479,6 +519,12 @@ void() score_winning_condition_helper {
 				score_winning_condition_helper_secondscore = -999999999;
 		}
 	}
+	if not(status_due)
+		return;
+
+	score_status_dirty = FALSE;
+	score_status_next = time + 1;
+	fullstatus = vm_cvar("g_full_getstatus_responses");
 	str_unzone_ifneeded(worldstatus);
 	worldstatus = str_zone_ifneeded(s);
 	CLIENT_FOR_EACH(p) {
@@ -852,6 +898,7 @@ void(float sprio, float stprio, float score_enabled) score_basics {
 	score_have_score = score_enabled;
 	score_preinitialized = 1;
 	score_registered = 0;
+	score_sort_count = 0;
 	score_team_registered = 0;
 	for (i = 0; i < SCORE_FILEDS_MAX; ++i) {
 		score_label[i] = "";
