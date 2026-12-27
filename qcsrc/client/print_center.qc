@@ -173,6 +173,7 @@ void(void) print_center_draw {
 	string ts;
 	float a;
 	drawfont = sbar_font;
+	if not(print_center_num) return;
 	if (rm_active && !CVAR(rm_simpleeffects)) {
 		if (print_center_num) {
 			if (1 - 4 * (time - print_center_expires[0]) <= 0) {
@@ -201,7 +202,7 @@ void(void) print_center_draw {
 	}
 	a = bound(0, 1 - 4 * (time - print_center_expire), 1);
 	if (a <= 0) {
-		print_center_num = 0;
+		print_center_delete_top(print_center_num);
 		return;
 	}
 	for (i=0; i<print_center_num; i++) {
