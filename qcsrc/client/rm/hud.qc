@@ -1224,7 +1224,7 @@ void(void) rm_hud_draw {
 
 						draw_pic_expanding(pos + '0 5 0', rm_hud_get_ammo_picture(i), '24 24 0', '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL, 1 - bound(0, (rm_hud_ammo_notify_time - time)*2, 1));
 					}
-					if (a < rm_hud_get_ammo_low(i) && !isclip)
+					if (a <= rm_hud_get_ammo_low(i) && !isclip)
 						sbar_draw_num(pos + '26 5 0', a, 3, 0, 24, '0.7 0 0', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 					else
 						sbar_draw_num(pos + '26 5 0', a, 3, 0, 24, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
@@ -1235,7 +1235,7 @@ void(void) rm_hud_draw {
 					pos_x = ammosector_pos;
 					rm_hud_ammo_last = i;
 					drawpic(pos + '0 5 0', rm_hud_get_ammo_picture(i), '24 24 0', '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-					if (a < rm_hud_get_ammo_low(i) && !isclip)
+					if (a <= rm_hud_get_ammo_low(i) && !isclip)
 						sbar_draw_num(pos + '26 5 0', a, 3, 0, 24, '0.7 0 0', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
 					else
 						sbar_draw_num(pos + '26 5 0', (isclip ? max(0, isclip) : a), 3, 0, 24, '1 1 1', 0, sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
@@ -1244,7 +1244,7 @@ void(void) rm_hud_draw {
 					pos_y = sbar_bottom_y - 43;
 					pos_x = ammosector_pos - bw_left + ((RM_HUD_SECWIDTH_NORMAL + bw_right)/2) + a_offset - (42/2) * min(a_unused, ((CVAR(cl_rm_hud_alt) && CVAR(vid_conwidth) >= 950) ? 4 : 3));
 					drawpic(pos, rm_hud_get_ammo_picture(i), '10 10 0', '1 1 1', sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-					if (isclip || a >= rm_hud_get_ammo_low(i))
+					if (isclip || a > rm_hud_get_ammo_low(i))
 						sbar_draw_num(pos + '9 1 0', a, 3, 0, 10, '0.7 0.7 0.7', 0, sbar_alpha_fg * 0.7, VM_DRAWFLAG_NORMAL);
 					else
 						sbar_draw_num(pos + '9 1 0', a, 3, 0, 10, '0.7 0 0', 0, sbar_alpha_fg * 0.7, VM_DRAWFLAG_NORMAL);

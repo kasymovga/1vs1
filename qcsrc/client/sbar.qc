@@ -1740,14 +1740,13 @@ void(void) sbar_acceleration_draw {
 			rgb = '.25 1 .25';
 		}
 	}
-	if (acceleration > 0) {
-		drawpic(pos, "gfx/hud/accelerometer_gradient", ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-		drawpic(pos, "gfx/hud/accelerometer_gradient", ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-	} else if (acceleration < 0) {
-		drawpic(pos + ab * '1 0 0', "gfx/hud/accelerometer_gradient", -ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-		drawpic(pos + ab * '1 0 0', "gfx/hud/accelerometer_gradient", -ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, CVAR(cl_showacceleration_alpha) * sbar_alpha_fg, VM_DRAWFLAG_NORMAL);
-	}
-	sbar_acceleration_draw_acceleration = acceleration;
+	// One picture with the alpha of two stacked ones: 1 - (1 - a)^2
+	float accel_alpha = CVAR(cl_showacceleration_alpha) * sbar_alpha_fg;
+	accel_alpha = accel_alpha * (2 - accel_alpha);
+	if (acceleration > 0)
+		drawpic(pos, "gfx/hud/accelerometer_gradient", ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, accel_alpha, VM_DRAWFLAG_NORMAL);
+	else if (acceleration < 0)
+		drawpic(pos + ab * '1 0 0', "gfx/hud/accelerometer_gradient", -ab * '1 0 0' + CVAR(cl_showacceleration_size) * '0 1 0', rgb, accel_alpha, VM_DRAWFLAG_NORMAL);
 }
 
 void(vector position) sbar_accuracy_description_draw {
