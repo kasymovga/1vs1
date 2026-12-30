@@ -96,6 +96,7 @@ void(void) CSQC_Init {
 	registercvar("sbar_columns", "default", CVAR_SAVE);
 	localcmd("alias +nadget2 +button9\n");
 	localcmd("alias -nadget2 -button9\n");
+	localcmd("alias lsmaps \"cmd lsmaps $*\"\n");
 	game_type = 0;
 	sbar_game_init();
 	// sbar_fields uses strunzone on the titles!
