@@ -281,6 +281,6 @@ alias -zoom -button4
 alias +crouch +button5
 alias -crouch -button5
 alias spec "cmd spectate"
-alias lsmaps "cmd lsmaps" // lists all maps on server (for vmap, suggestmap)
+alias lsmaps "cmd lsmaps $*" // lists all maps on server (for vmap, suggestmap), supports optional substring filter
 alias teamstatus "cmd teamstatus; sv_cmd teamstatus" // yes, it is broken on listen servers that way, but well, who cares :P
 alias suggestmap "cmd suggestmap $1"
